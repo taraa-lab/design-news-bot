@@ -1,128 +1,171 @@
-2026-11-29 13:41:49,333 [INFO] main: === Design News Bot starting ===
-2026-11-29 13:41:49,333 [INFO] main: Step 1/6 — Collecting...
-2026-11-29 13:41:49,488 [INFO] collector: RSS Gessato -> 0 recent articles
-2026-11-29 13:41:49,501 [INFO] collector: RSS Fast Company Design -> 0 recent articles
-2026-11-29 13:41:49,583 [INFO] collector: RSS The Dieline -> 0 recent articles
-2026-11-29 13:41:49,628 [INFO] collector: RSS ArchDaily -> 5 recent articles
-2026-11-29 13:41:50,127 [INFO] collector: RSS Designboom -> 2 recent articles
-2026-11-29 13:41:50,154 [INFO] collector: RSS Yanko Design -> 7 recent articles
-2026-11-29 13:41:50,500 [INFO] collector: RSS Core77 -> 0 recent articles
-2026-11-29 13:41:50,724 [INFO] collector: RSS Google News: product design award when:2d -> 9 recent articles
-2026-11-29 13:41:50,742 [INFO] collector: RSS Design Milk -> 1 recent articles
-2026-11-29 13:41:50,844 [INFO] collector: RSS Surface -> 0 recent articles
-2026-11-29 13:41:50,862 [INFO] collector: RSS Google News: industrial design when:2d -> 23 recent articles
-2026-11-29 13:41:50,862 [INFO] collector: RSS Google News: design competition when:2d -> 6 recent articles
-2026-11-29 13:41:51,205 [INFO] collector: RSS Dezeen Competitions -> 0 recent articles
-2026-11-29 13:41:51,231 [INFO] collector: RSS Creative Boom -> 0 recent articles
-2026-11-29 13:41:51,295 [INFO] collector: RSS Google News: design award winners when:2d -> 8 recent articles
-2026-11-29 13:41:51,310 [INFO] collector: RSS Google News: "automotive design" concept when:2d -> 2 recent articles
-2026-11-29 13:41:51,314 [INFO] collector: RSS Google News: "jewelry design" when:2d -> 3 recent articles
-2026-11-29 13:41:51,357 [INFO] collector: Scraped Red Dot -> 2 recent articles
-2026-11-29 13:41:51,464 [INFO] collector: RSS Google News: "furniture design" award when:2d -> 1 recent articles
-2026-11-29 13:41:51,684 [INFO] collector: RSS Wallpaper -> 5 recent articles
-2026-11-29 13:41:51,786 [INFO] collector: RSS Dezeen -> 4 recent articles
-2026-11-29 13:41:51,787 [INFO] collector: Total collected (before dedup): 78
-2026-11-29 13:41:51,787 [INFO] main: Step 2/6 — Deduplicating...
-2026-11-29 13:41:51,793 [INFO] dedup: Dedup: removed 2 duplicates, kept 76
-2026-11-29 13:41:51,793 [INFO] main: 76 unique articles
-2026-11-29 13:41:52,150 [INFO] googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
-2026-11-29 13:41:53,064 [INFO] main: Registered users: 6 | languages needed: ['fa']
-2026-11-29 13:41:53,064 [INFO] main: Step 3/6 — Enriching (fa)...
-2026-11-29 13:41:53,139 [INFO] summarizer: Gemini candidate models: ['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
-2026-11-29 13:41:54,702 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
-2026-11-29 13:42:04,224 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
-2026-11-29 13:42:18,132 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
-2026-11-29 13:42:30,446 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
-2026-11-29 13:42:46,499 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
-2026-11-29 13:43:52,574 [WARNING] summarizer: Model gemini-3.7-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-11-29 13:43:56,356 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 6s
-2026-11-29 13:44:06,412 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 12s
-2026-11-29 13:44:24,988 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
-2026-11-29 13:44:31,862 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
-2026-11-29 13:45:43,913 [WARNING] summarizer: Model gemini-3.8-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-11-29 13:45:50,266 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
-2026-11-29 13:45:56,695 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
-2026-11-29 13:47:08,771 [WARNING] summarizer: Model gemini-3.6-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-11-29 13:47:08,771 [INFO] summarizer: Batch 1/8: 0/10 enriched with valid output
-2026-11-29 13:47:16,612 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
-2026-11-29 13:47:26,685 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
-2026-11-29 13:47:50,914 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
-2026-11-29 13:48:02,425 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
-2026-11-29 13:49:14,501 [WARNING] summarizer: Model gemini-3.7-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-11-29 13:50:14,589 [WARNING] summarizer: Model gemini-3.6-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-11-29 13:51:19,665 [WARNING] summarizer: Model gemini-flash-latest failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-11-29 13:51:22,036 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
-2026-11-29 13:51:28,120 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
-2026-11-29 13:52:40,195 [WARNING] summarizer: Model gemini-3.7-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-11-29 13:52:41,582 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 6s
-2026-11-29 13:52:50,247 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 12s
-2026-11-29 13:53:02,249 [INFO] summarizer: Batch 2/8: 0/10 enriched with valid output
-2026-11-29 13:54:07,320 [WARNING] summarizer: Model gemini-flash-latest failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-11-29 13:54:07,409 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
-2026-11-29 13:54:13,491 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
-2026-11-29 13:54:28,419 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
-2026-11-29 13:55:34,484 [WARNING] summarizer: Model gemini-3.7-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-11-29 13:55:36,550 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 6s
-2026-11-29 13:55:44,086 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 12s
-2026-11-29 13:56:01,178 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
-2026-11-29 13:57:07,262 [WARNING] summarizer: Model gemini-flash-latest failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-11-29 13:57:07,334 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
-2026-11-29 13:57:13,423 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
-2026-11-29 13:57:25,511 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
-2026-11-29 13:57:35,115 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
-2026-11-29 13:58:47,159 [WARNING] summarizer: Model gemini-3.6-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-11-29 13:58:47,159 [INFO] summarizer: Batch 3/8: 0/10 enriched with valid output
-2026-11-29 13:59:07,904 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
-2026-11-29 13:59:13,969 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
-2026-11-29 13:59:26,075 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
-2026-11-29 13:59:32,146 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
-2026-11-29 13:59:44,211 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
-2026-11-29 13:59:52,087 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
-2026-11-29 14:01:04,146 [WARNING] summarizer: Model gemini-3.6-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-11-29 14:01:09,220 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
-2026-11-29 14:01:15,301 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
-2026-11-29 14:01:27,385 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
-2026-11-29 14:01:33,461 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
-2026-11-29 14:01:45,546 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
-2026-11-29 14:01:51,599 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
-2026-11-29 14:02:23,554 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 6s
-2026-11-29 14:03:29,633 [WARNING] summarizer: Model gemini-3.6-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-11-29 14:03:29,633 [INFO] summarizer: Batch 4/8: 0/10 enriched with valid output
-2026-11-29 14:03:34,719 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
-2026-11-29 14:03:40,795 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
-2026-11-29 14:03:53,657 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
-2026-11-29 14:03:59,735 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
-2026-11-29 14:04:39,712 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
-2026-11-29 14:04:45,813 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
-2026-11-29 14:05:14,997 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 6s
-2026-11-29 14:05:24,123 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 12s
-2026-11-29 14:05:41,205 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
-2026-11-29 14:05:47,279 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
-2026-11-29 14:05:59,366 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
-2026-11-29 14:06:05,444 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
-2026-11-29 14:06:17,526 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
-2026-11-29 14:06:23,606 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
-2026-11-29 14:06:37,817 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 6s
-2026-11-29 14:06:49,557 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 12s
-2026-11-29 14:07:01,559 [INFO] summarizer: Batch 5/8: 0/10 enriched with valid output
-2026-11-29 14:07:06,559 [INFO] summarizer: Batch 6/8: 0/10 enriched with valid output
-2026-11-29 14:07:11,559 [INFO] summarizer: Batch 7/8: 0/10 enriched with valid output
-2026-11-29 14:07:16,560 [INFO] summarizer: Batch 8/8: 0/6 enriched with valid output
-2026-11-29 14:07:16,560 [INFO] summarizer: Enriched 76 articles via Gemini. Non-Other: 16/76. Importance: {'پایین': 60, 'متوسط': 16}
-2026-11-29 14:07:16,560 [INFO] main: Step 4/6 — No English users: skipping English enrichment (saves AI quota).
-2026-11-29 14:07:16,560 [INFO] main: Step 5/6 — Saving cache for instant on-demand responses...
-2026-11-29 14:07:16,564 [INFO] cache: Cache saved: fa (76 articles)
-2026-11-29 14:07:16,564 [INFO] main: Step 6/6 — Sending personalized digests...
-2026-11-29 14:07:16,605 [INFO] googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
-2026-11-29 14:07:17,447 [INFO] sender: Sending to 6 users
-2026-11-29 14:07:18,744 [INFO] sender: Sent digest (fa, interests=['product'], 2 messages)
-2026-11-29 14:07:20,557 [INFO] sender: Sent digest (fa, interests=['service', 'jewelry', 'accessory'], 2 messages)
-2026-11-29 14:07:22,508 [INFO] sender: Sent digest (fa, interests=['product'], 2 messages)
-2026-11-29 14:07:24,424 [INFO] sender: Sent digest (fa, interests=['product', 'automotive'], 2 messages)
-2026-11-29 14:07:26,288 [INFO] sender: Sent digest (fa, interests=['automotive', 'product', 'furniture', 'jewelry', 'accessory', 'service'], 2 messages)
-2026-11-29 14:07:27,200 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-11-29 14:07:27,492 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-11-29 14:07:28,378 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-11-29 14:07:28,659 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-11-29 14:07:28,660 [INFO] sender: Sent digest (fa, interests=['service'], 2 messages)
-2026-11-29 14:07:29,161 [INFO] main: === Done. ===
+2026-11-30 16:01:10,730 [INFO] main: === Design News Bot starting ===
+2026-11-30 16:01:10,730 [INFO] main: Step 1/6 — Collecting...
+2026-11-30 16:01:10,873 [INFO] collector: RSS Fast Company Design -> 0 recent articles
+2026-11-30 16:01:10,915 [INFO] collector: RSS Gessato -> 2 recent articles
+2026-11-30 16:01:11,076 [INFO] collector: RSS The Dieline -> 4 recent articles
+2026-11-30 16:01:11,197 [INFO] collector: RSS ArchDaily -> 11 recent articles
+2026-11-30 16:01:11,207 [INFO] collector: RSS Dezeen Competitions -> 1 recent articles
+2026-11-30 16:01:11,274 [INFO] collector: RSS Yanko Design -> 13 recent articles
+2026-11-30 16:01:11,335 [INFO] collector: RSS Creative Boom -> 5 recent articles
+2026-11-30 16:01:11,449 [INFO] collector: RSS Core77 -> 3 recent articles
+2026-11-30 16:01:11,650 [INFO] collector: RSS Google News: "jewelry design" when:2d -> 1 recent articles
+2026-11-30 16:01:11,827 [INFO] collector: RSS Google News: design award winners when:2d -> 21 recent articles
+2026-11-30 16:01:11,846 [INFO] collector: RSS Google News: design competition when:2d -> 31 recent articles
+2026-11-30 16:01:11,846 [INFO] collector: RSS Google News: "automotive design" concept when:2d -> 4 recent articles
+2026-11-30 16:01:11,857 [INFO] collector: Scraped Red Dot -> 2 recent articles
+2026-11-30 16:01:11,942 [INFO] collector: RSS Google News: "furniture design" award when:2d -> 1 recent articles
+2026-11-30 16:01:12,061 [INFO] collector: RSS Designboom -> 4 recent articles
+2026-11-30 16:01:12,154 [INFO] collector: RSS Surface -> 3 recent articles
+2026-11-30 16:01:12,276 [INFO] collector: RSS Design Milk -> 3 recent articles
+2026-11-30 16:01:12,385 [INFO] collector: RSS Dezeen -> 6 recent articles
+2026-11-30 16:01:12,781 [INFO] collector: RSS Wallpaper -> 6 recent articles
+2026-11-30 16:01:12,783 [INFO] collector: Total collected (before dedup): 121
+2026-11-30 16:01:12,783 [INFO] main: Step 2/6 — Deduplicating...
+2026-11-30 16:01:12,793 [INFO] dedup: Dedup: removed 4 duplicates, kept 117
+2026-11-30 16:01:12,793 [INFO] main: 117 unique articles
+2026-11-30 16:01:12,977 [INFO] googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
+2026-11-30 16:01:13,782 [INFO] main: Registered users: 6 | languages needed: ['fa']
+2026-11-30 16:01:13,782 [INFO] main: Step 3/6 — Enriching (fa)...
+2026-11-30 16:01:13,906 [INFO] summarizer: Gemini candidate models: ['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-11-30 16:01:17,239 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
+2026-11-30 16:01:29,120 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
+2026-11-30 16:01:44,349 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
+2026-11-30 16:01:51,326 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
+2026-11-30 16:02:04,534 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
+2026-11-30 16:02:12,282 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
+2026-11-30 16:02:24,829 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 6s
+2026-11-30 16:03:30,854 [WARNING] summarizer: Model gemini-3.6-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+2026-11-30 16:04:09,790 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
+2026-11-30 16:04:17,892 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
+2026-11-30 16:04:31,326 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
+2026-11-30 16:04:38,942 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
+2026-11-30 16:05:01,637 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
+2026-11-30 16:05:10,596 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
+2026-11-30 16:05:23,338 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 6s
+2026-11-30 16:05:35,710 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 12s
+2026-11-30 16:05:47,712 [INFO] summarizer: Batch 1/12: 0/10 enriched with valid output
+2026-11-30 16:05:56,681 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
+2026-11-30 16:06:04,531 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
+2026-11-30 16:06:18,169 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
+2026-11-30 16:07:24,254 [WARNING] summarizer: Model gemini-3.8-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+2026-11-30 16:07:25,566 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
+2026-11-30 16:07:32,335 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
+2026-11-30 16:08:34,103 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 6s
+2026-11-30 16:08:41,484 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 12s
+2026-11-30 16:09:02,108 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
+2026-11-30 16:09:12,083 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
+2026-11-30 16:09:25,353 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
+2026-11-30 16:09:32,124 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
+2026-11-30 16:09:46,538 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
+2026-11-30 16:09:55,905 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
+2026-11-30 16:10:12,944 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 6s
+2026-11-30 16:11:18,997 [WARNING] summarizer: Model gemini-3.6-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+2026-11-30 16:11:18,997 [INFO] summarizer: Batch 2/12: 0/10 enriched with valid output
+2026-11-30 16:11:26,351 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
+2026-11-30 16:11:32,467 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
+2026-11-30 16:11:44,573 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
+2026-11-30 16:11:50,669 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
+2026-11-30 16:12:03,674 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
+2026-11-30 16:12:09,779 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
+2026-11-30 16:13:21,859 [WARNING] summarizer: Model gemini-3.6-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+2026-11-30 16:13:26,981 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
+2026-11-30 16:13:33,090 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
+2026-11-30 16:13:45,193 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
+2026-11-30 16:13:51,310 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
+2026-11-30 16:14:03,426 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
+2026-11-30 16:14:09,536 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
+2026-11-30 16:15:12,573 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
+2026-11-30 16:15:12,574 [INFO] summarizer: Batch 3/12: 10/10 enriched with valid output
+2026-11-30 16:16:17,648 [WARNING] summarizer: Model gemini-3.6-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+2026-11-30 16:16:17,809 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
+2026-11-30 16:16:24,950 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
+2026-11-30 16:16:37,057 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
+2026-11-30 16:16:43,148 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
+2026-11-30 16:16:55,267 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
+2026-11-30 16:17:01,430 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
+2026-11-30 16:17:18,567 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
+2026-11-30 16:17:24,671 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
+2026-11-30 16:17:36,774 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
+2026-11-30 16:17:42,876 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
+2026-11-30 16:17:54,953 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
+2026-11-30 16:18:01,056 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
+2026-11-30 16:18:13,951 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 6s
+2026-11-30 16:18:21,497 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 12s
+2026-11-30 16:18:33,498 [INFO] summarizer: Batch 4/12: 0/10 enriched with valid output
+2026-11-30 16:19:15,425 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 6s
+2026-11-30 16:19:23,102 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 12s
+2026-11-30 16:19:35,212 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
+2026-11-30 16:19:41,320 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
+2026-11-30 16:19:53,420 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
+2026-11-30 16:19:59,525 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
+2026-11-30 16:20:11,612 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
+2026-11-30 16:20:17,713 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
+2026-11-30 16:20:34,826 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
+2026-11-30 16:20:40,937 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
+2026-11-30 16:20:53,045 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
+2026-11-30 16:20:59,134 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
+2026-11-30 16:21:11,246 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
+2026-11-30 16:21:17,356 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
+2026-11-30 16:21:41,812 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 6s
+2026-11-30 16:21:47,907 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 12s
+2026-11-30 16:21:59,908 [INFO] summarizer: Batch 5/12: 0/10 enriched with valid output
+2026-11-30 16:22:05,016 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 6s
+2026-11-30 16:22:24,506 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 12s
+2026-11-30 16:22:36,623 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
+2026-11-30 16:22:42,742 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
+2026-11-30 16:22:54,886 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
+2026-11-30 16:23:00,993 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
+2026-11-30 16:23:13,110 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
+2026-11-30 16:23:19,280 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
+2026-11-30 16:23:36,391 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
+2026-11-30 16:23:42,499 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
+2026-11-30 16:23:54,606 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
+2026-11-30 16:24:00,727 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
+2026-11-30 16:24:12,831 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
+2026-11-30 16:24:18,998 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
+2026-11-30 16:24:33,264 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 6s
+2026-11-30 16:24:40,489 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 12s
+2026-11-30 16:24:52,491 [INFO] summarizer: Batch 6/12: 0/10 enriched with valid output
+2026-11-30 16:24:58,450 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 6s
+2026-11-30 16:25:05,272 [WARNING] summarizer: Model gemini-3.6-flash rate-limited, waiting 12s
+2026-11-30 16:25:17,371 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
+2026-11-30 16:25:23,479 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
+2026-11-30 16:25:35,593 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
+2026-11-30 16:25:41,693 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
+2026-11-30 16:25:53,789 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
+2026-11-30 16:25:59,889 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
+2026-11-30 16:26:17,003 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
+2026-11-30 16:26:23,118 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
+2026-11-30 16:26:35,230 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
+2026-11-30 16:26:41,327 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
+2026-11-30 16:26:53,433 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
+2026-11-30 16:26:59,539 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
+2026-11-30 16:28:11,574 [WARNING] summarizer: Model gemini-3.6-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+2026-11-30 16:28:11,574 [INFO] summarizer: Batch 7/12: 0/10 enriched with valid output
+2026-11-30 16:28:16,574 [INFO] summarizer: Batch 8/12: 0/10 enriched with valid output
+2026-11-30 16:28:21,574 [INFO] summarizer: Batch 9/12: 0/10 enriched with valid output
+2026-11-30 16:28:26,575 [INFO] summarizer: Batch 10/12: 0/10 enriched with valid output
+2026-11-30 16:28:31,575 [INFO] summarizer: Batch 11/12: 0/10 enriched with valid output
+2026-11-30 16:28:36,576 [INFO] summarizer: Batch 12/12: 0/7 enriched with valid output
+2026-11-30 16:28:36,576 [INFO] summarizer: Enriched 117 articles via Gemini. Non-Other: 42/117. Importance: {'پایین': 78, 'متوسط': 38, 'بالا': 1}
+2026-11-30 16:28:36,576 [INFO] main: Step 4/6 — No English users: skipping English enrichment (saves AI quota).
+2026-11-30 16:28:36,576 [INFO] main: Step 5/6 — Saving cache for instant on-demand responses...
+2026-11-30 16:28:36,583 [INFO] cache: Cache saved: fa (117 articles)
+2026-11-30 16:28:36,583 [INFO] main: Step 6/6 — Sending personalized digests...
+2026-11-30 16:28:36,619 [INFO] googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
+2026-11-30 16:28:37,312 [INFO] sender: Sending to 6 users
+2026-11-30 16:28:42,390 [INFO] sender: Sent digest (fa, interests=['product'], 5 messages)
+2026-11-30 16:28:47,065 [INFO] sender: Sent digest (fa, interests=['service', 'jewelry', 'accessory'], 4 messages)
+2026-11-30 16:28:52,885 [INFO] sender: Sent digest (fa, interests=['product'], 5 messages)
+2026-11-30 16:28:59,464 [INFO] sender: Sent digest (fa, interests=['product', 'automotive'], 6 messages)
+2026-11-30 16:29:06,075 [INFO] sender: Sent digest (fa, interests=['automotive', 'product', 'furniture', 'jewelry', 'accessory', 'service'], 6 messages)
+2026-11-30 16:29:07,156 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-11-30 16:29:07,624 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-11-30 16:29:11,036 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-11-30 16:29:11,481 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-11-30 16:29:12,517 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-11-30 16:29:12,953 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-11-30 16:29:14,004 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-11-30 16:29:14,501 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-11-30 16:29:14,502 [INFO] sender: Sent digest (fa, interests=['service'], 4 messages)
+2026-11-30 16:29:15,003 [INFO] main: === Done. ===
