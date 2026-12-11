@@ -1,114 +1,107 @@
-2026-12-10 20:02:12,779 [INFO] main: === Design News Bot starting ===
-2026-12-10 20:02:12,780 [INFO] main: Step 1/6 — Collecting...
-2026-12-10 20:02:12,915 [INFO] collector: RSS Fast Company Design -> 0 recent articles
-2026-12-10 20:02:12,926 [INFO] collector: RSS Gessato -> 0 recent articles
-2026-12-10 20:02:12,956 [INFO] collector: RSS The Dieline -> 5 recent articles
-2026-12-10 20:02:13,242 [INFO] collector: RSS ArchDaily -> 14 recent articles
-2026-12-10 20:02:13,545 [INFO] collector: RSS Google News: industrial design when:2d -> 16 recent articles
-2026-12-10 20:02:13,555 [INFO] collector: RSS Dezeen -> 8 recent articles
-2026-12-10 20:02:13,640 [INFO] collector: RSS Yanko Design -> 14 recent articles
-2026-12-10 20:02:13,680 [INFO] collector: RSS Design Milk -> 3 recent articles
-2026-12-10 20:02:13,722 [INFO] collector: RSS Designboom -> 7 recent articles
-2026-12-10 20:02:13,784 [INFO] collector: RSS Core77 -> 3 recent articles
-2026-12-10 20:02:13,960 [INFO] collector: RSS Google News: product design award when:2d -> 17 recent articles
-2026-12-10 20:02:13,999 [INFO] collector: RSS Creative Boom -> 3 recent articles
-2026-12-10 20:02:14,139 [INFO] collector: RSS Google News: "jewelry design" when:2d -> 7 recent articles
-2026-12-10 20:02:14,145 [INFO] collector: RSS Google News: "automotive design" concept when:2d -> 2 recent articles
-2026-12-10 20:02:14,148 [INFO] collector: RSS Google News: "furniture design" award when:2d -> 0 recent articles
-2026-12-10 20:02:14,168 [INFO] collector: RSS Surface -> 3 recent articles
-2026-12-10 20:02:14,238 [INFO] collector: RSS Dezeen Competitions -> 1 recent articles
-2026-12-10 20:02:14,285 [INFO] collector: Scraped Red Dot -> 2 recent articles
-2026-12-10 20:02:14,382 [INFO] collector: RSS Google News: design award winners when:2d -> 29 recent articles
-2026-12-10 20:02:14,410 [INFO] collector: RSS Google News: design competition when:2d -> 32 recent articles
-2026-12-10 20:02:14,685 [INFO] collector: RSS Wallpaper -> 10 recent articles
-2026-12-10 20:02:14,687 [INFO] collector: Total collected (before dedup): 176
-2026-12-10 20:02:14,687 [INFO] main: Step 2/6 — Deduplicating...
-2026-12-10 20:02:14,707 [INFO] dedup: Dedup: removed 13 duplicates, kept 163
-2026-12-10 20:02:14,707 [INFO] main: 163 unique articles
-2026-12-10 20:02:15,102 [INFO] googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
-2026-12-10 20:02:16,107 [INFO] main: Registered users: 6 | languages needed: ['fa']
-2026-12-10 20:02:16,107 [INFO] main: Step 3/6 — Enriching (fa)...
-2026-12-10 20:02:16,216 [INFO] summarizer: Gemini candidate models: ['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
-2026-12-10 20:02:40,875 [INFO] summarizer: Gemini OK via gemini-flash-latest (10 items)
-2026-12-10 20:02:40,876 [INFO] summarizer: Batch 1/17: 10/10 enriched with valid output
-2026-12-10 20:03:45,929 [WARNING] summarizer: Model gemini-flash-latest failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-12-10 20:04:46,005 [WARNING] summarizer: Model gemini-3.8-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-12-10 20:05:46,084 [WARNING] summarizer: Model gemini-3.7-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-12-10 20:06:09,610 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
-2026-12-10 20:06:09,611 [INFO] summarizer: Batch 2/17: 10/10 enriched with valid output
-2026-12-10 20:07:00,794 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
-2026-12-10 20:07:00,795 [INFO] summarizer: Batch 3/17: 10/10 enriched with valid output
-2026-12-10 20:07:52,992 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
-2026-12-10 20:07:52,993 [INFO] summarizer: Batch 4/17: 10/10 enriched with valid output
-2026-12-10 20:08:19,921 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
-2026-12-10 20:08:19,922 [INFO] summarizer: Batch 5/17: 10/10 enriched with valid output
-2026-12-10 20:08:51,493 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
-2026-12-10 20:08:51,493 [INFO] summarizer: Batch 6/17: 10/10 enriched with valid output
-2026-12-10 20:09:26,634 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
-2026-12-10 20:09:26,634 [INFO] summarizer: Batch 7/17: 10/10 enriched with valid output
-2026-12-10 20:10:21,970 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
-2026-12-10 20:11:07,644 [INFO] summarizer: Gemini OK via gemini-flash-latest (2 items)
-2026-12-10 20:11:07,645 [INFO] summarizer: Batch 8/17: 9/10 enriched with valid output
-2026-12-10 20:12:06,988 [INFO] summarizer: Gemini OK via gemini-flash-latest (10 items)
-2026-12-10 20:12:06,989 [INFO] summarizer: Batch 9/17: 10/10 enriched with valid output
-2026-12-10 20:12:14,070 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
-2026-12-10 20:13:20,102 [WARNING] summarizer: Model gemini-flash-latest failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-12-10 20:13:21,810 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
-2026-12-10 20:14:06,031 [INFO] summarizer: Gemini OK via gemini-3.8-flash (10 items)
-2026-12-10 20:14:06,032 [INFO] summarizer: Batch 10/17: 10/10 enriched with valid output
-2026-12-10 20:15:11,107 [WARNING] summarizer: Model gemini-3.8-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-12-10 20:16:11,183 [WARNING] summarizer: Model gemini-flash-latest failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-12-10 20:17:04,331 [INFO] summarizer: Gemini OK via gemini-3.7-flash (10 items)
-2026-12-10 20:17:04,332 [INFO] summarizer: Batch 11/17: 10/10 enriched with valid output
-2026-12-10 20:18:09,398 [WARNING] summarizer: Model gemini-3.7-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-12-10 20:19:09,476 [WARNING] summarizer: Model gemini-flash-latest failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-12-10 20:19:46,419 [INFO] summarizer: Gemini OK via gemini-3.8-flash (10 items)
-2026-12-10 20:19:46,420 [INFO] summarizer: Batch 12/17: 10/10 enriched with valid output
-2026-12-10 20:19:51,514 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
-2026-12-10 20:20:57,591 [WARNING] summarizer: Model gemini-3.8-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-12-10 20:21:57,668 [WARNING] summarizer: Model gemini-flash-latest failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-12-10 20:22:41,574 [INFO] summarizer: Gemini OK via gemini-3.7-flash (10 items)
-2026-12-10 20:22:41,575 [INFO] summarizer: Batch 13/17: 10/10 enriched with valid output
-2026-12-10 20:23:46,643 [WARNING] summarizer: Model gemini-3.7-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-12-10 20:24:46,702 [WARNING] summarizer: Model gemini-flash-latest failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-12-10 20:24:50,933 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 6s
-2026-12-10 20:24:57,030 [WARNING] summarizer: Model gemini-3.8-flash rate-limited, waiting 12s
-2026-12-10 20:25:30,938 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
-2026-12-10 20:25:36,032 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 6s
-2026-12-10 20:25:42,129 [WARNING] summarizer: Model gemini-flash-latest rate-limited, waiting 12s
-2026-12-10 20:26:54,199 [WARNING] summarizer: Model gemini-3.8-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-2026-12-10 20:26:54,288 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
-2026-12-10 20:27:02,208 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
-2026-12-10 20:27:36,785 [INFO] summarizer: Gemini OK via gemini-3.6-flash (2 items)
-2026-12-10 20:27:36,785 [INFO] summarizer: Batch 14/17: 10/10 enriched with valid output
-2026-12-10 20:27:41,786 [INFO] summarizer: Batch 15/17: 0/10 enriched with valid output
-2026-12-10 20:27:46,786 [INFO] summarizer: Batch 16/17: 0/10 enriched with valid output
-2026-12-10 20:27:51,786 [INFO] summarizer: Batch 17/17: 0/3 enriched with valid output
-2026-12-10 20:27:51,787 [INFO] summarizer: Enriched 163 articles via Gemini. Non-Other: 117/163. Importance: {'بالا': 12, 'متوسط': 68, 'پایین': 83}
-2026-12-10 20:27:51,787 [INFO] main: Step 4/6 — No English users: skipping English enrichment (saves AI quota).
-2026-12-10 20:27:51,787 [INFO] main: Step 5/6 — Saving cache for instant on-demand responses...
-2026-12-10 20:27:51,794 [INFO] cache: Cache saved: fa (163 articles)
-2026-12-10 20:27:51,795 [INFO] main: Step 6/6 — Sending personalized digests...
-2026-12-10 20:27:51,836 [INFO] googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
-2026-12-10 20:27:52,944 [INFO] sender: Sending to 6 users
-2026-12-10 20:28:00,111 [INFO] sender: Sent digest (fa, interests=['product'], 8 messages)
-2026-12-10 20:28:07,749 [INFO] sender: Sent digest (fa, interests=['service', 'jewelry', 'accessory'], 8 messages)
-2026-12-10 20:28:15,708 [INFO] sender: Sent digest (fa, interests=['product'], 8 messages)
-2026-12-10 20:28:24,635 [INFO] sender: Sent digest (fa, interests=['product', 'automotive'], 9 messages)
-2026-12-10 20:28:36,093 [INFO] sender: Sent digest (fa, interests=['automotive', 'product', 'furniture', 'jewelry', 'accessory', 'service'], 12 messages)
-2026-12-10 20:28:36,891 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-12-10 20:28:37,185 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-12-10 20:28:38,118 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-12-10 20:28:38,398 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-12-10 20:28:39,293 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-12-10 20:28:39,586 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-12-10 20:28:40,488 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-12-10 20:28:40,801 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-12-10 20:28:41,695 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-12-10 20:28:41,980 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-12-10 20:28:42,873 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-12-10 20:28:43,170 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-12-10 20:28:44,060 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-12-10 20:28:44,371 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
-2026-12-10 20:28:44,372 [INFO] sender: Sent digest (fa, interests=['service'], 7 messages)
-2026-12-10 20:28:44,873 [INFO] main: === Done. ===
+2026-12-11 21:16:46,025 [INFO] main: === Design News Bot starting ===
+2026-12-11 21:16:46,025 [INFO] main: Step 1/6 — Collecting...
+2026-12-11 21:16:46,196 [INFO] collector: RSS Gessato -> 2 recent articles
+2026-12-11 21:16:46,327 [INFO] collector: RSS The Dieline -> 3 recent articles
+2026-12-11 21:16:46,413 [INFO] collector: RSS ArchDaily -> 17 recent articles
+2026-12-11 21:16:46,467 [INFO] collector: RSS Fast Company Design -> 0 recent articles
+2026-12-11 21:16:46,499 [INFO] collector: RSS Dezeen -> 9 recent articles
+2026-12-11 21:16:46,534 [INFO] collector: RSS Yanko Design -> 16 recent articles
+2026-12-11 21:16:46,640 [INFO] collector: RSS Dezeen Competitions -> 3 recent articles
+2026-12-11 21:16:46,662 [INFO] collector: RSS Core77 -> 3 recent articles
+2026-12-11 21:16:46,775 [INFO] collector: RSS Creative Boom -> 0 recent articles
+2026-12-11 21:16:46,957 [INFO] collector: RSS Google News: "automotive design" concept when:2d -> 6 recent articles
+2026-12-11 21:16:46,978 [INFO] collector: RSS Google News: product design award when:2d -> 9 recent articles
+2026-12-11 21:16:46,980 [INFO] collector: RSS Google News: "jewelry design" when:2d -> 4 recent articles
+2026-12-11 21:16:47,098 [INFO] collector: RSS Wallpaper -> 7 recent articles
+2026-12-11 21:16:47,101 [INFO] collector: RSS Google News: industrial design when:2d -> 31 recent articles
+2026-12-11 21:16:47,126 [INFO] collector: RSS Google News: "furniture design" award when:2d -> 1 recent articles
+2026-12-11 21:16:47,180 [INFO] collector: RSS Google News: design competition when:2d -> 24 recent articles
+2026-12-11 21:16:47,189 [INFO] collector: RSS Design Milk -> 4 recent articles
+2026-12-11 21:16:47,212 [INFO] collector: RSS Google News: design award winners when:2d -> 36 recent articles
+2026-12-11 21:16:47,213 [INFO] collector: RSS Designboom -> 7 recent articles
+2026-12-11 21:16:47,394 [INFO] collector: RSS Surface -> 3 recent articles
+2026-12-11 21:16:47,763 [INFO] collector: Scraped Red Dot -> 2 recent articles
+2026-12-11 21:16:47,765 [INFO] collector: Total collected (before dedup): 187
+2026-12-11 21:16:47,765 [INFO] main: Step 2/6 — Deduplicating...
+2026-12-11 21:16:47,778 [INFO] dedup: Dedup: removed 13 duplicates, kept 174
+2026-12-11 21:16:47,778 [INFO] main: 174 unique articles
+2026-12-11 21:16:48,127 [INFO] googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
+2026-12-11 21:16:48,861 [INFO] main: Registered users: 6 | languages needed: ['fa']
+2026-12-11 21:16:48,861 [INFO] main: Step 3/6 — Enriching (fa)...
+2026-12-11 21:16:48,982 [INFO] summarizer: Gemini candidate models: ['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-11 21:17:34,098 [INFO] summarizer: Gemini OK via gemini-flash-latest (10 items)
+2026-12-11 21:17:34,098 [INFO] summarizer: Batch 1/18: 10/10 enriched with valid output
+2026-12-11 21:18:39,186 [WARNING] summarizer: Model gemini-flash-latest failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+2026-12-11 21:19:39,260 [WARNING] summarizer: Model gemini-3.8-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+2026-12-11 21:19:40,344 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
+2026-12-11 21:20:46,375 [WARNING] summarizer: Model gemini-3.7-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+2026-12-11 21:21:05,282 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
+2026-12-11 21:21:05,283 [INFO] summarizer: Batch 2/18: 10/10 enriched with valid output
+2026-12-11 21:21:49,007 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
+2026-12-11 21:21:49,008 [INFO] summarizer: Batch 3/18: 10/10 enriched with valid output
+2026-12-11 21:22:17,176 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
+2026-12-11 21:22:17,176 [INFO] summarizer: Batch 4/18: 10/10 enriched with valid output
+2026-12-11 21:22:37,671 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
+2026-12-11 21:22:37,672 [INFO] summarizer: Batch 5/18: 10/10 enriched with valid output
+2026-12-11 21:23:18,747 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
+2026-12-11 21:23:18,748 [INFO] summarizer: Batch 6/18: 10/10 enriched with valid output
+2026-12-11 21:23:45,576 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
+2026-12-11 21:23:45,577 [INFO] summarizer: Batch 7/18: 10/10 enriched with valid output
+2026-12-11 21:24:10,656 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
+2026-12-11 21:24:36,449 [INFO] summarizer: Gemini OK via gemini-flash-latest (1 items)
+2026-12-11 21:24:36,449 [INFO] summarizer: Batch 8/18: 9/10 enriched with valid output
+2026-12-11 21:25:32,227 [INFO] summarizer: Gemini OK via gemini-flash-latest (10 items)
+2026-12-11 21:25:32,227 [INFO] summarizer: Batch 9/18: 10/10 enriched with valid output
+2026-12-11 21:26:37,298 [WARNING] summarizer: Model gemini-flash-latest failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+2026-12-11 21:27:28,889 [INFO] summarizer: Gemini OK via gemini-3.8-flash (10 items)
+2026-12-11 21:27:28,890 [INFO] summarizer: Batch 10/18: 10/10 enriched with valid output
+2026-12-11 21:28:05,910 [INFO] summarizer: Gemini OK via gemini-3.8-flash (10 items)
+2026-12-11 21:28:05,910 [INFO] summarizer: Batch 11/18: 10/10 enriched with valid output
+2026-12-11 21:29:09,252 [INFO] summarizer: Gemini OK via gemini-3.8-flash (10 items)
+2026-12-11 21:29:09,252 [INFO] summarizer: Batch 12/18: 10/10 enriched with valid output
+2026-12-11 21:30:14,318 [WARNING] summarizer: Model gemini-3.8-flash failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+2026-12-11 21:31:14,380 [WARNING] summarizer: Model gemini-flash-latest failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+2026-12-11 21:31:16,058 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 6s
+2026-12-11 21:31:24,929 [WARNING] summarizer: Model gemini-3.7-flash rate-limited, waiting 12s
+2026-12-11 21:32:11,493 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
+2026-12-11 21:32:11,494 [INFO] summarizer: Batch 13/18: 10/10 enriched with valid output
+2026-12-11 21:32:50,739 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
+2026-12-11 21:32:50,739 [INFO] summarizer: Batch 14/18: 10/10 enriched with valid output
+2026-12-11 21:33:11,772 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
+2026-12-11 21:33:11,773 [INFO] summarizer: Batch 15/18: 10/10 enriched with valid output
+2026-12-11 21:33:34,290 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
+2026-12-11 21:33:34,290 [INFO] summarizer: Batch 16/18: 10/10 enriched with valid output
+2026-12-11 21:34:04,868 [INFO] summarizer: Gemini OK via gemini-3.6-flash (10 items)
+2026-12-11 21:34:04,869 [INFO] summarizer: Batch 17/18: 10/10 enriched with valid output
+2026-12-11 21:34:21,741 [INFO] summarizer: Gemini OK via gemini-3.6-flash (4 items)
+2026-12-11 21:34:21,741 [INFO] summarizer: Batch 18/18: 4/4 enriched with valid output
+2026-12-11 21:34:21,741 [INFO] summarizer: Enriched 174 articles via Gemini. Non-Other: 132/174. Importance: {'متوسط': 88, 'پایین': 62, 'بالا': 24}
+2026-12-11 21:34:21,741 [INFO] main: Step 4/6 — No English users: skipping English enrichment (saves AI quota).
+2026-12-11 21:34:21,741 [INFO] main: Step 5/6 — Saving cache for instant on-demand responses...
+2026-12-11 21:34:21,746 [INFO] cache: Cache saved: fa (174 articles)
+2026-12-11 21:34:21,746 [INFO] main: Step 6/6 — Sending personalized digests...
+2026-12-11 21:34:21,774 [INFO] googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
+2026-12-11 21:34:22,486 [INFO] sender: Sending to 6 users
+2026-12-11 21:34:35,474 [INFO] sender: Sent digest (fa, interests=['product'], 12 messages)
+2026-12-11 21:34:44,998 [INFO] sender: Sent digest (fa, interests=['service', 'jewelry', 'accessory'], 9 messages)
+2026-12-11 21:35:05,755 [INFO] sender: Sent digest (fa, interests=['product'], 12 messages)
+2026-12-11 21:35:24,228 [INFO] sender: Sent digest (fa, interests=['product', 'automotive'], 14 messages)
+2026-12-11 21:35:41,189 [INFO] sender: Sent digest (fa, interests=['automotive', 'product', 'furniture', 'jewelry', 'accessory', 'service'], 15 messages)
+2026-12-11 21:35:42,137 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-12-11 21:35:42,560 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-12-11 21:35:43,594 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-12-11 21:35:44,011 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-12-11 21:35:45,046 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-12-11 21:35:45,469 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-12-11 21:35:46,618 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-12-11 21:35:47,054 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-12-11 21:35:48,099 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-12-11 21:35:48,551 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-12-11 21:35:49,600 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-12-11 21:35:50,027 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-12-11 21:35:51,047 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-12-11 21:35:51,487 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-12-11 21:35:52,516 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-12-11 21:35:53,060 [ERROR] sender: Telegram send failed (403): {"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}
+2026-12-11 21:35:53,061 [INFO] sender: Sent digest (fa, interests=['service'], 8 messages)
+2026-12-11 21:35:53,563 [INFO] main: === Done. ===
