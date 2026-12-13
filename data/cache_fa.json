@@ -1,445 +1,1390 @@
 {
-  "generated_at": "2026-12-12T20:11:05.050162+00:00",
-  "count": 88,
+  "generated_at": "2026-12-13T19:40:51.085122+00:00",
+  "count": 106,
   "articles": [
     {
-      "title": "تبدیل خانه سنتی به اقامتگاه توسط Keiji Ashizawa Design",
-      "url": "https://www.gessato.com/house-by-the-kamo-river/",
+      "title": "بازسازی یک نانوایی خانوادگی در Lecce توسط Margine",
+      "url": "https://www.gessato.com/forno-schipa-by-margine/",
       "source": "Gessato",
-      "published": "2026-12-11T20:36:55+00:00",
-      "summary": "استودیوی Keiji Ashizawa Design یک خانه سنتی در Kyoto را به اقامتگاهی مدرن تبدیل کرده است. این خانه چشم‌اندازی مستقیم به Kamo River دارد. طراحی فضاها به گونه‌ای انجام شده که بیشترین ارتباط را با مناظر بیرونی برقرار کند.",
+      "published": "2026-12-13T08:18:58+00:00",
+      "summary": "استودیوی معماری Margine یک نانوایی خانوادگی را در شهر Lecce بازسازی کرده است. در این پروژه از کاشی‌های سفالی دست‌ساز و مبلمان بلوط سفید استفاده شده است. سالن غذاخوری کوچک آن زیر طاق‌های ستاره‌ای سنتی قرار دارد.",
       "keywords": [
-        "معماری سنتی",
-        "بازسازی",
-        "اقامتگاه",
-        "طراحی فضا"
-      ],
-      "category": "سایر",
-      "importance": "متوسط"
-    },
-    {
-      "title": "طراحی خانه مسکونی YM House توسط Leo Romano",
-      "url": "https://www.archdaily.com/1189731/ym-house-leo-romano",
-      "source": "ArchDaily",
-      "published": "2026-12-12T13:00:00+00:00",
-      "summary": "پروژه YM House در Goiânia با ترکیب لوورهای عمودی، سقف سبز و احجام نیمه‌شفاف ساخته شده است. این طرح چالش تأمین حریم خصوصی را در معماری مسکونی معاصر برطرف می‌کند. فضاهای داخلی خانه به شکل کامل به سوی باغ باز می‌شوند.",
-      "keywords": [
-        "معماری مسکونی",
-        "لوور عمودی",
-        "سقف سبز",
-        "حریم خصوصی"
-      ],
-      "category": "سایر",
-      "importance": "متوسط"
-    },
-    {
-      "title": "اجرای ساختمان مسکونی Oborishte 26 توسط NiMa Design",
-      "url": "https://www.archdaily.com/1189056/oborishte-26-nima-design",
-      "source": "ArchDaily",
-      "published": "2026-12-12T10:00:00+00:00",
-      "summary": "استودیوی NiMa Design ساختمانی مسکونی با نمای آجری باربر در مرکز تاریخی Sofia طراحی کرده است. سازه باربر نما امکان خلق پلان‌های داخلی بدون ستون را فراهم ساخته است. این بنا روی زمین یک ساختمان تخریب‌شده از دوران بروتالیسم اجرا شده است.",
-      "keywords": [
-        "نمای آجری",
-        "سازه باربر",
-        "پلان آزاد",
-        "معماری مسکونی"
-      ],
-      "category": "سایر",
-      "importance": "متوسط"
-    },
-    {
-      "title": "بررسی هویت معماری قزاقستان از برنامه‌های شوروی تا Foster",
-      "url": "https://www.archdaily.com/1189380/from-moscows-plans-to-fosters-renderings-a-century-of-outsourced-kazakhstans-identity",
-      "source": "ArchDaily",
-      "published": "2026-12-12T07:30:00+00:00",
-      "summary": "این یادداشت به تحلیل رابطه معماری و شکل‌گیری هویت ملی در قزاقستان در یک قرن گذشته می‌پردازد. این مسیر از طرح‌های دوران شوروی آغاز شده و به رندرهای امروزی استودیوی Foster رسیده است. مقاله تأکید می‌کند که آثار معماری هرگز بی‌طرف نبوده و بازتاب اولویت‌های سیاسی و فرهنگی هستند.",
-      "keywords": [
-        "هویت ملی",
-        "نقد معماری",
-        "برنامه‌ریزی شهری"
-      ],
-      "category": "سایر",
-      "importance": "پایین"
-    },
-    {
-      "title": "معرفی پروژه Rhythm Barns اثر Julius Taminiau Architects T.A.O.",
-      "url": "https://www.archdaily.com/1188646/rhythm-barns-julius-taminiau-architects-tao",
-      "source": "ArchDaily",
-      "published": "2026-12-12T06:00:00+00:00",
-      "summary": "این پروژه بر پایه فرم‌های ساده، بازشوهای بزرگ و خطوط تیره طراحی شده است. تخته‌های چوبی و پنجره‌ها ریتمی متغیر و بصری را در نما شکل داده‌اند. با نزدیک‌تر شدن به بنا، حجم یکپارچه به جزییاتی متنوع تبدیل می‌شود.",
-      "keywords": [
-        "معماری چوبی",
-        "نمای سازه",
-        "ریتم در طراحی"
-      ],
-      "category": "سایر",
-      "importance": "متوسط"
-    },
-    {
-      "title": "خانه پیش‌ساخته مدرن اثر Hennessey Architecture در کالیفرنیا",
-      "url": "https://www.wallpaper.com/architecture/residential/prefab-permanence-hennessey-architecture-usa",
-      "source": "Wallpaper",
-      "published": "2026-12-12T16:00:00+00:00",
-      "summary": "پروژه Prefab Permanence توسط Hennessey Architecture در منطقه San Carlos کالیفرنیا اجرا شده است. این طرح از ترکیب رویکرد مینیمال با بازی انقباض و انبساط فضایی بهره می‌برد. خانه نشان‌دهنده ظرفیت‌های معماری پیش‌ساخته برای خلق فضاهای پایدار و تجربی است.",
-      "keywords": [
-        "خانه پیش‌ساخته",
-        "مینیمالیسم",
-        "طراحی مدولار",
-        "مسکونی"
-      ],
-      "category": "سایر",
-      "importance": "متوسط"
-    },
-    {
-      "title": "دیدگاه‌های Christine Gachot درباره هنر میزبانی و طراحی",
-      "url": "https://www.wallpaper.com/entertaining/hosting/christine-gachot-hosting-tips",
-      "source": "Wallpaper",
-      "published": "2026-12-12T13:00:00+00:00",
-      "summary": "طراح داخلی Christine Gachot دیدگاه‌های خود درباره طراحی رویدادها و فضاهای گردهمایی را مطرح کرده است. او نشان می‌دهد که چگونه می‌توان فضایی برای پیوند عاطفی و الهام‌بخشی میان افراد ایجاد کرد. به عقیده او هنر میزبانی یکی از لذت‌بخش‌ترین تجربه‌های مشترک انسانی است.",
-      "keywords": [
-        "طراحی داخلی",
-        "هنر میزبانی",
-        "طراحی تجربه"
-      ],
-      "category": "سایر",
-      "importance": "پایین"
-    },
-    {
-      "title": "افتتاح مجموعه چندمنظوره Ergon House در Covent Garden",
-      "url": "https://www.wallpaper.com/travel/restaurants/ergon-restaurant-covent-garden-uk",
-      "source": "Wallpaper",
-      "published": "2026-12-12T10:00:00+00:00",
-      "summary": "مجموعه Ergon House با ترکیب رستوران یونانی، کافه، فروشگاه مواد غذایی و هتل در Covent Garden لندن افتتاح شد. طراحی این مکان رویکردی مدرن و شهری را در کنار سنت‌های سنتی غذا به نمایش می‌گذارد. این فضا تجربه‌ای یکپارچه از مهمان‌نوازی و فرهنگ غذایی مدیترانه‌ای ارائه می‌دهد.",
-      "keywords": [
-        "طراحی مهمان‌پذیری",
-        "طراحی رستوران",
-        "فضای چندمنظوره"
-      ],
-      "category": "سایر",
-      "importance": "پایین"
-    },
-    {
-      "title": "رستوران محلی Ralphie's توسط Tom Booton در لندن",
-      "url": "https://www.wallpaper.com/travel/restaurants/ralphies-london-review",
-      "source": "Wallpaper",
-      "published": "2026-12-12T08:00:00+00:00",
-      "summary": "سرآشپز Tom Booton یک رستوران بریتانیایی محلی و شیک در منطقه Belgravia افتتاح کرده است. ایده و کانسپت شکل‌گیری Ralphie's از یک سگ خانگی محبوب الهام گرفته شده است. این فضا با طراحی گرم و دعوت‌کننده برای پذیرایی از ساکنان محله شکل گرفته است.",
-      "keywords": [
-        "طراحی رستوران",
-        "هویت فضایی",
-        "طراحی محلی"
-      ],
-      "category": "سایر",
-      "importance": "پایین"
-    },
-    {
-      "title": "بازتولید مبلمان کلاسیک Unicorn اثر Vladimir Kagan در Holly Hunt",
-      "url": "https://www.wallpaper.com/design-interiors/vladimir-kagan-unicorn-collection",
-      "source": "Wallpaper",
-      "published": "2026-12-12T07:00:00+00:00",
-      "summary": "برند Holly Hunt تولید پنج اثر کلاسیک از طراحی‌های Vladimir Kagan در دوران Space Age را آغاز کرده است. این مجموعه موسوم به Unicorn با الهام از مجسمه‌های Brâncuși شکل گرفته است. این مبلمان به دلیل انحناها و فرم‌های آینده‌نگرانه خود شهرت دارند.",
-      "keywords": [
-        "مبلمان مدرن",
-        "بازتولید",
-        "فرم آینده‌نگرانه",
-        "طراحی مبلمان"
+        "بازسازی نانوایی",
+        "مبلمان بلوط",
+        "کاشی سفالی"
       ],
       "category": "مبلمان",
       "importance": "متوسط"
     },
     {
-      "title": "بازسازی استودیوی Peter Blake در Pitzhanger Manor & Gallery",
-      "url": "https://www.wallpaper.com/art/exhibitions-shows/peter-blake-pitzhanger-manor-and-gallery-london-review",
-      "source": "Wallpaper",
-      "published": "2026-12-12T06:00:00+00:00",
-      "summary": "Peter Blake استودیوی شخصی خود را در فضای معماری Pitzhanger Manor & Gallery بازسازی کرده است. این نمایشگاه ابزارها، منابع الهام و آثار نیمه‌کاره این هنرمند را به نمایش می‌گذارد. مخاطبان در این رویداد با فرایند خلق آثار او از نزدیک آشنا می‌شوند.",
+      "title": "بازسازی آپارتمان Varda توسط Esquadra Arquitetos در Brasília",
+      "url": "https://www.archdaily.com/1189824/varda-apartment-esquadra-arquitetos",
+      "source": "ArchDaily",
+      "published": "2026-12-13T13:00:00+00:00",
+      "summary": "استودیوی Esquadra Arquitetos یک آپارتمان ۱۳۱ متری را در Brasília بازسازی کرده است. این پروژه برای ادای احترام به فیلم‌ساز Agnès Varda نام‌گذاری شده است. طراحی فضاهای مختلف آن بر اساس پیوند با هنرهای دیداری-شنیداری انجام گرفته است.",
       "keywords": [
-        "نمایشگاه طراحی",
-        "فضای کار",
-        "طراحی استودیو",
-        "فرایند خلاقانه"
+        "بازسازی آپارتمان",
+        "طراحی داخلی",
+        "هنرهای دیداری"
       ],
-      "category": "همایش‌ها و رویدادها",
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "بازسازی آپارتمان Sunset توسط Atelier d'Architecture Gardera-Pastre",
+      "url": "https://www.archdaily.com/1189715/sunset-apartment-atelier-darchitecture-gardera-pastre",
+      "source": "ArchDaily",
+      "published": "2026-12-13T10:00:00+00:00",
+      "summary": "استودیوی Atelier d'Architecture Gardera-Pastre یک آپارتمان ۵۷ متری به نام Sunset را بازسازی کرده است. این واحد در ساختمانی متعلق به اوایل دهه ۱۹۷۰ و در نزدیکی Côte des Basques در Biarritz قرار دارد. این ساختمان در اصل ترکیبی از اقامتگاه خصوصی و هتل بوده است.",
+      "keywords": [
+        "بازسازی آپارتمان",
+        "طراحی داخلی",
+        "آپارتمان کوچک"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "بررسی ۵ پروژه برای تبدیل مسیرهای آبی به بسترهای شهری",
+      "url": "https://www.archdaily.com/1189384/floating-futures-5-projects-turning-waterways-into-civic-platforms",
+      "source": "ArchDaily",
+      "published": "2026-12-13T07:30:00+00:00",
+      "summary": "برنامه‌ریزی مدرن شهری دیگر آب را صرفاً یک مرز محدودکننده نمی‌داند. پروژه‌های جدید نظیر احیای رودخانه Cheongye در Seoul آب را به بستری برای تعاملات شهری تبدیل کرده‌اند. این رویکرد نگاه جدیدی به طراحی فضاهای عمومی و پایداری شهری ارائه می‌دهد.",
+      "keywords": [
+        "طراحی شهری",
+        "فضای شهری",
+        "مسیرهای آبی",
+        "پایداری شهری"
+      ],
+      "category": "پایداری و محیط زیست",
       "importance": "متوسط"
     },
     {
-      "title": "افتتاح رستوران Daphne توسط Frederik Bille Brahe در Copenhagen",
-      "url": "https://www.wallpaper.com/travel/restaurants/daphne-restaurant-copenhagen-review",
-      "source": "Wallpaper",
-      "published": "2026-12-12T05:00:00+00:00",
-      "summary": "Frederik Bille Brahe رستوران جدیدی به نام Daphne را در Copenhagen راه‌اندازی کرد. این سرآشپز برجسته ساخت رستوران را نوعی هنر دستی اصیل می‌داند. طراحی فضا بر خلق تجربه‌ای صمیمی و متمایز از پذیرایی تمرکز دارد.",
+      "title": "طراحی خانه مهمان Ericsson توسط استودیوی DinellJohansson",
+      "url": "https://www.archdaily.com/1189215/guest-house-ericsson-dinelljohansson",
+      "source": "ArchDaily",
+      "published": "2026-12-13T06:00:00+00:00",
+      "summary": "استودیوی DinellJohansson یک خانه مهمان برای دوست و همکار قدیمی خود Björn Ericsson طراحی کرده است. این پروژه فضایی جدید برای پذیرایی از مهمانان در خانه تابستانی او فراهم می‌کند. طراحی پروژه بر سادگی و ایجاد حس صمیمیت تمرکز دارد.",
+      "keywords": [
+        "خانه مهمان",
+        "معماری اقامتی",
+        "طراحی فضایی"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "طراحی ترمینال Socar Terminal Jeju توسط BOUNDLESS Architects",
+      "url": "https://www.archdaily.com/1189924/socar-terminal-jeju-boundless-architects",
+      "source": "ArchDaily",
+      "published": "2026-12-12T21:00:00+00:00",
+      "summary": "استودیوی BOUNDLESS Architects ترمینال Socar Terminal Jeju را بین کوه Hallasan و دریا در مقابل Jeju International Airport طراحی کرده است. این پروژه تحویل خودرو را به تجربه‌ای فضایی با طبیعت جزیره تبدیل می‌کند. معماری آن به فرآیند جابه‌جایی عمق فضایی بخشیده است.",
+      "keywords": [
+        "ترمینال خودرو",
+        "طراحی فضایی",
+        "معماری پایانه"
+      ],
+      "category": "سایر",
+      "importance": "متوسط"
+    },
+    {
+      "title": "ساخت هتل بتنی توسط Espacio 18 Arquitectura در Mexico",
+      "url": "https://www.dezeen.com/2026/12/13/damajuana-hotel-espacio-18-oaxaca/",
+      "source": "Dezeen",
+      "published": "2026-12-13T11:00:00+00:00",
+      "summary": "استودیوی مکزیکی Espacio 18 Arquitectura یک هتل بتنی در استان Oaxaca ساخته است. این هتل از چهار بلوک با پوشش آهکی در اطراف حیاط‌ها و استخر تشکیل شده است. دیوارهای خاکستری-سبز و جزئیات چوبی به این بنای بتنی گرما بخشیده‌اند.",
+      "keywords": [
+        "هتل بتنی",
+        "طراحی اقامتی",
+        "جزئیات چوبی"
+      ],
+      "category": "سایر",
+      "importance": "متوسط"
+    },
+    {
+      "title": "معرفی هشت اتاق نشیمن با پنل‌های چوبی گرم و طبیعی",
+      "url": "https://www.dezeen.com/2026/12/13/living-rooms-wooden-panelling-organic-touch/",
+      "source": "Dezeen",
+      "published": "2026-12-13T10:00:00+00:00",
+      "summary": "مجله Dezeen در مجموعه جدید خود هشت اتاق نشیمن با دیوارپوش‌های چوبی را معرفی کرده است. این پنل‌های چوبی حس ارگانیک و فضایی گرم و صمیمی ایجاد می‌کنند. طرح‌ها از فضاهای باز با سکوهای بلند تا کنج‌های دنج مطالعه متغیر هستند.",
+      "keywords": [
+        "پنل چوبی",
+        "دیوارپوش چوبی",
+        "دکوراسیون نشیمن",
+        "طراحی داخلی"
+      ],
+      "category": "مبلمان",
+      "importance": "پایین"
+    },
+    {
+      "title": "طراحی رستوران Jabr Chicken در Copenhagen توسط Kristina Dam",
+      "url": "https://www.dezeen.com/2026/12/13/kristina-dam-chicken-shop-copenhagen-jabr/",
+      "source": "Dezeen",
+      "published": "2026-12-13T06:00:00+00:00",
+      "summary": "طراح دانمارکی Kristina Dam سبک اسکاندیناوی را با فضای فست‌فود در رستوران Jabr Chicken ترکیب کرده است. استودیوی Kristina Dam Studio طراحی هویت بصری و دکوراسیون داخلی این رستوران را در Copenhagen بر عهده داشت. در طراحی این پروژه از گرافیک دو رنگ و مبلمان سفارشی استفاده شده است.",
       "keywords": [
         "طراحی رستوران",
-        "فضای پذیرایی",
         "طراحی داخلی",
-        "تجربه غذاخوری"
+        "هویت بصری",
+        "سبک اسکاندیناوی"
       ],
       "category": "سایر",
-      "importance": "پایین"
-    },
-    {
-      "title": "معرفی ده درخت کریسمس شاخص در هتل‌های جهان",
-      "url": "https://www.wallpaper.com/travel/hotel-christmas-trees-around-the-world-2026",
-      "source": "Wallpaper",
-      "published": "2026-12-11T20:33:31+00:00",
-      "summary": "این گزارش ده درخت کریسمس با طراحی خلاقانه در هتل‌های برجسته سراسر دنیا را بررسی می‌کند. این المان‌های فصلی با رویکردهای بصری منحصربه‌فرد شکل گرفته‌اند. جلوه بصری این سازه‌ها ارزش بازدید از نزدیک را برای مسافران دارد.",
-      "keywords": [
-        "تزیینات فصلی",
-        "طراحی دکوراسیون",
-        "طراحی هتل",
-        "المان بصری"
-      ],
-      "category": "سایر",
-      "importance": "پایین"
-    },
-    {
-      "title": "طراحی دوربین آویز کیف با قابلیت نمایش مستقل عکس‌ها",
-      "url": "https://www.yankodesign.com/2026/12/12/a-bag-charm-camera-that-shows-your-photos-without-a-phone/?utm_source=rss&utm_medium=rss&utm_campaign=a-bag-charm-camera-that-shows-your-photos-without-a-phone",
-      "source": "Yanko Design",
-      "published": "2026-12-12T18:20:11+00:00",
-      "summary": "این محصول یک دوربین مینیاتوری در قالب آویز کیف است که نیازی به اتصال گوشی هوشمند ندارد. عکس‌های ثبت‌شده بلافاصله روی نمایشگر کوچک دستگاه قابل مشاهده هستند. این گجت تجربه‌ای نوستالژیک و بدون دغدغه‌ی دیجیتال فراهم می‌کند.",
-      "keywords": [
-        "دوربین مینیاتوری",
-        "آویز کیف",
-        "طراحی گجت",
-        "عکاسی سریع"
-      ],
-      "category": "طراحی محصول",
       "importance": "متوسط"
     },
     {
-      "title": "تبدیل بدنه فندک Zippo به چراغ‌قوه جیبی کاربردی",
-      "url": "https://www.yankodesign.com/2026/12/12/a-pocket-flashlight-hidden-inside-a-classic-zippo-case/?utm_source=rss&utm_medium=rss&utm_campaign=a-pocket-flashlight-hidden-inside-a-classic-zippo-case",
+      "title": "کنترلر بی‌سیم جدید 8BitDo با طرح نوستالژیک SNES",
+      "url": "https://www.yankodesign.com/2026/12/13/8bitdo-brings-snes-style-to-pc-gaming-without-the-cord/?utm_source=rss&utm_medium=rss&utm_campaign=8bitdo-brings-snes-style-to-pc-gaming-without-the-cord",
       "source": "Yanko Design",
-      "published": "2026-12-12T14:20:30+00:00",
-      "summary": "این طراحی نوآورانه چراغ‌قوه‌ای جیبی را درون بدنه فلزی و کلاسیک فندک Zippo جای داده است. این محصول با تغییر کاربری فندک‌های بدون استفاده، ابزاری کاربردی برای استفاده روزمره می‌سازد. مکانیسم آشنای باز و بسته‌شدن درب فلزی در این وسیله حفظ شده است.",
+      "published": "2026-12-13T18:20:50+00:00",
+      "summary": "برند 8BitDo یک کنترلر گیمینگ بی‌سیم جدید با الهام از طراحی کلاسیک SNES معرفی کرده است. این دسته بازی برای کاربران PC طراحی شده و تجربه بازی‌های نوستالژیک را بدون سیم فراهم می‌کند.",
       "keywords": [
-        "چراغ‌قوه جیبی",
-        "تغییر کاربری",
-        "محصول روزمره",
-        "بدنه فلزی"
+        "کنترلر گیمینگ",
+        "دسته بازی",
+        "طراحی نوستالژیک",
+        "بازی کامپیوتری"
       ],
-      "category": "طراحی محصول",
+      "category": "لوازم الکترونیکی",
       "importance": "متوسط"
     },
     {
-      "title": "معرفی پنج ابزار برنامه‌ریزی برای افراد بدون نظم پایدار",
-      "url": "https://www.yankodesign.com/2026/12/12/5-planning-tools-for-people-who-never-finish-a-planner/?utm_source=rss&utm_medium=rss&utm_campaign=5-planning-tools-for-people-who-never-finish-a-planner",
+      "title": "تبدیل اسکوتر Yamaha XMAX به یک وسیله سفارشی آینده‌نگرانه",
+      "url": "https://www.yankodesign.com/2026/12/13/a-yamaha-xmax-scooter-just-became-a-custom-hubless-alien-spaceship/?utm_source=rss&utm_medium=rss&utm_campaign=a-yamaha-xmax-scooter-just-became-a-custom-hubless-alien-spaceship",
       "source": "Yanko Design",
-      "published": "2026-12-12T12:40:35+00:00",
-      "summary": "این مجموعه پنج ابزار برنامه‌ریزی با ساختار متفاوتی برای جلوگیری از رها کردن دفترچه‌ها ارائه می‌دهد. انعطاف‌پذیری در فرمت صفحات مانع از ایجاد حس منفی ناشی از روزهای خالی می‌شود. این ابزارها با طراحی شناور مسیر سازمان‌دهی کارهای روزانه را ساده می‌کنند.",
+      "published": "2026-12-13T16:20:14+00:00",
+      "summary": "استودیوی MWM Custom اسکوتر شهری Yamaha XMAX 250 را به یک طرح سفارشی بدون توپی و شبیه به سفینه‌های فضایی تبدیل کرده است. این پروژه ظاهری کاملاً متفاوت و مدرن به این اسکوتر کاربردی بخشیده است.",
       "keywords": [
-        "دفتر برنامه‌ریزی",
-        "لوازم‌التحریر",
-        "مدیریت زمان",
+        "اسکوتر سفارشی",
+        "طراحی آینده‌نگرانه",
+        "وسایل نقلیه"
+      ],
+      "category": "خودرو",
+      "importance": "متوسط"
+    },
+    {
+      "title": "رونمایی Xiaomi از اسپیکر هوشمند Smart Speaker 2 Pro",
+      "url": "https://www.yankodesign.com/2026/12/13/xiaomis-smart-speaker-2-pro-looks-like-a-homepod-mini-that-grew-a-personality/?utm_source=rss&utm_medium=rss&utm_campaign=xiaomis-smart-speaker-2-pro-looks-like-a-homepod-mini-that-grew-a-personality",
+      "source": "Yanko Design",
+      "published": "2026-12-13T14:20:15+00:00",
+      "summary": "اسپیکر هوشمند جدید Xiaomi با نام Smart Speaker 2 Pro طراحی متمایزی شبیه به HomePod mini دارد. این محصول علاوه بر پخش صدا، ویژگی‌های بصری و تعاملی جدیدی برای کاربران ارائه می‌دهد.",
+      "keywords": [
+        "اسپیکر هوشمند",
+        "طراحی تعاملی",
+        "لوازم خانگی"
+      ],
+      "category": "لوازم الکترونیکی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "۵ گجت برتر با طراحی رترو در December 2026",
+      "url": "https://www.yankodesign.com/2026/12/13/5-best-retro-tech-gadgets-of-december-2026/?utm_source=rss&utm_medium=rss&utm_campaign=5-best-retro-tech-gadgets-of-december-2026",
+      "source": "Yanko Design",
+      "published": "2026-12-13T12:40:07+00:00",
+      "summary": "این فهرست شامل برترین گجت‌های فناوری با طراحی نوستالژیک و رترو است. از نوار کاست بدون نوار تا دوربین‌های فانتزی و گوشی‌های تاشو در این لیست دیده می‌شوند.",
+      "keywords": [
+        "گجت رترو",
+        "طراحی نوستالژیک",
+        "فناوری"
+      ],
+      "category": "لوازم الکترونیکی",
+      "importance": "پایین"
+    },
+    {
+      "title": "۵ هدیه و کشف طراحی متمایز برای Christmas",
+      "url": "https://www.yankodesign.com/2026/12/12/5-thoughtful-christmas-gifts-and-design-finds-youll-want-to-keep-for-yourself/?utm_source=rss&utm_medium=rss&utm_campaign=5-thoughtful-christmas-gifts-and-design-finds-youll-want-to-keep-for-yourself",
+      "source": "Yanko Design",
+      "published": "2026-12-13T02:45:28+00:00",
+      "summary": "مجموعه‌ای از هدایای کاربردی و محصولات طراحی خلاقانه معرفی شده‌اند که زندگی روزمره را بهبود می‌بخشند. این اشیاء علاوه بر زیبایی، کارایی بالایی در طول سال دارند.",
+      "keywords": [
+        "هدایای طراحی",
+        "محصولات خلاقانه",
         "طراحی کاربردی"
       ],
       "category": "طراحی محصول",
       "importance": "پایین"
     },
     {
-      "title": "هویت بصری جدید SOLAKAKA با تمرکز بر حس لذت",
-      "url": "https://www.yankodesign.com/2026/12/11/solakaka-thinks-your-gear-should-bring-you-joy-not-just-specs/?utm_source=rss&utm_medium=rss&utm_campaign=solakaka-thinks-your-gear-should-bring-you-joy-not-just-specs",
+      "title": "معرفی مداد فلزی بدون نیاز به تراشیده شدن",
+      "url": "https://www.yankodesign.com/2026/12/12/a-no-sharpen-metal-pencil-makes-an-actually-useful-stocking-stuffer/?utm_source=rss&utm_medium=rss&utm_campaign=a-no-sharpen-metal-pencil-makes-an-actually-useful-stocking-stuffer",
       "source": "Yanko Design",
-      "published": "2026-12-12T02:45:11+00:00",
-      "summary": "برند SOLAKAKA هویت سازمانی خود را برای تمرکز بیشتر بر ایجاد حس لذت بازطراحی کرد. این شرکت طراحی تجهیزات جانبی بازی را فراتر از مشخصات فنی معمول تعریف می‌کند. این رویکرد جدید تجربه‌ای احساسی‌تر و پرانرژی‌تر به کاربران ارائه می‌دهد.",
+      "published": "2026-12-13T00:30:36+00:00",
+      "summary": "این مداد فلزی جدید بدون نیاز به تراشیدن کار می‌کند و گزینه‌ای ایده‌آل برای علاقمندان به نوشت‌افزار است. این محصول با دوام بالا، جایگزینی پایدار برای مدادهای سنتی محسوب می‌شود.",
       "keywords": [
-        "تجهیزات گیمینگ",
-        "هویت بصری",
-        "طراحی احساس‌گرا",
-        "لوازم جانبی"
-      ],
-      "category": "لوازم الکترونیکی",
-      "importance": "متوسط"
-    },
-    {
-      "title": "بررسی TDM Neo هدفونی با قابلیت تبدیل به بلندگو",
-      "url": "https://www.yankodesign.com/2026/12/11/tdm-neo-review-these-2-in-1-headphones-twist-into-a-wireless-speaker-but-the-bass-stole-the-show/?utm_source=rss&utm_medium=rss&utm_campaign=tdm-neo-review-these-2-in-1-headphones-twist-into-a-wireless-speaker-but-the-bass-stole-the-show",
-      "source": "Yanko Design",
-      "published": "2026-12-12T00:30:38+00:00",
-      "summary": "محصول TDM Neo هدفونی دوکاره است که با چرخش گوشی‌ها به بلندگوی بی‌سیم تبدیل می‌شود. کیفیت باس قدرتمند این محصول ویژگی برجسته آن در تست‌های عملکردی است. این دستگاه انعطاف بالایی برای پخش شخصی یا گروهی موسیقی فراهم می‌آورد.",
-      "keywords": [
-        "هدفون تبدیل‌پذیر",
-        "بلندگوی بی‌سیم",
-        "طراحی آکوستیک",
-        "گجت دوکاره"
-      ],
-      "category": "لوازم الکترونیکی",
-      "importance": "متوسط"
-    },
-    {
-      "title": "معرفی پنج طراحی نورپردازی برتر برای فضاهای تاریک زمستان",
-      "url": "https://www.yankodesign.com/2026/12/11/5-best-lighting-designs-of-december-2026-for-rooms-that-get-dark-early/?utm_source=rss&utm_medium=rss&utm_campaign=5-best-lighting-designs-of-december-2026-for-rooms-that-get-dark-early",
-      "source": "Yanko Design",
-      "published": "2026-12-11T23:40:10+00:00",
-      "summary": "این گزارش پنج طراحی شاخص روشنایی برای غلبه بر تاریکی زودهنگام در روزهای زمستانی را معرفی می‌کند. این چراغ‌ها با پر کردن نقاط کور خانه، گرمای محیط زندگی را دوچندان می‌سازند. زیبایی فرم و کارایی نوری متوازن ویژگی مشترک این محصولات است.",
-      "keywords": [
-        "طراحی روشنایی",
-        "نورپردازی موضعی",
-        "چراغ دکوراتیو",
-        "فضای داخلی"
+        "مداد فلزی",
+        "نوشت‌افزار",
+        "طراحی پایدار"
       ],
       "category": "طراحی محصول",
       "importance": "پایین"
     },
     {
-      "title": "طراحی مفهومی چراغ رومیزی با استفاده از iPhone",
-      "url": "https://www.yankodesign.com/2026/12/11/this-desk-lamp-concept-uses-an-iphone-as-its-lamp-head/?utm_source=rss&utm_medium=rss&utm_campaign=this-desk-lamp-concept-uses-an-iphone-as-its-lamp-head",
+      "title": "کانسپت گوشی الهام‌گرفته از Samsung با اکشن‌کم جداشونده",
+      "url": "https://www.yankodesign.com/2026/12/12/this-samsung-inspired-phone-concept-turns-the-camera-bump-into-a-detachable-action-cam/?utm_source=rss&utm_medium=rss&utm_campaign=this-samsung-inspired-phone-concept-turns-the-camera-bump-into-a-detachable-action-cam",
       "source": "Yanko Design",
-      "published": "2026-12-11T22:30:42+00:00",
-      "summary": "این ایده چراغ رومیزی از منبع نور iPhone به عنوان سرچراغ خود بهره می‌برد. کاربر با قرار دادن تلفن در این جایگاه از حواس‌پرتی در زمان مطالعه یا کار دور می‌ماند. این ایده استفاده متفاوتی از اشیای همراه برای بهبود فضای کار ارائه می‌دهد.",
+      "published": "2026-12-12T23:30:06+00:00",
+      "summary": "این طرح مفهومی جدید، برآمدگی دوربین گوشی‌های هوشمند الهام‌گرفته از Samsung را به یک اکشن‌کم جداشونده تبدیل می‌کند. این نوآوری امکان عکاسی و فیلم‌برداری ماجراجویانه را بدون نیاز به دوربین مجزا فراهم می‌سازد.",
       "keywords": [
-        "چراغ رومیزی",
-        "طراحی کانسپت",
-        "تمرکز کاری",
-        "لوازم جانبی"
+        "گوشی هوشمند",
+        "دوربین جداشونده",
+        "کانسپت طراحی"
       ],
-      "category": "طراحی محصول",
+      "category": "لوازم الکترونیکی",
       "importance": "متوسط"
     },
     {
-      "title": "مدل جدید LEGO Technic از Ferrari F80 رونمایی شد",
-      "url": "https://www.yankodesign.com/2026/12/11/legos-269-99-technic-ferrari-f80-has-a-v6-butterfly-doors-and-no-gearbox/?utm_source=rss&utm_medium=rss&utm_campaign=legos-269-99-technic-ferrari-f80-has-a-v6-butterfly-doors-and-no-gearbox",
+      "title": "اسپیکرهایی با طرح برگ برای هماهنگی با دکوراسیون خانه",
+      "url": "https://www.yankodesign.com/2026/12/12/these-leaf-patterned-speakers-make-home-audio-part-of-the-decor/?utm_source=rss&utm_medium=rss&utm_campaign=these-leaf-patterned-speakers-make-home-audio-part-of-the-decor",
       "source": "Yanko Design",
-      "published": "2026-12-11T21:30:25+00:00",
-      "summary": "مجموعه جدید LEGO Technic از خودروی Ferrari F80 با قیمت ۲۶۹.۹۹ دلار معرفی شد. این مدل دارای درهای پروانه‌ای و موتور V6 است اما جعبه‌دنده ندارد. تمام ۷۹۹ نمونه واقعی این خودرو پیش از رونمایی عمومی فروخته شده بودند.",
+      "published": "2026-12-12T21:45:47+00:00",
+      "summary": "این اسپیکرهای جدید با الگوی برگی‌شکل خود، تجهیزات صوتی را به بخشی از دکوراسیون داخلی تبدیل می‌کنند. این طراحی جایگزینی جذاب برای جعبه‌های مشکی و زمخت اسپیکرهای سنتی است.",
       "keywords": [
-        "مدل‌سازی",
-        "خودروی اسپرت",
-        "اسباب‌بازی",
-        "طراحی خودرو"
-      ],
-      "category": "طراحی محصول",
-      "importance": "متوسط"
-    },
-    {
-      "title": "کنترلر جدید NACON با طرح Doctor Doom رونمایی شد",
-      "url": "https://www.yankodesign.com/2026/12/11/nacons-159-99-doomsday-controller-hides-drift-resistant-hall-effect-sticks-under-doctor-dooms-armor/?utm_source=rss&utm_medium=rss&utm_campaign=nacons-159-99-doomsday-controller-hides-drift-resistant-hall-effect-sticks-under-doctor-dooms-armor",
-      "source": "Yanko Design",
-      "published": "2026-12-11T20:20:11+00:00",
-      "summary": "برند NACON از کنترلر جدید ۱۵۹.۹۹ دلاری خود با طرح سفارشی Doctor Doom رونمایی کرد. این دسته بازی به آنالوگ‌های مقاوم در برابر دریفت با فناوری Hall Effect مجهز است. ظاهر این کنترلر از رنگ‌های سبز و نقره‌ای زره این شخصیت الهام گرفته شده است.",
-      "keywords": [
-        "کنترلر بازی",
-        "دسته بازی",
-        "تجهیزات جانبی",
-        "بازی ویدیویی"
+        "اسپیکر خانگی",
+        "دکوراسیون داخلی",
+        "طراحی سیستم صوتی"
       ],
       "category": "لوازم الکترونیکی",
       "importance": "پایین"
     },
     {
-      "title": "جهان عجیب و شگفت‌انگیز نمایشگاه Design Miami 2026",
-      "url": "https://design-milk.com/design-miami-2026-highlights/",
-      "source": "Design Milk",
-      "published": "2026-12-12T03:25:54+00:00",
-      "summary": "نمایشگاه امسال Design Miami 2026 با تمرکز بر کنجکاوی و کاوش‌های نوآورانه در متریال برگزار شد. در این رویداد آثاری از فرم‌های زیستی خیالی تا تجربه‌های جدید مواد اولیه به نمایش درآمدند. این رویداد فرصتی برای بررسی دقیق‌تر ایده‌های پیشرو در طراحی فراهم کرد.",
+      "title": "ساخت قلم روان‌نویس بتنی با الهام از معماری",
+      "url": "https://www.yankodesign.com/2026/12/12/this-concrete-rollerball-pen-brings-a-touch-of-architecture-to-your-writing/?utm_source=rss&utm_medium=rss&utm_campaign=this-concrete-rollerball-pen-brings-a-touch-of-architecture-to-your-writing",
+      "source": "Yanko Design",
+      "published": "2026-12-12T20:15:18+00:00",
+      "summary": "این روان‌نویس با بدنه بتنی، حس و حالی معمارانه به ابزار نگارش روزمره می‌بخشد. استفاده از مواد غیرمعمول، این قلم ساده را به یک شیء متمایز روی میز کار تبدیل کرده است.",
       "keywords": [
-        "نمایشگاه طراحی",
-        "طراحی نوآورانه",
-        "کاوش متریال",
-        "طراحی مدرن"
+        "قلم بتنی",
+        "نوشت‌افزار",
+        "مواد خاص"
+      ],
+      "category": "مواد و متریال",
+      "importance": "پایین"
+    },
+    {
+      "title": "نقش معماری Guggenheim Abu Dhabi در پاسخ به هنر معاصر",
+      "url": "https://www.designboom.com/art/iguggenheim-abu-dhabi-rises-scale-contemporary-art/",
+      "source": "Designboom",
+      "published": "2026-12-13T15:15:21+00:00",
+      "summary": "موزه Guggenheim Abu Dhabi با مقیاس وسیع خود پاسخی معمارانه به نیازهای نمایش هنر معاصر ارائه می‌دهد. این پروژه چالش‌های رابطه میان مقیاس آثار هنری و فضای معماری را بررسی می‌کند.",
+      "keywords": [
+        "موزه",
+        "معماری هنر",
+        "Guggenheim Abu Dhabi"
       ],
       "category": "همایش‌ها و رویدادها",
       "importance": "بالا"
     },
     {
-      "title": "نمایش صنایع دستی Hudson Valley در Los Angeles توسط Fair",
-      "url": "https://design-milk.com/fair-hudson-company-los-angeles-showroom/",
-      "source": "Design Milk",
-      "published": "2026-12-11T22:26:42+00:00",
-      "summary": "دو برند Fair و The Hudson Company شو‌روم مشترکی در Los Angeles افتتاح کرده‌اند. این شو‌روم ارتباط میان مصالح معماری، مبلمان دست‌ساز و سبک زندگی California را بررسی می‌کند. این پروژه صنایع‌دستی منطقه Hudson Valley را به سواحل غربی آورده است.",
-      "keywords": [
-        "شوروم",
-        "مبلمان دست‌ساز",
-        "مصالح معماری",
-        "صنایع دستی"
-      ],
-      "category": "مبلمان",
-      "importance": "متوسط"
-    },
-    {
-      "title": "مجسمه بادی عظیم Alex Proba در Miami Beach",
-      "url": "https://design-milk.com/alex-proba-where-we-bloom-miami/",
-      "source": "Design Milk",
-      "published": "2026-12-11T21:08:08+00:00",
-      "summary": "هنرمند Alex Proba اثر جدید خود به نام Where We Bloom را در Miami Beach به نمایش گذاشت. او فرم‌های دستی مخصوص خود را به یک مجسمه بادی عظیم تبدیل کرده است که در تاریکی شب می‌درخشد. این اثر رنگ و انرژی زیادی به فضای شهری بخشیده است.",
-      "keywords": [
-        "مجسمه بادی",
-        "هنر شهری",
-        "چیدمان هنری",
-        "طراحی رنگارنگ"
-      ],
-      "category": "سایر",
-      "importance": "متوسط"
-    },
-    {
-      "title": "بازطراحی سیستم حمل‌ونقل با تمرکز بر مسیر به جای مقصد",
-      "url": "https://www.designboom.com/design/transportation-design-journey-destination-trains-airplanes/",
+      "title": "سیستم سرمایش غیرفعال cruz.atelier در رویداد Design Doha Biennial 2026",
+      "url": "https://www.designboom.com/design/160-water-filled-terracotta-vessels-steel-frames-historic-doha-courtyard-cool-ing-pots-cruz-atelier/",
       "source": "Designboom",
-      "published": "2026-12-12T15:15:22+00:00",
-      "summary": "قطارهای شبانه، پل‌های دوچرخه و مسیرهای دوچرخه‌سواری طولانی رویکرد جدیدی به جابه‌جایی ارائه می‌دهند. در این دیدگاه، تجربه حرکت در طول مسیر به اندازه رسیدن به مقصد اهمیت دارد. این مدل طراحی به دنبال ارتقای کیفیت سفر و تجربه کاربری است.",
+      "published": "2026-12-13T08:45:39+00:00",
+      "summary": "استودیوی cruz.atelier با نصب ۱۶۰ ظرف سفالی حاوی آب روی سازه‌های فولادی، پویلیون خنک‌کننده تبخیری غیرفعال ساخته است. این چیدمان در محله تاریخی Fereej Al Asmakh برای رویداد Design Doha Biennial 2026 اجرا شده است.",
       "keywords": [
-        "حمل‌ونقل",
-        "طراحی جابه‌جایی",
-        "دوچرخه‌سواری",
-        "تجربه سفر"
-      ],
-      "category": "UX و طراحی خدمات",
-      "importance": "متوسط"
-    },
-    {
-      "title": "برج شیرجه ۱۷ متری نئونی در Amsterdam",
-      "url": "https://www.designboom.com/art/17-meter-tall-led-neon-diving-tower-atelier-haute-cuisine-amsterdam-amstel-river-leap/",
-      "source": "Designboom",
-      "published": "2026-12-12T08:45:58+00:00",
-      "summary": "استودیوی atelier haute cuisine یک برج شیرجه ۱۷ متری با نورپردازی LED به نام The Leap ساخته است. این سازه روی رودخانه Amstel در Amsterdam نصب شده است. اثر یادشده لحظه تردید و مکث پیش از پریدن را بازنمایی می‌کند.",
-      "keywords": [
-        "نورپردازی LED",
-        "سازه نئونی",
-        "چیدمان شهری",
-        "طراحی محیطی"
-      ],
-      "category": "سایر",
-      "importance": "متوسط"
-    },
-    {
-      "title": "بازگشت تزیینات معماری در طراحی یک میز تحریر چوبی",
-      "url": "https://www.designboom.com/design/architectural-ornament-wooden-secretary-desk-historic-latvian-homes-andrejs-sosenko/",
-      "source": "Designboom",
-      "published": "2026-12-12T02:45:33+00:00",
-      "summary": "این پروژه با الهام از خانه‌های تاریخی Latvian، تزیینات فرمی را به عنوان ابزاری برای ارتباط تصویری به کار گرفته است. این میز تحریر چوبی تزیینات را برای برانگیختن خاطره و کنجکاوی بازآفرینی می‌کند. طرح فوق حس ارتباط روانی میان مخاطب و شیء ایجاد می‌کند.",
-      "keywords": [
-        "میز تحریر",
-        "مبلمان چوبی",
-        "تزیینات معماری",
-        "طراحی مبلمان"
-      ],
-      "category": "مبلمان",
-      "importance": "متوسط"
-    },
-    {
-      "title": "پوشش سفالی پرفراژ برای پردیس دانشگاهی bechu & associés",
-      "url": "https://www.designboom.com/architecture/perforated-terracotta-bechu-associes-university-campus-senegal-dakar-baobab/",
-      "source": "Designboom",
-      "published": "2026-12-11T21:35:50+00:00",
-      "summary": "دفتر معماری bechu & associés یک پردیس دانشگاهی عمودی ۹ طبقه به نام Baobab در Dakar طراحی کرده است. نمای این ساختمان از پوسته سفالی پرفراژ برای سرمایش غیرفعال بهره می‌برد. الگوی ساخت آن از ساختار روستاهای Senegal الهام گرفته شده است.",
-      "keywords": [
-        "نمای سفالی",
         "سرمایش غیرفعال",
-        "معماری پایدار",
-        "پردیس دانشگاهی"
+        "طراحی پایدار",
+        "پویلیون",
+        "Design Doha Biennial 2026"
+      ],
+      "category": "پایداری و محیط زیست",
+      "importance": "بالا"
+    },
+    {
+      "title": "بررسی هندزفری هوشمند Plaud One مجهز به هوش مصنوعی",
+      "url": "https://www.wallpaper.com/tech/plaudits-for-the-plaud-one-we-give-the-companys-wearable-ai-earbuds-a-try",
+      "source": "Wallpaper",
+      "published": "2026-12-13T14:00:00+00:00",
+      "summary": "هندزفری جدید Plaud One ابزاری چندکاره برای ضبط، پخش و تحلیل اطلاعات است. این گجت پوشیدنی قابلیت‌های مختلف هوش مصنوعی را در یک دستگاه ارائه می‌دهد. بررسی‌ها نشان می‌دهد که آیا این محصول ارزش خرید دارد یا خیر.",
+      "keywords": [
+        "هندزفری هوشمند",
+        "گجت پوشیدنی",
+        "هوش مصنوعی"
+      ],
+      "category": "لوازم الکترونیکی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "کتاب New Northwest و معماری مسکونی شمال غربی آمریکا",
+      "url": "https://www.wallpaper.com/architecture/residential/book-new-northwest-tide-pool-house-usa",
+      "source": "Wallpaper",
+      "published": "2026-12-13T12:00:00+00:00",
+      "summary": "کتاب New Northwest به بررسی سبک‌های معماری مسکونی در شمال غربی آمریکا می‌پردازد. این اثر پروژه‌های شاخصی مانند Tide Pool House را معرفی می‌کند. هدف کتاب نمایش زیبایی‌شناسی معماری این منطقه است.",
+      "keywords": [
+        "کتاب معماری",
+        "معماری مسکونی",
+        "طراحی بنا"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "ترکیب چوب با طلا و الماس در طراحی جواهرات",
+      "url": "https://www.wallpaper.com/watches-jewellery/wood-jewellery-with-gold-and-gems",
+      "source": "Wallpaper",
+      "published": "2026-12-13T09:00:00+00:00",
+      "summary": "طراحانی مانند Fernando Jorge و Satta Matturi از چوب‌های گوناگون در کنار طلا و الماس استفاده می‌کنند. این ترکیب مواد طبیعی و گران‌قیمت جلوه‌ای خاص به جواهرات بخشیده است. این رویکرد توجه بسیاری از علاقه‌مندان به مد را جلب کرده است.",
+      "keywords": [
+        "طراحی جواهرات",
+        "ترکیب مواد",
+        "طلا و الماس"
+      ],
+      "category": "طراحی جواهرات",
+      "importance": "متوسط"
+    },
+    {
+      "title": "پروژه‌های معماری و سبک Tropical Maximalism در کارهای Bill Bensley",
+      "url": "https://www.wallpaper.com/travel/bill-bensley-interview-2026",
+      "source": "Wallpaper",
+      "published": "2026-12-13T07:00:00+00:00",
+      "summary": "معمار برجسته Bill Bensley با طراحی بیش از ۲۰۰ هتل در ۵۰ کشور شناخته می‌شود. سبک او بر پایه داستان‌سرایی و Tropical Maximalism شکل گرفته است. پروژه‌های جدید او از جاه‌طلبانه‌ترین کارهای کارنامه‌اش محسوب می‌شوند.",
+      "keywords": [
+        "طراحی هتل",
+        "معماری معاصر",
+        "داستان‌سرایی در طراحی"
+      ],
+      "category": "سایر",
+      "importance": "متوسط"
+    },
+    {
+      "title": "پیشنهادهای هدیه Mary Cleary برای علاقه‌مندان به سلامتی و مد",
+      "url": "https://www.wallpaper.com/fashion-beauty/beauty-editor-gift-guide-2026",
+      "source": "Wallpaper",
+      "published": "2026-12-13T05:00:00+00:00",
+      "summary": "دبیر بخش زیبایی مجله Wallpaper* مجموعه‌ای از هدایا را برای علاقه‌مندان به سلامتی و استایل انتخاب کرده است. این فهرست شامل پنل‌های نور قرمز و چکمه‌های نوک‌تیز می‌شود. این پیشنهادها تعادلی میان تندرستی و سبک زندگی مجلل ایجاد می‌کنند.",
+      "keywords": [
+        "راهنمای خرید",
+        "اکسسوری",
+        "تندرستی"
+      ],
+      "category": "طراحی اکسسوری",
+      "importance": "پایین"
+    },
+    {
+      "title": "طراحی‌های Richard Aina با الهام از سنت‌های آفریقایی",
+      "url": "https://www.wallpaper.com/design-interiorsrichard-aina-designer-profile",
+      "source": "Wallpaper",
+      "published": "2026-12-13T05:00:00+00:00",
+      "summary": "طراح بریتانیایی-نیجریه‌ای Richard Aina آثار خود را بر اساس سنت‌های فرهنگی آفریقا خلق می‌کند. او در استودیوی I-JŌKŌ روی مفهوم Afrorevivalism تمرکز دارد. کارهای او هویت فرهنگی را با طراحی معاصر پیوند می‌زنند.",
+      "keywords": [
+        "طراحی محصول",
+        "هویت فرهنگی",
+        "طراحی معاصر"
+      ],
+      "category": "طراحی محصول",
+      "importance": "متوسط"
+    },
+    {
+      "title": "برگزاری رویداد ModaPortugal Links با حضور ۱۸ طراح جوان",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdmUyS05hOWZEcEJKTk9wY0M3YjBqTE5Qd0ZOSmxGN0d4UGF5U3U5OXZ4ZFJaOEtvT2FBQmdod1V4UjE2a09lTFhuTC1XQy1tVnByRmJNRFp6VDlpQnBBWGhEZC1XbmdFMEozSTNDRTRVdWxjLUFMVS10MTdvdUZEaDRXLXJtRkFqcGRYZFFDLVZDOG51dGNGZmRtdnMyemVIdEJZc1pLbENZNGd6Q0pTMXFYZk1hdFA5QkFWejc0WWdnZ0hCVkFBcHhmZ1hWMzN0?oc=5",
+      "source": "FashionNetwork - The World's Fashion Business News",
+      "published": "2026-12-12T19:42:48+00:00",
+      "summary": "رویداد ModaPortugal Links مجموعه کارهای ۱۸ طراح جوان اروپایی را به نمایش گذاشت. این گالا بستری برای معرفی استعدادهای جدید در صنعت طراحی است. برگزارکنندگان بر حمایت از طراحان نوظهور تمرکز دارند.",
+      "keywords": [
+        "رویداد طراحی",
+        "طراحان جوان",
+        "نمایشگاه مد"
+      ],
+      "category": "همایش‌ها و رویدادها",
+      "importance": "متوسط"
+    },
+    {
+      "title": "پیگیری شکایت‌های حقوقی مرتبط با محصول پزشکی Bard PowerPort",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBPNVVFaGYyZjg5YzBGUkRIakdObmNaU0h2MzNWRWljWkthTGlWZVB4c2Jvbnh6cHk4U0QtcmZzTkxlWWluNk11Mlg5alRhZ1Rja0dWZVdvMDlmUTlFRk1nMHp1TE42MjNSZ0Q2Q2l3OG1HZFJjaWtCaGxR?oc=5",
+      "source": "Lawsuit Information Center",
+      "published": "2026-12-12T19:39:19+00:00",
+      "summary": "شکایت‌های حقوقی درباره دستگاه پزشکی Bard PowerPort در جریان است. این پرونده‌ها به ادعاهای مطرح‌شده درباره ایمنی و عملکرد این محصول مربوط می‌شوند. حقوق بیماران از محورهای اصلی این شکایت‌ها است.",
+      "keywords": [
+        "طراحی پزشکی",
+        "تجهیزات پزشکی",
+        "مسائل حقوقی"
+      ],
+      "category": "طراحی پزشکی",
+      "importance": "پایین"
+    },
+    {
+      "title": "رونمایی از تلویزیون شفاف بی‌سیم LG SIGNATURE OLED T6",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQWU9uZGhJc1hPUXNqVXpDU2J1cjNJX0pOdVhIbngwd0Q2VjNnSFBwb3NWaUxmSWNvMXBoNkdPVUNPZExBVkpkYlVZZ0tmYTRhd3lOSko4di1XYTZvMHo1WDJ0SlBTZnNVN05xR1pnM0RpanpQLV9Ielo2VFJvZGFsQjlMLWpTb1NiVHNlRDlB?oc=5",
+      "source": "stupidDOPE",
+      "published": "2026-12-13T07:59:44+00:00",
+      "summary": "برند LG تلویزیون شفاف و بی‌سیم LG SIGNATURE OLED T6 را برای نمایشگاه CES 2027 معرفی کرد. این محصول تکنولوژی نمایشگرهای شفاف را وارد مرحله جدیدی می‌کند. طراحی بی‌سیم این دستگاه تجربه بصری متفاوتی ایجاد خواهد کرد.",
+      "keywords": [
+        "تلویزیون شفاف",
+        "نمایشگر بی‌سیم",
+        "لوازم خانگی هوشمند"
+      ],
+      "category": "لوازم الکترونیکی",
+      "importance": "بالا"
+    },
+    {
+      "title": "درخشش Vietnam Airlines در رویداد World Travel Awards 2026",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQaEcxaUJXVTRuZlktVVFfOGxEMUZaTUtqcFNjRHJMVl83RWVSV1BQTXBsaU9Lbk9yVmROOHFSQUU3c0laSGlFQWtwNVlYUUM5SnhQTXp1Mk53LXdjOWVnbjNPbUxBVHk2LWhKVVhyeWNubjZuOUM0WGVDSlF6Mkl3dnFVY1RqSkc1SEFwMlc1dFFtYUZpMEdrX29HVDJNZUtzTFNBaUln?oc=5",
+      "source": "Vietnam.vn",
+      "published": "2026-12-13T02:19:00+00:00",
+      "summary": "شرکت Vietnam Airlines موفق به دریافت دو جایزه جهانی در رویداد World Travel Awards 2026 شد. این جوایز به دلیل کیفیت خدمات و استانداردهای عالی به این شرکت اعطا شد. موفقیت مذکور موقعیت این ایرلاین را در سطح جهانی ارتقا می‌دهد.",
+      "keywords": [
+        "جوایز بین‌المللی",
+        "طراحی خدمات",
+        "صنعت گردشگری"
+      ],
+      "category": "جوایز طراحی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "تقدیر از محصولات محلی در جوایز ملی",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTzJSNEtFRXVmS2Nnc1hkVGp2VWV5SFFscWFxS19tMkZUSnlMTUtQRlJhNkc5SjFfNHVsNVFiYzMzWTJHUFdzMk9kSXQtYmVXU2hHSlZDUnl1Wm96Tk1MQVBYbzdmdkYxcjRodkJNREd3ekMzeG9QY3FFNU9HS09zSUl5dm1USHpsTGFnbUIzYi0tQnpycDJQOVY0d0YwQjFZN09wa0RwUQ?oc=5",
+      "source": "Mountain Views Star Mail",
+      "published": "2026-12-12T22:05:34+00:00",
+      "summary": "چندین محصول محلی در مسابقه جوایز ملی مورد تقدیر قرار گرفتند. این جوایز به نوآوری و کیفیت طراحی در محصولات منطقه‌ای اعطا شده است. جزئیات بیشتر درباره برندگان به‌زودی منتشر می‌شود.",
+      "keywords": [
+        "جوایز ملی",
+        "محصولات محلی",
+        "طراحی محصول"
+      ],
+      "category": "جوایز طراحی",
+      "importance": "پایین"
+    },
+    {
+      "title": "جعبه‌های Classic Doll شرکت Disney برنده جایزه محیط‌زیستی شدند",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNajktd2FyNW1RSTBVSHJfX3ZJWHJCV2k0TmRUeVRVN2JybUE1ZVZkbFlqZ2kwS0JVaFJEREV1N1gzd3JaSm5NcmkzSHlxREp1MVZSWWd4TXZBQWRTSFBsOFI2MjVnQzJ2cEQ3dEVhQWJrX2Z6VDNVczgyc3BTQUZadk9JNktxMjBCa1d5Y2hLbGhxN2ZDZVVsV1JaNA?oc=5",
+      "source": "Pirates and Princesses",
+      "published": "2026-12-12T21:04:56+00:00",
+      "summary": "شرکت Disney پلاستیک را از بسته‌بندی عروسک‌های Classic Doll حذف کرده است. این اقدام زیست‌محیطی منجر به دریافت یک جایزه سبز معتبر شد. بسته‌بندی جدید کاملاً قابل بازیافت و دوستدار محیط زیست است.",
+      "keywords": [
+        "بسته‌بندی سبز",
+        "کاهش پلاستیک",
+        "پایداری"
+      ],
+      "category": "بسته‌بندی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "فرودگاه Guwahati Airport برنده جایزه جهانی Prix Versailles شد",
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNMUVvVUsxZkFCaTI4U0ZiRkg3TkJFZjhYdjRwN0dLRENoMUJldE9tS3JzTnVzeHlMOFFQVU5aUzh0anppMU9nbTUteGJEWk5tZnZ5WXBrTDhjM0dadkhMd0dhUnQxR3JpdGNGcVZuYXJpMXNTVW1VMlZhbVU1dGhxUHhRbzV4d0RkYUFhMnItakt0STVvd0Y2eVZ3d244RUIyUE91Y092dVVkb3FybEtNVGc3NVRTejBFeHY1U2l6M2ZkS2ctN3J1RmdnV0ZyaXZ2cE0xb0lqSkpFUHJuY2NVOGFTMjBHNUJ1SVpyd1JR0gHzAUFVX3lxTFBjTTVVRWFWVk45XzVsd1g5QXFOZXhNb1NzZHN3OXB4eWVaQjFPSUJoelQ4Q3lYU3pYVkVacjRWcXEtODlseVNZVkdld1RhQ0xYUGVnOHZRclRSX3gtY2U5NGhQUTJZUEF0MVlqVW5nRnFJb2RVMm9lUzZOSmYtcXB2X3luT3VWd05hTktXTGlvb216aGNTWVc4NHkwTVk5Vzc5VVdFbjVYakY0Rm5RRUd0WFFrOUxmSDlXNXNGTWtVSk1lbTRqNThZVVozUWwwRndZRkJmc0E3UmlOWEhncEdYdG9CUW5aLTlyODZIRHgzdk5QZw?oc=5",
+      "source": "Republic World",
+      "published": "2026-12-13T02:05:43+00:00",
+      "summary": "فرودگاه Guwahati Airport متعلق به شرکت AAHL افتخار جهانی طراحی را کسب کرد. این جایزه در مقر اصلی UNESCO در قالب رویداد Prix Versailles اعطا شد. این موفقیت نشان‌دهنده معماری و طراحی برجسته این فرودگاه است.",
+      "keywords": [
+        "فرودگاه",
+        "جایزه معماری",
+        "طراحی بین‌المللی"
+      ],
+      "category": "جوایز طراحی",
+      "importance": "بالا"
+    },
+    {
+      "title": "برنامه‌ریزی Apple برای سالگرد ۲۰ سالگی iPhone",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMUgtbm9rWXZuRTVjWWNMb3ZRNVBSWUNabmZvckFyLXg5WUtMeU15X2RXblY1NUZrVnRyc1kwUmF5M21BT0pieE1YYWh4NlI5MnRHVzBnZzZORzExSDcyRkp3amtMemJNRHJFc0hiRmxsYVJjYl9pV2Ywd29ITTZ3MXl4MlA5QktoSVZNVTNTd2hxNEtrVU9VU2lJNzE4dFJZR2NHaUdZM2c5ei1kVS0yRklKWGhoeklOSHBoRXRyWGFBRXViLUE?oc=5",
+      "source": "Bloomberg.com",
+      "published": "2026-12-13T15:00:02+00:00",
+      "summary": "شرکت Apple در تدارک بزرگ‌ترین رویداد معرفی محصول خود برای بیستمین سالگرد iPhone است. انتظار می‌رود محصولات جدید با تغییرات ساختاری و نوآوری‌های بزرگ همراه باشند. این رویداد موج جدیدی در بازار فناوری ایجاد خواهد کرد.",
+      "keywords": [
+        "گوشی هوشمند",
+        "نوآوری",
+        "طراحی محصول"
+      ],
+      "category": "لوازم الکترونیکی",
+      "importance": "بالا"
+    },
+    {
+      "title": "طراحی ردیاب عضلات شکم در University of New South Wales",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQTG1Db2EySVN1bE5FbUZsY0lJZk1PN3pwQmp3cHNWekhKaTEzVVlZQkFoQWhxb28yOXFSUlA3YThvMWotdFJEMkNLM3hUbklzeTdkYWdTVUdTMXZOVS1QQnJDU3ZwMEtrcWJSOE9YbUZyVGUyaXFZSzZycE44dUQxdkxidG1yMWpZdDNCNDN5UU5oUGdjMkpyV2w0Si1FMzdKVnR0R0pkdlFrckU?oc=5",
+      "source": "Dezeen",
+      "published": "2026-12-13T16:00:00+00:00",
+      "summary": "دانشجویان University of New South Wales دستگاهی برای پایش عضلات شکم پس از زایمان طراحی کرده‌اند. این پروژه به بهبود سلامت و بازیابی عضلانی زنان کمک می‌کند. طرح مذکور در میان پروژه‌های برجسته این دانشگاه معرفی شده است.",
+      "keywords": [
+        "طراحی پزشکی",
+        "ردیاب سلامت",
+        "طراحی محصول"
+      ],
+      "category": "طراحی پزشکی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "نگاهی به سبک طراحی مدور Luigi Colani",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE81Z0lHaFlVYmdzUUUxcFhmR191SFhUYUhWNGJHMzNtd0FvVXUzOEVBUnNrWnE0UVIyaXBja0ZzVEVLTVR3cEljbE1vb00xVk5rUWtrVHNCT0xXS3lxRXZUa3NqeHFxdkNpTmxtRXExblhhVnpaN2Zz?oc=5",
+      "source": "DW.com",
+      "published": "2026-12-13T00:21:30+00:00",
+      "summary": "مرور و بررسی سبک خاص و ارگانیک Luigi Colani در دنیای طراحی صنعتی انجام شده است. فرم‌های مدور و بیومورفیک او تأثیر چشمگیری بر طراحی صنعتی مدرن داشتند. آثار او شامل خودرو، مبلمان و لوازم مصرفی گوناگون است.",
+      "keywords": [
+        "طراحی ارگانیک",
+        "طراحان بزرگ",
+        "طراحی صنعتی"
+      ],
+      "category": "طراحی صنعتی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "تحول در طراحی پالت‌های باربری و لجستیک",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbVlvTGlzckVQbnUtWEN2XzJOUzNQM1VaNjgwaWFKdDVBa1NqRmpFUXBmUXlRSHMtRXl6Z1FlZjhZS1N0R0EtYVF5UFV4M2xraUU4REN0N1JMNjRrNTYwb3AteUJVN3R1dXpudXNYMG4tVXJWYnpCc2VvSktxRzdFRDZQdjdWcHNKUUVWRVBBdWUyT0tEYjdnU3VjXzNieXQzazlTLW5pazZfQQ?oc=5",
+      "source": "Design World",
+      "published": "2026-12-13T00:30:06+00:00",
+      "summary": "صنعت بسته‌بندی و لجستیک شاهد تغییر چشمگیر در طراحی پالت‌ها است. سیستم‌های جدید امکان چیدمان ترکیبی بارهای مختلف را فراهم می‌کنند. این نوآوری به بهینه‌سازی زنجیره تأمین کمک شایانی می‌کند.",
+      "keywords": [
+        "بسته‌بندی",
+        "لجستیک",
+        "طراحی صنعتی"
+      ],
+      "category": "طراحی صنعتی",
+      "importance": "پایین"
+    },
+    {
+      "title": "بررسی تفاوت فلسفه طراحی Ferrari و iPhone",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNQUlCSDNoRWpFeEJVcmFoMXVvWkdDSjJ5RVVpQTQ4SG9ZT1hiVm1KSGVGQmlYT190Nm5WOGI3VDViT01GSDZvMXhIeWE2RWk4Qml6YVd5MEMwWmZjUDVrdXprRjVCV096am9QYnRYWk5ZZjBKQVMzNTZUYWtyWk92cWM4NG1ZVE94?oc=5",
+      "source": "Motor1.com",
+      "published": "2026-12-13T01:03:23+00:00",
+      "summary": "این مقاله به مقایسه چرخه عمر و فلسفه طراحی Ferrari با iPhone می‌پردازد. برخلاف کالاهای الکترونیکی که زود کهنه می‌شوند، خودروهای فوق‌اسپرت هویت پایدارتری دارند. تحلیلگران به چالش‌های فناوری در صنعت خودروهای لوکس اشاره می‌کنند.",
+      "keywords": [
+        "طراحی خودرو",
+        "فلسفه طراحی",
+        "تکنولوژی"
+      ],
+      "category": "خودرو",
+      "importance": "پایین"
+    },
+    {
+      "title": "مناقشه حقوقی BYD و Land Rover بر سر طراحی",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPVnk1TDBtYWNTb0xQVHZ6OHFBOTI0b3dBTkVBTWVsMVN5eERvTUwtOGlFb1J2ZEtxcHF3YWcyX0pUOHdZbzNwVl9iWFAyczRhSXpHc25hUEs5VDN6U1JxRGg0REhhRnZ3eVJ2S2hBaGQ3am9laXhNOE1pelB4Z19jMldLa3hkekhDZGtv0gGLAUFVX3lxTE9WeTVMMG1hY1NvTFBUdno4cUE5MjRvd0FORUFNZWwxU3l4RG9NTC04aUVvUnZkS3FwcXdhZzJfSlQ4d1lvM3BWX2JYUDJzNGFJekdzbmFQSzlUM3pTUnFEaDRESGFGdnd5UnZLaEFoZDdqb2VpeE04TWl6UHhnX2MyV0treGR6SENka28?oc=5",
+      "source": "Live Law",
+      "published": "2026-12-13T09:30:47+00:00",
+      "summary": "اختلاف قانونی میان شرکت‌های BYD و Land Rover بر سر کپی‌برداری از ظاهر خودرو بالا گرفته است. این پرونده موضوع انحصار در طراحی صنعتی و قوانین مالکیت فکری را مطرح می‌کند. نبرد حقوقی آن‌ها می‌تواند استانداردهای جدیدی در صنعت خودرو ایجاد کند.",
+      "keywords": [
+        "مالکیت فکری",
+        "طراحی خودرو",
+        "حقوق طراحی"
+      ],
+      "category": "خودرو",
+      "importance": "متوسط"
+    },
+    {
+      "title": "برگزاری رویداد Stellar AI Video Festival در Dongseo Design College",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5HeUFiQjA4MS1rYVRqUl9iaUlQVl9CQ1NmdXFsR0tIT2lHV1ItVUc3YzFlYUZDYkpaWVVIZkhnTW9nV1ZqeGE1WU43V1FFMi1hQkdNeUUzUFc?oc=5",
+      "source": "파이낸셜뉴스",
+      "published": "2026-12-12T23:31:30+00:00",
+      "summary": "دانشکده Dongseo Design College نخستین دوره جشنواره Stellar AI Video Festival 2026 را برگزار کرد. این رویداد بر استفاده از هوش مصنوعی در تولید و طراحی ویدیو تمرکز دارد. هدف این همایش نمایش خلاقیت دانشجویان در به‌کارگیری ابزارهای جدید است.",
+      "keywords": [
+        "هوش مصنوعی",
+        "جشنواره ویدیو",
+        "آموزش طراحی"
+      ],
+      "category": "هوش مصنوعی در طراحی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "نمایشگاه Dutch design نقش خلاقیت در ساخت آینده پایدار را برجسته می‌کند",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOUHkyc3AzdGVTNkNsUFlPWTJIZWJGU293YlNtZEVVVXAzZDZxWnhUYjZvdjU1Q21SVFVsN2QtdG5kZlY5QXdFeWQ1RHNVX0VRNXVETGJEbG93UkdoWXptOFpfODBMa0F2c1JVVkR4aTNVYVJFMDF5bW1Bd2daSGZLR1YwNHRzamFqbTJLQmI1TDBWdVRTdllFS2ZtV2g0eWtmbEF4cUgwaV8yMVZiZzZPQjExdlFKQkgwcm9WTVdNb1UtTXJPUXhSa2pXczZvQQ?oc=5",
+      "source": "The Peninsula Qatar",
+      "published": "2026-12-13T06:49:29+00:00",
+      "summary": "این نمایشگاه بر توانایی خلاقیت در حل چالش‌های محیط زیستی تمرکز دارد. طراحان برجسته راهکارهای پایداری برای آینده ارائه کرده‌اند. این رویداد اهمیت نوآوری را در تغییرات مثبت محیطی نشان می‌دهد.",
+      "keywords": [
+        "طراحی پایدار",
+        "پایداری",
+        "خلاقیت",
+        "نمایشگاه طراحی"
       ],
       "category": "پایداری و محیط زیست",
       "importance": "متوسط"
     },
     {
-      "title": "گزارش تصویری مسابقه Montana State و Mercer",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNNHpKQWpKX3lPdG4yZDlUZWNhaVlTbGFhVVZiS3ExdGd1dERfa0dIdXczaVZ4TWFEZzlwNDh0ajFNMlJ3dU9adWZUOUp0ZlRlT2pjRGZDYVB1MWdmMjZZNS1maXVjQlQ4ckNaMDhqZzJHZlJ1ME9vR29JTDZPbFpQTnR0NDloN0d0bnNrcU56UzJPN01tTHIzNmhvU0lzVzlJZFhSWm5sWG1pc3BzUGtXRnYzZjU0M1duV1AxRUFZY0h4UFI4M1E?oc=5",
-      "source": "Skyline Sports",
-      "published": "2026-12-12T07:14:54+00:00",
-      "summary": "مجموعه تصاویری از مسابقه یک‌چهارم نهایی FCS بین تیم‌های Montana State و Mercer ثبت شده است. این عکس‌ها توسط عکاسی به نام Blake Hempstead ثبت شده‌اند. این گزارش تصویری هیجان و لحظات حساس مسابقه را به تصویر می‌کشد.",
+      "title": "تاکید Tunji Olowolafe بر هم‌طراحی برنامه‌های درسی دانشگاهی با متخصصان صنعت",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZ3hISG05c0ZXMC13Tzl4QlZTYVFjLWFQU3ZTM1lwbjlDY0NvaFJNTjdFV2NmV2dPOEo1WEN0XzdsTHVDTjNKRjF3ek9oRDhUaUhmOU9NNlA4RENWQ1FDclZOSzkzWmFfQmxkWGRSZE5rNWJxXzduaDB2TE51OUpaUHo2OGE5Znh1clJCdWl0eG9DN3RIaGZCNHVBcGJzQlBIdGRERUlWT2FQc2lSTXlPSkVWcG5HdVNBbC1JY3VB?oc=5",
+      "source": "TheCable",
+      "published": "2026-12-13T05:30:23+00:00",
+      "summary": "Tunji Olowolafe پیشنهاد کرده است که دانشگاه‌ها از متخصصان صنعت برای طراحی سرفصل‌های آموزشی دعوت کنند. این اقدام می‌تواند فاصله میان آموزش و نیازهای بازار کار را کاهش دهد. هم‌طراحی برنامه‌های درسی به آماده‌سازی بهتر دانشجویان کمک می‌کند.",
       "keywords": [
-        "عکاسی ورزشی",
+        "آموزش طراحی",
+        "هم‌طراحی",
+        "ارتباط صنعت و دانشگاه",
+        "برنامه درسی"
+      ],
+      "category": "آموزش طراحی",
+      "importance": "پایین"
+    },
+    {
+      "title": "درگذشت David Hassoldt Hulbert اعلام شد",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE85b0tsd2xhTDEzMnIwQUxGUmY3bG91b3drczhSVzJzYnRacEhGS1lKbmRoUVExZndEMzN1SW9Ra2loNWJCM0xYR0VEdDZjbFVsbDh2NDQzeEFmUUZsX25xWnVzT3ZnbUFadzVEZHNoclZ2VlZDa0xTZFlSX2k?oc=5",
+      "source": "The Portland Press Herald",
+      "published": "2026-12-13T06:01:01+00:00",
+      "summary": "آگهی درگذشت David Hassoldt Hulbert در The Portland Press Herald منتشر شد. جزئیات بیشتری درباره‌ی سوابق حرفه‌ای او در خبر ارائه نشده است.",
+      "keywords": [
+        "درگذشت",
+        "یادبود",
+        "اخبار"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "بررسی تغییر ظاهر هواپیمای VC-137C توسط طراح Raymond Loewy",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOeHJQNi1BaWRkVGZxRENFWTF2Snd4R3pFandQeGFldlBrRnZpVUNFZ3pSbVdyZDJlSUdQMzN6alBNZkJ4M3ZQSHRUUTdWWktENVZCeEZaVEkwNTIxT1JvalZMd3ZmcGVSSnNrWXhaRnVmd3FkaHFMc2FjSWd2RC1wclBYcWUza052SkJ3OGQtTWd3NGVsRVlRUDRuMklycTk3bEZnejlxX2ZYWXdQU0FEM3Z0TnNmQnp5?oc=5",
+      "source": "Britannica",
+      "published": "2026-12-12T22:02:30+00:00",
+      "summary": "طراح برجسته Raymond Loewy ظاهر هواپیمای ریاست‌جمهوری VC-137C را بازطراحی کرد. او با تغییر رنگ‌آمیزی و گرافیک بدنه، چهره‌ای مدرن و متمایز به این هواپیما داد. این طراحی به یکی از ماندگارترین نمادهای بصری تبدیل شد.",
+      "keywords": [
+        "طراحی صنعتی",
+        "بازطراحی",
+        "Raymond Loewy",
+        "گرافیک بدنه"
+      ],
+      "category": "طراحی صنعتی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "توسعه فعالیت‌های OpenAI با تاسیس اولین شرکت فرعی در China",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1VMEQ3djZYUUJGekJYVDlkV0QzZlBSZjR6dDVOTVl6WHZBcHg4M2ltVFJFdDFFTWhiQnQ0ZTJOSFNBeGUtaERsZG9Bemg5d0FSQlRKcQ?oc=5",
+      "source": "AzerNews",
+      "published": "2026-12-13T17:21:00+00:00",
+      "summary": "شرکت OpenAI اولین شرکت زیرمجموعه خود را برای گسترش فعالیت‌هایش راه‌اندازی کرد. این اقدام گامی مهم در افزایش حضور بین‌المللی این مجموعه محسوب می‌شود. این توسعه زمینه را برای ارائه خدمات گسترده‌تر فراهم می‌کند.",
+      "keywords": [
+        "هوش مصنوعی",
+        "توسعه کسب‌وکار",
+        "OpenAI",
+        "فناوری"
+      ],
+      "category": "هوش مصنوعی در طراحی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "ساخت کارخانه در ۶۰ منطقه North Korea و خطر عدم بهره‌برداری",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOMk1mY1VrclAxUHFnUGJfZFR4cV9IRG1JZDgwbXdyWnRJVEVCOUFJX1FKS1YzQXBjZ2I4TWN4LUt2ekUtOTRRdDd1RXdSZnZESjVVREE5b1BRWHJwU2NpNHJkNXVPRjNHNVdQUUM3YVF5NzVOSmI0SDBKY1lRZmpBbjFzYkN4LXROSGdwWQ?oc=5",
+      "source": "조선일보",
+      "published": "2026-12-13T09:10:51+00:00",
+      "summary": "North Korea در ۶۰ منطقه مختلف اقدام به ساخت کارخانه‌های جدید کرده است. با این حال گزارش‌ها نشان می‌دهند این زیرساخت‌ها با خطر خالی ماندن و عدم تولید مواجه هستند. کمبود متریال و نیروی متخصص از چالش‌های اصلی این طرح است.",
+      "keywords": [
+        "تولید صنعتی",
+        "کارخانه",
+        "زیرساخت",
+        "توسعه"
+      ],
+      "category": "کسب‌وکار",
+      "importance": "پایین"
+    },
+    {
+      "title": "رونمایی DJI از جاروبرقی رباتیک ROMO P2 با بدنه کاملاً شفاف",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9fSzVHQ0NuWHFJT0g1OGxtQjIxazZyTk5oWktHNUZFLUR2SlhrSzM2LUJpSWx3WDVsX2prMlNDZGZ4UGdmZnM4TFQxMjNzMVFLclVwaVhud0kzenV5bjJYWHhKVmhUNk1JXzJlT2Q1ektHd2Fqc1ow?oc=5",
+      "source": "stupidDOPE",
+      "published": "2026-12-13T10:13:05+00:00",
+      "summary": "برند DJI از جاروبرقی رباتیک ROMO P2 با طراحی بدنه شفاف رونمایی کرد. پایه شارژ و ایستگاه اصلی این محصول نیز به صورت شفاف طراحی شده است. این محصول با ظاهر مدرن خود اجزای داخلی دستگاه را به نمایش می‌گذارد.",
+      "keywords": [
+        "طراحی شفاف",
+        "جاروبرقی رباتیک",
+        "DJI",
+        "طراحی محصول"
+      ],
+      "category": "لوازم الکترونیکی",
+      "importance": "بالا"
+    },
+    {
+      "title": "جامعه کاربری در حال رشد برند Rick's by Design برای زنان",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNb1NKdWhXSmVoSXNRNHZiWGJKYjdUWUtsTnJrckUxQkhDVkJVVHNrUkRqVVkydlI3WEM2RVJaU3V1LUtPbGhnOW55c3RQWm9Gbk5udGE3b2dsQ1llTnlNR2hqelNDWXI1X1VGS1QxMXlsRGdpeDN1a2dLOWNxR2t5U3JzenJHTXQwRGo2dmVDaGZ0TjhvNGJzV2pXcng?oc=5",
+      "source": "openPR.com",
+      "published": "2026-12-13T15:08:04+00:00",
+      "summary": "برند Rick's by Design جامعه‌ای فعال از زنانی که به استایل و دسترسی‌پذیری اهمیت می‌دهند ایجاد کرده است. این مجموعه بر ارائه محصولات شیک و در عین حال کاربردی تمرکز دارد. این رویکرد به محبوبیت بیشتر برند منجر شده است.",
+      "keywords": [
+        "طراحی اکسسوری",
+        "دسترسی‌پذیری",
+        "استایل",
+        "طراحی بانوان"
+      ],
+      "category": "طراحی اکسسوری",
+      "importance": "پایین"
+    },
+    {
+      "title": "انتصاب Johny Srouji به عنوان ارشد مدیریت سخت‌افزار Apple",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNTWZJeUNCVExNa2tqQUhaeHJmaUtpOFlDRHZ6NVNQVnhjVVJSNFllRnlsdHplNGU4OGRDSkJTbDBOcmhIMldFWkFZTE1INVdySnR4djZaRnNnREM0anBoRnlHaHZQZkVzY2VCU1VVOXdGeUlzLTk2SlJ3RU9kR1dZY3Fzd0dyVWRHOFVyZ2F3SU9VcTE5dTZ2dWVyMkI1YllDM1JIRHd3WHQ2aFRaV2RMbnZickJoYjVYTE5nclUwRzFtYWpMSS1qeV94ek83ZWVzVEQ3ZzNyQ2o1NHVQWVNiVE1qZ1lCUQ?oc=5",
+      "source": "آي-فون إسلام",
+      "published": "2026-12-13T08:35:33+00:00",
+      "summary": "مدیر برجسته Johny Srouji سمت جدیدی را در شرکت Apple عهده‌دار شد. او تسلط خود را بر توسعه بخش‌های مختلف سخت‌افزاری و تراشه‌ها افزایش می‌دهد. این ارتقا نقش حیاتی او را در آینده محصولات این شرکت تقویت می‌کند.",
+      "keywords": [
+        "مدیریت سخت‌افزار",
+        "توسعه محصول",
+        "Apple",
+        "Johny Srouji"
+      ],
+      "category": "کسب‌وکار",
+      "importance": "بالا"
+    },
+    {
+      "title": "گزارش‌ها درباره احتمال حذف Morocco از استاندارد Made in Europe",
+      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQdUpWTUxfQXpZZEVDU3drQkhuVG5xNkZvdExWRDZMc1FZVzlWclJpc01LdjNLdmJhMnNRLVVTWXFlRnFXM0xpeEo4ZFZSMGpzenM4R3pwcVlRMnZGVzJKTjlzenJyLV9UdkZHZ3ZxSGppQnlVa1Y0NVhYZnpsV2hqWk9aSXFZSW1tNlI5UnN3cWpPYUQwRXdSOWgtV2daUnVSbDU3UV9YTEQyOXBsa1NkdlQ4dGlhOXdWSnJYRXg3VjZnZnRqaHZXLW15aUtnNFhGS2E3cnVvVUQxN25odFBJMHlqSW5OcFZvdXFTUW5MbldBUFRR?oc=5",
+      "source": "Morocco World News",
+      "published": "2026-12-13T16:36:36+00:00",
+      "summary": "ادعاهای جدید مطرح‌شده باعث بررسی استثنا شدن Morocco از برچسب Made in Europe توسط EU شده است. این تصمیم می‌تواند بر زنجیره تامین و ساخت محصولات تاثیر بگذارد. قوانین مربوط به منشأ ساخت کالا در اتحادیه اروپا در حال بازبینی است.",
+      "keywords": [
+        "Made in Europe",
+        "زنجیره تامین",
+        "تولید کالا",
+        "قوانین تجاری"
+      ],
+      "category": "کسب‌وکار",
+      "importance": "پایین"
+    },
+    {
+      "title": "افتتاح نخستین شعبه OpenAI در China برای زنجیره تأمین سخت‌افزار",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxORlhEYW1SYThLbGtxWUJpRTZMZ3FwNG9SeDVYTFgwamFzSkNOY1JMMzZpYkpmS2xnbVVPNWNKUjd0RWRzTmlVcjVtekFEU3hfUzBJY2EyWG9Qc0phNnJiMGxXSnJMbGdFVEdTdXhQUTJzTE9pYWxCSmVQS01lMVkwVkNNa3c5UQ?oc=5",
+      "source": "Technetbook",
+      "published": "2026-12-13T16:36:00+00:00",
+      "summary": "شرکت OpenAI نخستین واحد تابعه خود را در China برای مدیریت زنجیره تأمین سخت‌افزار راه‌اندازی کرد. این اقدام گامی مهم برای ورود این شرکت به حوزه طراحی و تولید دستگاه‌های فیزیکی هوش مصنوعی محسوب می‌شود. تمرکز اصلی این بخش بر همکاری مستقیم با تولیدکنندگان قطعات خواهد بود.",
+      "keywords": [
+        "زنجیره تأمین",
+        "سخت‌افزار",
+        "دستگاه هوشمند"
+      ],
+      "category": "تکنولوژی",
+      "importance": "بالا"
+    },
+    {
+      "title": "احتمال بازطراحی Apple Watch تا سال 2027 با تمرکز بر سلامت",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPX1MyZXlKcExHOGZqYlZsbGN1NVBRcW5BSkVHZjNYOC1JTTB4eHNRZXZYOG1mQU5FdTR6dktEUzkyZlM2aS03eEtEdE95NDdDR1ZJQTZBTlZ2bm9wVkpXVXdkZlR2Wm1zMXVHckItSXVsZHNOc2NfSi1lRllvQ1pxb3dYUkxZakhIc3NKZENybkFOaWFHTDhn?oc=5",
+      "source": "iThinkDifferent",
+      "published": "2026-12-13T16:55:04+00:00",
+      "summary": "گزارش‌ها از احتمال بازطراحی اساسی ساعت هوشمند Apple Watch در سال 2027 خبر می‌دهند. این تغییر ظاهری با بازنگری اساسی قابلیت‌های پایش سلامت در watchOS همراه خواهد بود. ارتقای فرم و تجربه کاربری سلامت‌محور محور اصلی این پروژه است.",
+      "keywords": [
+        "ساعت هوشمند",
+        "بازطراحی",
+        "سلامت دیجیتال"
+      ],
+      "category": "لوازم الکترونیکی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "انتقاد از طراحی دوره‌های مهارتی جدید GCSE در بریتانیا",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOUWxxTmw5R3VDVWRPaGp3TkJCU2NfN3NzZzBTM3pIdEdTVjBsYkJSWk5ubkRDZ2poMjNEVlpudlJseEVNeE0yclNpVllyc0F5TWN0Q3hzV1RBWFBraDdreTZLbXhwWjB4a2F2NGxmMW1ZVTRYRnhiN28xZG9CZWpIWTNwOEhOaGZDUWw1MGc0YkxLaVRtd1dRVVVTeVV5a3pRcmF3WnU5RzB3MFBBX29nakNR?oc=5",
+      "source": "Spiked",
+      "published": "2026-12-13T09:01:53+00:00",
+      "summary": "برنامه‌ریزی دوره‌های مهارتی جدید GCSE با نقدهای جدی کارشناسان آموزشی روبه‌رو شده است. منتقدان معتقدند سیاست‌های پیشین حزب Labour به زیرساخت‌های اقتصادی لازم برای این مهارت‌ها آسیب زده است. این برنامه قصد دارد آموزش مهارت‌های فنی و عملی را تقویت کند.",
+      "keywords": [
+        "آموزش مهارتی",
+        "برنامه‌ریزی درسی",
+        "آموزش فنی"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "پیروزی طرح نگارخانه در مسابقه ملی طراحی پارک Cardiff",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFAzTlU2SDFIMEZDYmg1V3hTbkZjSERxY3BKRG5wOEctOHYtWl95U0EzNzAxWXR0Q0FwQlNYeE9NcGxyeGtidEUtdV9fdTdoamk0cDFXcm5uYTUwMEIwNHc?oc=5",
+      "source": "Nation.Cymru",
+      "published": "2026-12-13T15:33:07+00:00",
+      "summary": "یک معمار با ارائه طرحی برای نگارخانه هنری برنده مسابقه ملی طراحی در Cardiff شد. این نگارخانه در یکی از پارک‌های پرطرفدار این شهر برپا خواهد شد. ایده اصلی طرح، ایجاد هماهنگی بصری میان معماری و فضای سبز محیطی است.",
+      "keywords": [
+        "مسابقه طراحی",
+        "نگارخانه",
+        "فضای عمومی"
+      ],
+      "category": "مسابقات طراحی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "کسب جایزه برتر طراحی جهان توسط Techo International Airport",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbWQ0a1ZpYk5paFBHMGJqeVhia2ZSVllwaXFvM0Z2N1JPWUhrc2NaOWYtekwxNHJYOFFxeGdMT01sNnFxMDhwVndtYVVMaUhxME5uQlpkSk1HakxLczFRZmtfdFpwSWUyOTBMdkNRc1VULUwxMVlxc0hXdDlCcW1Ocmp4TkcwRV9DUzRxVnYtblVQQ3VQNWJ4ejJuUTlnRmdjbWk3ZW5aa3ZUeFdpNjRNSEJTbXVFTzVYRkIzQkMtekhUaldTN2ZN?oc=5",
+      "source": "Khmer Times",
+      "published": "2026-12-13T17:21:14+00:00",
+      "summary": "پروژه فرودگاه Techo International Airport جایزه برتر طراحی بین‌المللی را از آن خود کرد. فرم معماری این فرودگاه با الهام از میراث تاریخی Khmer شکل گرفته است. این پروژه استانداردهای نوینی در تلفیق هویت بومی با فضاهای مدرن ارائه می‌دهد.",
+      "keywords": [
+        "جایزه معماری",
+        "طراحی فرودگاه",
+        "هویت بومی"
+      ],
+      "category": "جوایز طراحی",
+      "importance": "بالا"
+    },
+    {
+      "title": "کسب مقام دوم در مسابقه بین‌المللی فضایی توسط تیم Mohini",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE14bXJGWExDV0F4ampTcFBHNVlZRWZlSmxPS0F5dld4OFpFNmttYnctM2ZFbmw4bGFVZGpIWFZfRGxOLXJkV0NkMWl2T1pSUQ?oc=5",
+      "source": "Bangladesh Sangbad Sangstha (BSS)",
+      "published": "2026-12-13T09:20:49+00:00",
+      "summary": "تیمی به سرپرستی Mohini موفق شد رتبه دوم یک مسابقه بین‌المللی طراحی هوافضا را به دست آورد. این تیم راه‌حلی نوآورانه برای چالش‌های اسکان و ناوبری فضایی ارائه کرده است. این رویداد با هدف کشف طرح‌های پیشرو در اکتشافات فضایی برگزار شد.",
+      "keywords": [
+        "مسابقه بین‌المللی",
+        "طراحی مفهومی",
+        "فناوری فضایی"
+      ],
+      "category": "مسابقات طراحی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "آموزش تفکر طراحی به بیش از ۱۰۰ نوآور توسط SEARCA",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbXlVTTRnTUV1TXVEZTFFX2RZUnlWWEFiOUlzLTMwR0V1ZDYzYk53SVU3YWwydVFhck5NYTlPMHJvTnE0ZlV1djBTRHpvMHc1YzVrSktnTS03ckNoRlZHRk5TSGFIdE05Z3NZSjZBZWFtenhhNENnRFgzOEpWQUg0ZGFwdzk0d2R6ZmJXczZnY2ZpTUtNcHFYMkNYV3BOOVlzWHZIRGlRc1hGNVhrTjdaTlZRbVVXVjREWUJEV3hRTG5qTmppcWxSTEhkSTFLM2JCZVE?oc=5",
+      "source": "Journal Online",
+      "published": "2026-12-13T01:02:46+00:00",
+      "summary": "مرکز SEARCA دوره‌ای مبتنی بر تفکر طراحی برای بیش از ۱۰۰ جوان نوآور در جنوب شرق آسیا برگزار کرد. این آموزش‌ها برای آماده‌سازی شرکت‌کنندگان جهت رقابت در AI Agrifood Challenge ارائه شدند. هدف این کارگاه‌ها حل مسائل زنجیره کشاورزی و غذایی با ابزارهای طراحی است.",
+      "keywords": [
+        "تفکر طراحی",
+        "حل مسئله",
+        "کارگاه آموزشی"
+      ],
+      "category": "آموزش طراحی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "فشار مضاعف والدین برای آماده‌سازی امتحانات فرزندان در ویتنام",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZU1ZUHJBcnllblZQMGRKWEM4eU5tTUhlbFM4NnNELWhmNmVBZUZqaVMzb3BZUnFydWhNaGNnbFhud3FFeVF4ZEF1OUc5bzFub0hMNWxvMXlrR3hQOWswUExhSDZ3UURnbkk0U0JJN0lybUFGMXBabHl3SGpId3lYRXhEbV9CNV9pcmI3MUJHS0t6RFNKeTRWQlRQUk4?oc=5",
+      "source": "Vietnam.vn",
+      "published": "2026-12-13T09:27:02+00:00",
+      "summary": "گزارشی به بررسی وضعیت والدینی پرداخته که شب‌ها زمان زیادی را صرف طراحی و آماده‌سازی نمونه‌سوال برای فرزندان می‌کنند. این پدیده فشارهای روانی ناشی از سیستم رقابتی مدارس را منعکس می‌کند. این رویکرد تأثیر زیادی بر کیفیت سبک زندگی خانواده‌ها گذاشته است.",
+      "keywords": [
+        "سبک زندگی",
+        "نظام آموزشی",
+        "جامعه"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "روایت تاریخ در معماری پل Gia Bay Bridge",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5rX2pBVEN5cEY4RlY0c3NOWk1WNzNGaEVUMmxyT25rVHM4Uk5zZmN6bUlUR2ZlenZGV0Q0eU94ME5GSFp1QmJuMHV0Y3p1bmJEUzVxaWltSmhINmZQREtkeDQwb2YybTlZMmZmOXFSWVN2NHNmRWtwdTlDMW4?oc=5",
+      "source": "Vietnam.vn",
+      "published": "2026-12-13T03:12:59+00:00",
+      "summary": "پل Gia Bay Bridge با فرم سازه‌ای ویژه خود تاریخ منطقه را بازگو می‌کند. طراحان در ساختار این پل از عناصر معماری سنتی و نمادهای فرهنگی بهره برده‌اند. این سازه هم‌اکنون به یک نشانه شهری مهم تبدیل شده است.",
+      "keywords": [
+        "فرم سازه",
+        "معماری شهری",
+        "المان شهری"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "قرارداد ده‌ساله Nike برای تأمین البسه ورزشی Qatar",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTlVKaVUxbWtBUkNXR1B6U2FnWVl2MjhKZmVEN2dlZkxEWG0xRVBaaTNrSG56OFJuMUVSeklzajJqcEJNMjlMejFydi1PanBud1Vnek04RjRjRXFRT0tDMWZhYkU0My1QSjdNa1lCeENkTEdCdzY5bDF5VUNOVDYxZ0R4Y19ESFYyUXk5QUVQWlRqQlAxWTUxZUM0NA?oc=5",
+      "source": "Inside The Games",
+      "published": "2026-12-13T14:12:38+00:00",
+      "summary": "برند Nike قرارداد همکاری ده‌ساله‌ای را با Qatar برای تأمین پوشاک ورزشی نهایی کرد. این برند مسئولیت طراحی و تولید کیت‌های ورزشی تیم‌های ملی را بر عهده خواهد داشت. در فرآیند طراحی از فناوری‌های پارچه پایدار و نمادهای ملی استفاده می‌شود.",
+      "keywords": [
+        "پوشاک ورزشی",
+        "کیت مسابقه",
+        "برندینگ"
+      ],
+      "category": "کسب‌وکار",
+      "importance": "متوسط"
+    },
+    {
+      "title": "Audi: طراحی ظاهری همچنان مهم‌ترین عامل برای خریداران است",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSHBlNFNsanlLbzBaWHMwTFRRRHhkRW5ZUENzZjVBSU44UmluVWU3ZTFmeEU5Z2lJczN4UmpRM3VwMWNGdE5WRmNTNFJXaUJHb1FGUGxWeS0zWlhpV1NHMndpakRhUWhoRlpvd1MycHhlN3duXzlWZU03NUhvMHNsVHhn?oc=5",
+      "source": "Motor1.com",
+      "published": "2026-12-12T21:36:30+00:00",
+      "summary": "شرکت Audi اعلام کرد جذابیت ظاهری و زبان طراحی همچنان عامل اصلی خرید خودرو است. این برند تاکید دارد علیرغم رشد فناوری‌های دیجیتال، فرم بصری تصمیم نهایی خریدار را شکل می‌دهد.",
+      "keywords": [
+        "طراحی خودرو",
+        "زبان طراحی",
+        "صنعت خودرو",
+        "زیبایی‌شناسی"
+      ],
+      "category": "خودرو",
+      "importance": "متوسط"
+    },
+    {
+      "title": "طراحی جدید و غافلگیرکننده Thor در فیلم تازه Marvel",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBWYlVVWnZZaWRfcVNHcDdwb3V2U3RZUEtrZUZzX2M5Q2FtMGIxd0VfRnJwMlI0ZE5lU1lTSkZqRldEM1NYc1NvQ3lBbloyVjE1dHdtMHFtZlRSQ2V0OGxCNmQ2RQ?oc=5",
+      "source": "ScreenRant",
+      "published": "2026-12-13T05:01:18+00:00",
+      "summary": "استودیوی Marvel پیش از نمایش فیلم Avengers: Doomsday از ظاهر جدید کاراکتر Thor رونمایی کرد. این طراحی غیرمنتظره توجه طراحان لباس و هواداران را جلب کرده است.",
+      "keywords": [
+        "طراحی کاراکتر",
+        "طراحی لباس",
+        "سینما",
+        "سبک بصری"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "تصاویر تاریخی از ساخت نخستین شبکه قطار زیرزمینی Sydney",
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxObk1PNVNPek1jWnh0dnliTklLeGdnNVNQMTBSVndzM3pOaFJYTnFtNkc2Yjhva3R5OV9uMjV4R3VRWTNfQXJ4SDRET1RjQ3NOeHNUTEVpS19MdFptLUJpOVNhc3RCWHJSV0p6bE5HTWF3allja0lXN3RVQmVfOUVzUU5BTzNJVjA3eFNoc1lUTldfSDA0cVFidnhuc2xyRm4zbXUyV3JzNDg5M2tzYlB4Q3E3bHZfVzNXRU4zdnRxcVRkSGhHU2dUUkJPUlNEQTBFYXNmR2RzempweU9YWjN3eVFUYUJrWEh6dzF1bzJn?oc=5",
+      "source": "SMH.com.au",
+      "published": "2026-12-13T18:00:00+00:00",
+      "summary": "تصاویر تاریخی نایاب روند دشوار ساخت نخستین شبکه ریلی زیرزمینی در Sydney را آشکار ساخت. این اسناد چگونگی شکل‌گیری زیرساخت‌های مهندسی و ترابری را در Australia نشان می‌دهند.",
+      "keywords": [
+        "زیرساخت شهری",
+        "طراحی حمل‌ونقل",
+        "تاریخ مهندسی",
+        "عکاسی"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "حضور فیلم MOTHMAMA در بخش رقابتی Orizzonti جشنواره Venice",
+      "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQZlRienYwcnM5WXJyT2w2OHdsdmVOSHVNTEFPMXREdFA5dk5sTWpYd0R1Z0psX0NGY0VWb1NBcEc2Zi04MDRVeTBHMUtkWVhIbDRXZlNxeDRpa29tSm9OTnZUZU1RS2piUkdQaW1tYzlqMURiMXptd3MtQ3dtNUpjV0tmY0tVOTdWeHBlRTR1THcydXlSanVjcnVfMy1oS2lTaGphSG5pcm9mM0VJQ3FDTEVuNXJoMS1yUnN4ZklXdUVCWUZNVVA5c3JSVGRkdEh6bmtLclBqVGVsTzVBMEVwSlVweGwyOVd3LW5OSXRNXzhoMWQxREFtNUtlWlI?oc=5",
+      "source": "FilmInk",
+      "published": "2026-12-12T22:16:34+00:00",
+      "summary": "فیلم استرالیایی MOTHMAMA به بخش رقابتی فیلم کوتاه Orizzonti راه یافت. این اثر در دوره هشتادوسوم Venice International Film Festival به نمایش درمی‌آید.",
+      "keywords": [
+        "فیلم کوتاه",
+        "سینما",
+        "جشنواره هنری",
+        "رویداد فرهنگی"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "رونمایی ارتش هند از شناور نیمه‌خودمختار Shaurya RP 1.0",
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxORW9TM2VKU0hJcF9seWhNRW42Umwwb0FvQmhmRFB3SzVISktwMUhHRU1EcjdhM29lUV9PNWFPeFlZN3NEMW5HRXBSM0ZwSk16OVVzdjJSYktCbGxvblRhal9TQU1yM2hLeDNPYTZaNjVqMHhJdDZqUGJtNDFOYWx1MTdrNVo1NWdoalhWWHpBamhfcW5WUnFVUDZkbjlJclhlOF9FbmJzRFBkckxETk03UU5EZFI5dkxrMm1WckNLOVp4bDVxTGh3aWhSVXdyemxpUzl4TmhOM09EMzdWdDZFYlRscTQ2Q3lLOVZ1S1JHU2Qzb0VuVzIxWHFR?oc=5",
+      "source": "Defence.in",
+      "published": "2026-12-13T18:18:03+00:00",
+      "summary": "Indian Army از شناور سطحی، چندمنظوره و نیمه‌خودمختار Shaurya RP 1.0 پرده‌برداری کرد. این شناور به سیستم پیشران واترجت بومی مجهز شده است.",
+      "keywords": [
+        "طراحی شناور",
+        "سیستم پیشران",
+        "فناوری دریایی",
+        "تجهیزات صنعتی"
+      ],
+      "category": "طراحی صنعتی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "بررسی میراث فرهنگی و طراحی شهری Luxembourg پس از دو دهه",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYkhkSXhlY3RwVDZGRU5Yajg4eHJIZVpuU1p2aklCUmY5c3lNMS02U2tOcnpaVUZXZHVRa0NMWXpEbk4weGV4WkNocXQwampqaFlEZlZCSEpFNUlDckNEQmxNTnY5MW5CNEZ6OUEtZm5XTWwzc1pzSmJ4UFRqMTZEODVwQU54bnBLLXFPNHdZSmlCeDNNSmpwRnZHR2g3ZFR5VVRjUnBicVQ?oc=5",
+      "source": "Luxembourg Times",
+      "published": "2026-12-13T15:07:19+00:00",
+      "summary": "گزارشی تحلیلی به بررسی دستاوردهای رویداد پایتخت فرهنگی در Luxembourg پس از ۲۰ سال پرداخته است. این پروژه نقشی کلیدی در بازآفرینی زیرساخت‌های شهری و رویدادهای هنری این کشور داشت.",
+      "keywords": [
+        "توسعه شهری",
+        "زیرساخت فرهنگی",
+        "مدیریت شهری",
+        "میراث فرهنگی"
+      ],
+      "category": "همایش‌ها و رویدادها",
+      "importance": "پایین"
+    },
+    {
+      "title": "رقابت فیلم Zjili برای کسب جایزه اصلی Carthage Film Festival",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8wbEE5Um0yUnUzSlhxaTRJR1QyZWF1dmRNd2xEOTUwOEFRRWpoMnVtczI2YWVzT1ZDYm5lbzQ4eVZrVUx0TTVKbkRlMTJ5ME5BWm10RmFsVS1ncDQxdi1FQ2szOXU2N3pFQU1RWnc1d2M?oc=5",
+      "source": "3News",
+      "published": "2026-12-13T16:05:07+00:00",
+      "summary": "فیلم Zjili به نمایندگی از Ghana برای دستیابی به جایزه اصلی در Carthage Film Festival رقابت می‌کند. این رویداد سینمایی کار خود را در Tunis آغاز کرده است.",
+      "keywords": [
+        "جشنواره فیلم",
+        "سینما",
+        "رویداد بین‌المللی"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "قایق بادبانی ۴۶ متری Unfurled ساخت استودیو Vitters برای فروش",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQWHhsT2RuUFRzSm5yYXBud3JkUmt1WEVBempPNkR6OWRNWmU0Wm1XUlBIZ2ZacHFyVThjeVRGNGJBbVV6dW9VTUVYLUpkZDk0ZDhrWlAtcmdWYk54akNKc2dfcnNnSVFzMWtGNHhsWC1vMFdwRzZfSkpsWWJRbUM3a21Vc2ZBV2lzYXhjdngwQUtaQ2c?oc=5",
+      "source": "stupidDOPE",
+      "published": "2026-12-13T13:16:23+00:00",
+      "summary": "قایق بادبانی لوکس ۴۶ متری Unfurled که توسط Germán Frers طراحی شده، به بازار فروش آمد. این شناور برنده مسابقه معتبر St Barths Bucket توسط کارگزاری Edmiston عرضه شده است.",
+      "keywords": [
+        "طراحی شناور",
+        "قایق تفریحی",
+        "طراحی لوکس",
+        "مهندسی دریایی"
+      ],
+      "category": "طراحی صنعتی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "انتخاب Shana Mendes به عنوان برنده مسابقه Miss France در Poitiers",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE55MjNlTmpaYnNZcHFtbkUtUzRnQU1WcjZPWDd6N1N4aFNRQkFqQ2E3TUF3TFpzb2JQWWhsbjYwUjE3MmtNUllwQXZIUUkyZnJPOVZkQV83S3pLT0JrTElIUjVlQTZMdXc?oc=5",
+      "source": "Limapagi",
+      "published": "2026-12-13T00:12:04+00:00",
+      "summary": "در رقابتی که در شهر Poitiers برگزار شد، Shana Mendes عنوان برتر این دوره را کسب کرد. این رویداد توجه گسترده رسانه‌های محلی را در پی داشت.",
+      "keywords": [
+        "مسابقه",
+        "مد و فشن",
+        "رویداد فرهنگی"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "انتخاب برنده مسابقه طراحی کارت تبریک در Spen Valley",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQNHl2Nkx1MWUtX0FyLTg0VUl2OG9xWFRYbC0tMU4wUVpwQUljeC1pTk4zaGtoUkpqVjVXSDZOMGJlUkpIU0hWbmJvak83N0d5MUNDajE4S01DZjBxMkZfVC1ONkF0VURyQXNlY081TjlUc2VrZ21QU0thYkJDSVAyTFFHbmNlMnVJYTJ1dW5wZXJJOEZidUZFU2tQVmxiMXFsTGgwaEE0Z3A1TzdCX1ZvaVFBZnVuR0s5QkZtTUtfM0xNQnRzQVJfR0lNNF9aTTJPNnRrc0tkcGYzNlVz?oc=5",
+      "source": "Dewsbury Reporter",
+      "published": "2026-12-13T06:00:00+00:00",
+      "summary": "نماینده مجلس Spen Valley برنده نهایی رقابت سالانه طراحی کارت تبریک سال نو را برگزید. این مسابقه گرافیکی با مشارکت استعدادهای محلی برگزار شد.",
+      "keywords": [
+        "مسابقه طراحی",
+        "طراحی گرافیک",
+        "کارت تبریک",
+        "تصویرسازی"
+      ],
+      "category": "مسابقات طراحی",
+      "importance": "پایین"
+    },
+    {
+      "title": "برگزاری مسابقه Additive in Steel توسط America Makes در Detroit",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNQnROZ2taU0JsSkRBVXBISHZ5UWpHaFg0VXhYUXRqeTgxMXRETEdIbWFwX0VXUzJYdTZ3YVF3bm5LaUFZdkVqNnN6ZWFiejhMc2E1c05kdXNKX2dPcHN0Nm5rNnFpdFJKMWxIeFFwY1ZCMzI4WnpMaVFLcHE4Y2hGLXJ4d1Rla3lITk8yLWd6N3VHRHlUQzVHVGZ2Mk1halk?oc=5",
+      "source": "Wisevoter",
+      "published": "2026-12-13T19:01:00+00:00",
+      "summary": "موسسه America Makes رقابت تخصصی ساخت افزایشی فولاد را برای ۱۳ و ۱۴ آوریل ۲۰۲۷ برنامه‌ریزی کرد. این رویداد در شهر Detroit برگزار می‌شود و بر نوآوری در تولید قطعات فلزی تمرکز دارد.",
+      "keywords": [
+        "ساخت افزایشی",
+        "چاپ سه‌بعدی فولاد",
+        "طراحی صنعتی",
+        "مسابقه طراحی"
+      ],
+      "category": "مسابقات طراحی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "آغاز ثبت‌نام شمعدان شیشه‌ای و مدولار استودیوی MarMer",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNODFwN3pMWTBmSTAwUWJXSFpUeXljMVRtc0YtYjVJYU9DNzN5cThkdW5PYlJGcHJ1b256WG52MFNzMTk0U2VsSXlhOWhrVXRuVlJ2azNfYVRPRHNwVlVqQ3dSNEp2SFBuWkN4SnI5R3RqX2hlS0NHNkR0YjRDMUVsc1dycHJ0RURTUk81Mw?oc=5",
+      "source": "Wisevoter",
+      "published": "2026-12-13T15:16:00+00:00",
+      "summary": "استودیوی MarMer فهرست انتظار خرید شمعدان مدولار شیشه‌ای خود را باز کرد. این محصول از مکعب‌های شیشه‌ای روی‌هم‌چیدنی ساخته شده و امکان چیدمان‌های متنوع را می‌دهد.",
+      "keywords": [
+        "شمعدان مدولار",
+        "طراحی شیشه",
+        "طراحی اکسسوری",
+        "اکسسوری مدولار"
+      ],
+      "category": "طراحی اکسسوری",
+      "importance": "پایین"
+    },
+    {
+      "title": "مخالفت Caldicot Town Council با افزایش ۳۳ پوندی عوارض پلیس",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNYzVZclZtUmVNMHdUU0hQWjk1enlyNHBOYW05VHk0QmhfcUZwa3FyWHhISjNvUm5oMUtmTjhNU3loREs4c1dCSHMyMWd3VzRuZzYydUVoMmRwMkNJd0N0dElxdnpWdHRCUGlLTXI5LS1CaG40aG9vdEhBSlZwU2thdTJXbnVLbFdJS3J2d1FSc3gxT2ctQkV6Wjl2bzRlRkxUWjVIYVBKNG4?oc=5",
+      "source": "South Wales Argus",
+      "published": "2026-12-12T23:30:00+00:00",
+      "summary": "شورای محلی Caldicot Town Council مخالفت رسمی خود را با افزایش ۳۳ پوندی سهم مالیات پلیس اعلام کرد. این تصمیم در واکنش به فشارهای مالی بر شهروندان گرفته شده است.",
+      "keywords": [
+        "شورای محلی",
+        "مالیات محلی",
+        "مدیریت شهری"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "موفقیت پروژه دانشجویی Zoe در تجهیز مهدکودک Markethill",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOMzhoZ0JUODFRd3pEV013cnMyTlk2by00MmhCOFBXRVZON1dxRUU3QzdpaFQ4QXR5ZDY5a3BpVGtJV29TRlR6cE1RWTF1a2hGbTk0T3lialNTYzVXcmdYQnNzbC1VQXRhR0MxRW1jQmFranowb0kzN1phZVhsZ1RZcEFBV3dUYlhFYlhQdEdiTFNCZ2dBVjN0dWx2OXdfdjRkbk50QVVwZkM2c3RDdS0xTGQ4ZXBjZDJKS1lraUFVdDAzVFlLQzhubVRjTkNYUzY0UFVPZlFSanFRSzQ?oc=5",
+      "source": "Armagh I",
+      "published": "2026-12-13T09:01:47+00:00",
+      "summary": "پروژه دانشگاهی یک دانشجو به نام Zoe برنده ۳٬۰۰۰ پوند تجهیزات بازی شد. این تجهیزات به مهدکودک روزانه Markethill اهدا می‌شود.",
+      "keywords": [
+        "تجهیزات بازی",
+        "پروژه دانشجویی",
+        "طراحی برای کودکان",
+        "آموزش طراحی"
+      ],
+      "category": "آموزش طراحی",
+      "importance": "پایین"
+    },
+    {
+      "title": "معرفی زیباترین خودروهای سال ۲۰۲۶ توسط Motor1",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBkRWFzTHdUZWFXUld0aGFDSGljSW9JNGVOWVZVcTNSSlJBb1ZTSGVuQWdwT2Z2RWJPZkE5LTFfZ1NZQ2ViLS0zZ1I2b2JWcFZVMmFsVHFEU1NGOEl6VnZGUVVmVE1SYlg5S2F4eDVVeXNMYTUxenc?oc=5",
+      "source": "Motor1.com",
+      "published": "2026-12-13T01:05:12+00:00",
+      "summary": "نشریه تخصصی خودرو فهرستی از چشم‌نوازترین خودروهای سال ۲۰۲۶ را منتشر کرد. در این بررسی زبان طراحی بدنه و تناسبات فرمی مدل‌های جدید ارزیابی شده است.",
+      "keywords": [
+        "طراحی خودرو",
+        "کانسپت خودرو",
+        "زیبایی‌شناسی خودرو",
+        "طراحی صنعتی"
+      ],
+      "category": "خودرو",
+      "importance": "متوسط"
+    },
+    {
+      "title": "کسب هشت جایزه توسط بازی GTA 6 در The Game Awards",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUk1EejNmUDdtU1NmMmY3dUduOEhlRHFwczh1aGJEMFpFSFRud3RMWjRydEZBTnVVNEVNRW9nZGtSWXlob3JtazJHTE82cHE4R0xhNnBoNlRuUWp3cW5KZk5nb2FIZWF5dE9FVmJ2TDI2R29GTWt1SDRNdEhXUl9wUmlnMkJMTTZOYjlHcWJ3aFh6VFdrRkNHR0pLTktOel8tX1JLTHZ2NnVOdWhpc3V2RDZPc3BxOTZVeHJaSkhR?oc=5",
+      "source": "KitGuru",
+      "published": "2026-12-13T12:02:43+00:00",
+      "summary": "بازی GTA 6 هشت عنوان جایزه از جمله جایزه برترین بازی سال را در مراسم The Game Awards 2026 به دست آورد. این عنوان رکورد جوایز این دوره از رویداد را شکست.",
+      "keywords": [
+        "طراحی بازی",
+        "جوایز بازی",
+        "تجربه کاربری"
+      ],
+      "category": "سایر",
+      "importance": "متوسط"
+    },
+    {
+      "title": "تقدیر از برترین‌های سوارکاری آمریکا در USEA Awards 2026",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZkc3NEFsLVhGdXZkQjlqUUhSWEN3eWlfQlhVZng2YkhfRnRVN1BzSlJCNUE3U0Z6WldDMDdqdWt3by1Kc3k2SUFYbE1jRG10cFI2eXR2U3N6Q0xkaUdVaEFjTmlndXlmSno5OFJoNURnYVhnOWxfTHlkZUw5WXNWVHIxblNOY3V0TjZOeC1LdDA2bmZmakhiQnVxeFBhRXpoak5nMlpZSThyUEkzQ2xZ?oc=5",
+      "source": "United States Eventing Association (USEA)",
+      "published": "2026-12-12T20:00:00+00:00",
+      "summary": "انجمن USEA برگزیدگان مسابقات سوارکاری آمریکا را در جوایز پایان سال ۲۰۲۶ معرفی کرد. در این مراسم از سوارکاران و حامیان برتر این رشته تقدیر شد.",
+      "keywords": [
+        "جوایز سالانه",
+        "رویداد ورزشی",
+        "سوارکاری"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "ورزشگاه Rabat Stadium از Populous برنده جایزه Prix Versailles شد",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQYWdPVEN1dHRaTVlFNVhfc094Z090dmgxTXY1Y1JBbmRkN2VXWktiWWVSWWhTX0VfdEREQm1VMm9ESEtwWVNxQWZYTm1Rdm9DcWdyUXZVZ0hlU2hiaDlsN0dIUURQUDRucGY4TVA1dGtRdjk1Z2RKUUpBRkQ5TnRiag?oc=5",
+      "source": "Parametric Architecture",
+      "published": "2026-12-13T07:00:00+00:00",
+      "summary": "ورزشگاه خیره‌کننده Rabat Stadium طراحی‌شده توسط استودیوی Populous موفق به کسب جایزه معتبر Prix Versailles 2026 شد. این اثر به دلیل طراحی معماری نوآورانه و هماهنگی با بستر شهری ستایش شد.",
+      "keywords": [
+        "طراحی معماری",
+        "جوایز طراحی",
+        "معماری استادیوم"
+      ],
+      "category": "جوایز طراحی",
+      "importance": "بالا"
+    },
+    {
+      "title": "قهرمانی تیم‌های رباتیک Korah در مسابقات منطقه‌ای",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNMFdBWWZpdXFNM1pFcXEtYUYyOUtzckM1VWhHYXp4ZFVRMlJla2xLUGdfUHFqdTNDcjdueFZER3hYaURNYkJuaWtWOFBXVHFLT195c1Q2SjNpZGhDTThLQjluR0k1alFSd1BpekZYV0ZyZXp3NVJwSTY0eXRERDRZTkFNMjNSZ3ZmaktkOHJuV3g4WW82?oc=5",
+      "source": "SooToday.com",
+      "published": "2026-12-13T15:16:25+00:00",
+      "summary": "تیم‌های رباتیک دبیرستان Korah موفق شدند عنوان قهرمانی رقابت‌های رباتیک اخیر را از آن خود کنند. دانش‌آموزان در طراحی مکانیکی و برنامه‌نویسی ربات‌ها عملکرد موفقی به نمایش گذاشتند.",
+      "keywords": [
+        "رباتیک",
+        "تکنولوژی",
+        "طراحی مکانیکی"
+      ],
+      "category": "تکنولوژی",
+      "importance": "پایین"
+    },
+    {
+      "title": "اعلام نامزدهای نهایی جوایز AACTA در سال ۲۰۲۷",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE52MS1USUhsZ0t2Vnl2OFFfdzVDTV9FY2hSaHh4YXdRMmtQSm5wanFuZ0lMRno5OE4tbjFvb0RWZklISTlrdXFySDdXY0RjSk9rc0JpcmxGVlJZOGV4RzF5TloxVGcwaVJKRUlUOE9kZTNocGhHZk9BSHZmYkk?oc=5",
+      "source": "AACTA",
+      "published": "2026-12-13T01:17:07+00:00",
+      "summary": "فهرست نامزدهای رسمی جوایز AACTA برای سال ۲۰۲۷ منتشر شد. این رویداد برترین دستاوردهای صنعت فیلم و تلویزیون را معرفی می‌کند.",
+      "keywords": [
+        "جوایز سینمایی",
+        "فرهنگ و رسانه",
+        "رویداد هنری"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "Maduka Somto برنده هشتمین دوره Campus Journalism Awards شد",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBCMGdmaDJEdWxiT2tfUWhfWmNCVENfTjR4ODRfZkhLT0t1S0tkUHpJMzVhTVpkcXdIU0V6R2h0TXRvaDFkeVh4eWJ3emZ2M1Z1V3FPYXg3b1ZaMFRLZGo2bFpwcElnekxXcHc?oc=5",
+      "source": "PRNigeria News",
+      "published": "2026-12-13T13:17:25+00:00",
+      "summary": "Maduka Somto، دانشجوی کم‌بینای UNILAG، به عنوان برنده اصلی در هشتمین دوره Campus Journalism Awards انتخاب شد. این رقابت سالانه به تقدیر از استعدادهای برتر حوزه رسانه‌های دانشجویی اختصاص دارد.",
+      "keywords": [
+        "روزنامه‌نگاری دانشجویی",
+        "جوایز رسانه",
+        "استعدادهای جوان"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "تاکید Murmu بر پیوند ریشه‌های فرهنگی با آموزش در NIFT",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQR0ZmbEV4QWRDZzVpOEhRUDR1d28zRHZZdGFfUjFuQTFZbTBDZkNveEVJVHhHdzZhRGFoM0FqQXg2R1VlcWkzdG5YYm1vSXdCd1hKckIzcmVsN0hCbUxVMjFQMGFxXzNmTmU0NWdwaWR4T2tDUWUwQy1fVVdJTGFSOEp3OGVmNHA2b2dudEZFeEltaTR2RlROWlEyTjFDMmV6NmpfdVBMOS0?oc=5",
+      "source": "News On AIR",
+      "published": "2026-12-12T21:21:42+00:00",
+      "summary": "رئیس‌جمهور هند، Murmu، از دانشجویان NIFT خواست دیدگاه‌های جهانی را با ریشه‌های فرهنگی پیوند بزنند. او بر استفاده از هویت بومی در نوآوری‌های معاصر مد تاکید کرد.",
+      "keywords": [
+        "آموزش مد",
+        "طراحی لباس",
+        "هویت فرهنگی",
+        "طراحی معاصر"
+      ],
+      "category": "آموزش طراحی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "معرفی ۳۲ پروژه برتر در رویداد جوایز ساخت‌وساز",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdXlKaW9KT3htd1YyNWg2NnYtaXR4VExkQUwxUy1WZ0hwdVJ1amxxa3YxdHhzMXYxU2c0NGRFZFg4MnNlVzlvdHg1VUhpU19xVndDUy1vU0RYU1Rid3liU2UtOGU5Q2lTbnJpbEVxcmFjTnlhc0d2NnZYSzdZVnVFSGNHYV9zY1FaZ2REOHFVRHBQUHlyZERpSDZ4a1JtTXF0UE5HMXVjMVZGQmNxcHpGY2pB?oc=5",
+      "source": "Engineering News-Record",
+      "published": "2026-12-13T18:29:01+00:00",
+      "summary": "در رویداد هفتگی جوایز ساخت‌وساز، ۳۲ اثر برگزیده به ارزش ۷۶۳ میلیون دلار معرفی شدند. این آثار نمایانگر پروژه‌های شاخص در حوزه طراحی مهندسی و اجرای عمرانی هستند.",
+      "keywords": [
+        "جوایز ساخت‌وساز",
+        "مهندسی عمران",
+        "پروژه‌های عمرانی"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "ازسرگیری فعالیت‌های هنری و اجرای گروه The Boys",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOcGVLd285NlZsVXlTc3QxdHdra1ZKX0JlNGRuaktWekM2NWE2SnowRWpld0hCOUdJbGpQLUEySVVhNVEzUFp0RmhQTDBvaTl1eXRYZ2pha0pNVzIxeHJDandGd2VqZzAzb3NSUGN4eUlkS194dGVzUUVscm9CRXRaRGFPQk5pXzZpNkdMb0NaSUUyNFNnZTBYWGJYU0tZaU12YUVUSjdrZk9xQlR4N0JDd1Y3SXdtazBIQWtKNTc0TW5iNVlvMnJhelMtMTRwdw?oc=5",
+      "source": "Daily Republic",
+      "published": "2026-12-13T10:00:00+00:00",
+      "summary": "گروه The Boys برنامه‌های هنری و بازگشت خود به صحنه اجرا را اعلام کرده است. این رویداد بر تجدید دیدار با مخاطبان تمرکز دارد.",
+      "keywords": [
+        "هنرهای نمایشی",
+        "رویداد زنده",
+        "موسیقی"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "دریافت افتخار طراحی توسط Tiffany Ginza و تحولات خرده‌فروشی",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5hejJXaWxDcENqS1JaUVBlVFROVFVGZDZuODZaT1hfR0ltVk1QbEJmMzltSHBqTnVmVzV2UmJYdl9NUFhhWEI0VkdMakVkMmdRNGVLNDhBVmtXTFUzb2t3Rk42cW9IdzZFXzNZUXI3S0FNZTlDQlE?oc=5",
+      "source": "RETAILBOSS | Substack",
+      "published": "2026-12-12T23:01:21+00:00",
+      "summary": "فروشگاه Tiffany Ginza موفق به کسب افتخاری در حوزه طراحی شد. هم‌زمان OMEGA نمایشگاهی در Shanghai برپا کرد و Kering پنج استارتاپ مد را برگزید.",
+      "keywords": [
+        "طراحی فروشگاهی",
+        "خرده‌فروشی لوکس",
+        "استارتاپ مد",
+        "نمایشگاه طراحی"
+      ],
+      "category": "جوایز طراحی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "پیام Max Verstappen پس از غیبت در FIA Awards 2026",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQRDVjUFJXSDVNbHRkZWdaeFFlZDZTb0czaTU0SmxzU3hLNkVSU2dQMEZINWQyZklMdUdNVnRwaGNGNG5lWUJmVHIwSE42RHBvV1JERjEyTVFnM3NjaDh1MDZ1UTRrTTVGM3RtNVh2NTVMalVYSG9JOXNGMW9QcnZoUmpvWmlUTTQ5Qmd2Sw?oc=5",
+      "source": "Sportscape Magazine",
+      "published": "2026-12-12T21:27:48+00:00",
+      "summary": "قهرمان مسابقات رانندگی، Max Verstappen، پس از حضور نیافتن در مراسم FIA Awards 2026 در Shanghai پیامی ویژه فرستاد. این مراسم سالانه به برترین‌های موتوراسپرت اختصاص دارد.",
+      "keywords": [
+        "ورزش‌های موتوری",
+        "جوایز ورزشی",
+        "اتومبیلرانی"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "درخشش استعدادها در رویداد Mercedes-Benz Saudi Fashion Awards 2026",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9idlc4YzJVeC1adEtmbEl4Y1BJWHZ5Y1JSdXRrWkpvcm5YSXpuWGprbktodERyWnZ3Nkhxbkd1RmwzYmt1MHpWbTZR?oc=5",
+      "source": "وكالة الأنباء السعودية",
+      "published": "2026-12-13T11:30:53+00:00",
+      "summary": "طراحان نوظهور در مراسم Mercedes-Benz Saudi Fashion Awards 2026 در کانون توجه قرار گرفتند. این رویداد بستری برای دیده‌شدن ایده‌ها و الگوهای نو در صنعت مد است.",
+      "keywords": [
+        "طراحی مد",
+        "جوایز طراحی",
+        "صنعت پوشاک",
+        "استعدادهای نوظهور"
+      ],
+      "category": "جوایز طراحی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "نمایش ابعاد فساد از نگاه طراحان کارتون",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQmNmRGd2MHRmcHNvZDVLem5wTElQY1I2ZjBNaUs1OTdWUmk2V2EtS3dSTTNQWGV4N1dZS1dERS1PNmtfTkRkQkxFUFlkb0s3WVdxeFNaWUl6UExHWU1weHNEWFpuWDhseXRmY0luZXhjT09YTnRmMFUwa1ZSbUFhSHVXb3hJNzNlc1hrX0p2SkJDbUt6NDRaQVhTWTFIZVMwbXc?oc=5",
+      "source": "New Age BD",
+      "published": "2026-12-13T16:45:55+00:00",
+      "summary": "آثار کارتونیست‌ها ابعاد مختلف و پنهان فساد اداری و اجتماعی را به تصویر کشیده‌اند. این آثار از زبان بصری و طنز انتقادی برای آگاهی‌بخشی استفاده می‌کنند.",
+      "keywords": [
+        "کارتون",
+        "هنر تصویری",
+        "نقد اجتماعی",
+        "تصویرسازی"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "اعلام برندگان رقابت نوآوری LAMMA Innovation Awards 2027",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRXNENkhRd1NIN1BuY2FaUGR4NW5fc1M5bmtLUUVQWHpfY3JaZ0RzM01Kcjc2VmY0MUxnMElYS2M1XzhESHc0NlUwdURRX1JwXzRfaTl4Qk1LM1ZyNlVpVTRHb01ZUVJycVV0SlppSm16VGVhNnVNYWxWUVItVmFvVXZVeTZqZXVYNC16aGZyblZrWGhTYnc?oc=5",
+      "source": "Wales Farmer",
+      "published": "2026-12-13T05:05:00+00:00",
+      "summary": "برگزیدگان جوایز LAMMA Innovation Awards 2027 معرفی شدند. این رقابت به تقدیر از طرح‌های برتر و نوآوری‌ها در زمینه ماشین‌آلات و ابزارهای صنعتی کشاورزی اختصاص دارد.",
+      "keywords": [
+        "طراحی ماشین‌آلات",
+        "نوآوری فنی",
+        "تجهیزات صنعتی",
+        "جوایز نوآوری"
+      ],
+      "category": "طراحی صنعتی",
+      "importance": "متوسط"
+    },
+    {
+      "title": "۱۵ ایده زمستانی برای طراحی ناخن فرانسوی",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBweTZvQ0VGOU1fZ21QdURaX0stbVlhTy1DMWh5cURTSXlQM1FZbEVCeERCTXBTakEtemNrVFJESDFfYWIwQi1KZ2E1cGlyYkxyaVBYQlhYMWQxQjJlLXNKck9mYzRxVU9a?oc=5",
+      "source": "InStyle",
+      "published": "2026-12-13T13:40:00+00:00",
+      "summary": "مجموعه‌ای از ۱۵ ایده متنوع برای طراحی ناخن در فصل زمستان ارائه شده است. این سبک‌ها طیفی از طراحی‌های مینیمال تا نقش‌های پرزرق‌وبرق را دربرمی‌گیرند.",
+      "keywords": [
+        "طراحی اکسسوری",
+        "سبک مینیمال",
+        "زیبایی و آراستگی"
+      ],
+      "category": "طراحی اکسسوری",
+      "importance": "پایین"
+    },
+    {
+      "title": "بررسی آمار و رکوردهای Jeremiah Smith در Heisman Trophy",
+      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE82bHhuRXoxNHYyZEZrM0EtT2NHZWlkT2JyaEw4ZHNJVWVqaDhxYTRjTXZKeHN1eV90TlRGdXFnTmRIY09PaHZV?oc=5",
+      "source": "stupidDOPE",
+      "published": "2026-12-13T18:38:27+00:00",
+      "summary": "جزئیات آماری و نتایج رأی‌گیری Jeremiah Smith در Heisman Trophy 2026 منتشر شد. این گزارش به بررسی عملکرد درخشان و دستاوردهای این ورزشکار می‌پردازد.",
+      "keywords": [
+        "فوتبال آمریکایی",
+        "جایزه ورزشی",
+        "آمار ورزشی"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "Jack Whitehall مجری مراسم BRIT Awards 2027 شد",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQWTJDdjRQRXN2RDI1RjJGc1hUOHpXYlJFRzI3Z2FDUl9sS1d5RXJ6Qnp6UFdVUGVQenc4MURvaHVTR25sRVFmR2Q3QjNmdy0zemtKUWszWG1wdnNRTVV3OXRBOE5COFppS2NZVGRHSTFNZXpBS0hmZ1VCeVFncE1CelBpRVQ?oc=5",
+      "source": "The BRIT Awards",
+      "published": "2026-12-13T01:22:51+00:00",
+      "summary": "اجرای مراسم سالانه موسیقی BRIT Awards 2027 رسماً به Jack Whitehall سپرده شد. او پیش از این نیز سابقه اجرای این رویداد را در کارنامه داشته است.",
+      "keywords": [
+        "مراسم اهدای جوایز",
+        "موسیقی",
+        "اجرای رویداد"
+      ],
+      "category": "همایش‌ها و رویدادها",
+      "importance": "پایین"
+    },
+    {
+      "title": "سخنرانی Mahama و معرفی بهترین فیلم در مراسم REFFA",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1hdk9odXBhWS1mSm1yeUhwMnVCWlJxcmZ4ZW5relJOVTRvMmhtVzNnVHhITXN6TE5BU3FMcThGeGRfU3IyLXVKYVFjVjRRdTdxVW4ydDFPZ3U1bmRWS0JXYkZnaTZPbGtXSUV2T2FVTQ?oc=5",
+      "source": "3News",
+      "published": "2026-12-13T06:25:30+00:00",
+      "summary": "مراسم اختتامیه REFFA 2026 با حضور و سخنرانی Mahama برگزار شد. در این برنامه، اثر NAWI: Dear Future Me توانست جایزه بهترین فیلم را تصاحب کند.",
+      "keywords": [
+        "جشنواره فیلم",
+        "بهترین اثر",
+        "رویداد فرهنگی"
+      ],
+      "category": "همایش‌ها و رویدادها",
+      "importance": "پایین"
+    },
+    {
+      "title": "قهرمانی Twisted Minds و Dplus KIA در رقابت‌های PUBG",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxORUQ3U1l6Sko1dDdkOVlITm5ZeGhNVlVlSURhaUFFQ0lJckR2YnNBNEFnLVpoeGVSeFU4Mm1BY0tFTk1SSmkyMDFfTVhBeElZNE4taDV5bEMtYXlBZ0ZRYXlfRWt2S1R4aG9jMWRnekh6T1dmZjBIdU1XTUlobFgzR0hRYTg3YUx5UkdxeDdWTVVvWmRmUXdvVXV3N21Lb3VXWWc2WjlRVm5ZajhzWGRYUnZjd0QtblNYSUtTRHpfa1hNNVJLRXlHTFl3?oc=5",
+      "source": "stupidDOPE",
+      "published": "2026-12-13T19:07:30+00:00",
+      "summary": "رقابت‌های بین‌المللی PUBG در Istanbul برندگان خود را شناخت. تیم Twisted Minds قهرمان مسابقات PGC 2026 و تیم Dplus KIA فاتح PMGC 2026 شدند.",
+      "keywords": [
+        "ورزش الکترونیک",
+        "مسابقات بین‌المللی",
+        "بازی ویدئویی"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "دریافت جایزه برتر توسط تیم مدیریتی خانه سالمندان",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNYm9XeEM0YldCLXZrY29TMjMydWdXWTFKcVEwWTdvdlpTVFBrYm5jUjRwaHdnNFdiQk9rMWxHSk9XZHpaNm50Y2hEVUNiQjlrUTBHY29WeE01enEwRWJfWFVOVFlFcGhYRUhUaktlYkF5STFIWlVyT3MzOVdBM1BKZnhsVEdFRVdsaFRpVDJpWC12T1dwbmJR?oc=5",
+      "source": "The Bolton News",
+      "published": "2026-12-13T05:42:00+00:00",
+      "summary": "تیم اداره‌کننده یک خانه سالمندان موفق شد جایزه‌ای برتر را در سطح منطقه کسب کند. این رویداد به‌عنوان موفقیتی چشمگیر در پایان سال قلمداد می‌شود.",
+      "keywords": [
+        "اهدای جوایز",
+        "خدمات مراقبتی",
+        "خانه سالمندان"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "پیروزی South Dakota در مرحله یک‌چهارم نهایی FCS",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNaHBpTmN6VXZRdFZnRjZ2Y0dHdjl5VjR2aHNSV3Y0VjhYcVJBemVDX0dhcnlUMTN6S3RETUQ1QnhNRFNuZXBvSWFtcjRxd1d5NXo2WlduTFZHTGxkZXVSUHlnOFZGaEs0MVMwSENwcE9iZmRlclVmVjU1X18tcXdocUVXMHRxMDQ3QXh6THRVY3k4T2JFLVUwajRVd0NsbnBtODJWVzdqRmZrMTAyZmI4S2l2dkVRRkdrTDB4eVItdW9sb1I1VFlIcmprOA?oc=5",
+      "source": "Skyline Sports",
+      "published": "2026-12-13T15:41:52+00:00",
+      "summary": "در مرحله یک‌چهارم نهایی FCS، تیم South Dakota تیم شکست‌ناپذیر Tarleton State را مغلوب کرد. تیم‌های Jackrabbits و SFA نیز به مرحله بعدی صعود کردند.",
+      "keywords": [
+        "مسابقات ورزشی",
+        "فوتبال دانشگاهی",
+        "نتایج مسابقات"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "گزارش تصویری Jason Bacaj از مسابقه FCS",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPNE1UeVd5QzRhSXA1TlR2d3JhM0lnN3ZPX2FkekRtMVRrX2R2QTdxcmZIc1d1YkphZXZhdjBVVF9Kb0FWTVdtNzFTN3NwRTVNVUstMXBOTFptT2wwWHdNMUg0ODFaaDY4WjBCU01GLWZDRWdIRnAtYVRtVWRIMmYwN3Bxci1xUWdveEJDWndXbFltTHNPSnZyTk85T1g3OXdxN3JoemlIazNmY1FEUU1iNGNiekxXdFRCZXg3VGFOTTA?oc=5",
+      "source": "Skyline Sports",
+      "published": "2026-12-13T15:45:19+00:00",
+      "summary": "تصاویر اختصاصی ثبت‌شده توسط Jason Bacaj از دیدار Montana State و Mercer منتشر شد. این عکس‌ها صحنه‌های حساس مسابقه مرحله یک‌چهارم نهایی FCS را نشان می‌دهند.",
+      "keywords": [
+        "عکاسی رویداد",
         "گزارش تصویری",
         "مسابقات ورزشی"
       ],
@@ -447,842 +1392,129 @@
       "importance": "پایین"
     },
     {
-      "title": "استفاده از AI برای تبدیل ایده به طرح جواهرات در Los Angeles",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPM3AwZUdzcXNUOVNFbjBNRHkyZ1pXcktNNzk0bXIzNFlNN2M2UFNsMW5ENW0xaEZjTGVzdVEtUzhoS09WQnN4UDdYTWRLd1Q5UG5GZ2hkQWFOcUFLWmFqOVBlTHRRQVd2LVlxXzk5dC1uVkYyVE5XNXZTSC1oaFFaVVRMY3MwTk0?oc=5",
-      "source": "KCRA",
-      "published": "2026-12-12T06:59:00+00:00",
-      "summary": "یک شرکت در Los Angeles ابزاری مبتنی بر AI توسعه داده که ایده‌های اولیه را در چند ثانیه به طرح‌های دقیق جواهرات تبدیل می‌کند. این ابزار سرعت تجسم و فرایند سفارشی‌سازی را برای طراحان بسیار افزایش می‌دهد.",
+      "title": "ثروت خالص Eleonora Berlusconi به ۱.۸ میلیارد دلار رسید",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9TVFp4RlpGcHJxRURBbXNMekxocXA5TTMzemlvS1E4U3prSHpKTlpoUU04MkZsV182Mko3aTZOUm90ZHhkUkZvVUdRNldvRTdCZF9ZaDFlcTU5S0NkYkhMSU5ESm9IeHVn?oc=5",
+      "source": "CEOWORLD magazine",
+      "published": "2026-12-13T04:14:00+00:00",
+      "summary": "برآورد مالی در ماه December 2026 نشان می‌دهد دارایی Eleonora Berlusconi به ۱.۸ میلیارد دلار رسیده است. این گزارش وضعیت دارایی و سرمایه‌گذاری‌های او را تحلیل می‌کند.",
       "keywords": [
-        "طراحی جواهرات",
-        "هوش مصنوعی",
-        "طراحی دیجیتال"
-      ],
-      "category": "هوش مصنوعی در طراحی",
-      "importance": "متوسط"
-    },
-    {
-      "title": "بررسی و واکنش‌ها به مسابقه Montana State و Mercer",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOeXdxbU1jZkkxM3Q4dHFKbExxYWxoR3lUVnpqbUVQdGV4TjVvVUdYdlRjYlB0aVZvdWpaSEhCVUdDdm0zTFpoYWxnSVkyODdYUEJSbFJxY3FmdUhFLW16Yi0xSk94bi1kb2FUT1o5TXcwZk9mUVFYVlFGUFNuVC1tNEJ3VjdfNWt2S18yVVV3NzNKdw?oc=5",
-      "source": "Skyline Sports",
-      "published": "2026-12-12T16:30:29+00:00",
-      "summary": "تحلیل و بررسی واکنش‌ها به مسابقه مرحله یک‌چهارم نهایی FCS میان تیم‌های Montana State و Mercer. این خبر خارج از حوزه تخصصی طراحی است.",
-      "keywords": [
-        "مسابقات ورزشی",
-        "FCS"
-      ],
-      "category": "سایر",
-      "importance": "پایین"
-    },
-    {
-      "title": "پیروزی Montana State برابر Mercer و صعود به نیمه‌نهایی FCS",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRFh6WmhyUlZoRUQ0bnFGaUdIVUxBWmFKOTlXVlcxMWROQ080eTNKcmJLbW1rYlJUYkcwcW5HZkxOaGVsWHFWQXNhYzlQTUExQnFPdTJMUXYyYmNtRzQycXZERkE2TTBQc0VnZEVNdVgxS1BsTEZ3YlNqTWZEYWNISXFFMlBRZ3VNaUJRZkVNRnRLMkp1bUxoM3BhcFhIQ2xNT3JnWm1KU1FocHNE?oc=5",
-      "source": "Skyline Sports",
-      "published": "2026-12-12T08:06:22+00:00",
-      "summary": "تیم Montana State با پیروزی قاطع ۴۵ بر ۳ مقابل Mercer به مرحله نیمه‌نهایی رقابت‌های FCS راه یافت. این مطلب یک خبر ورزشی است.",
-      "keywords": [
-        "اخبار ورزشی",
-        "FCS"
-      ],
-      "category": "سایر",
-      "importance": "پایین"
-    },
-    {
-      "title": "مصاحبه پس از مسابقه یک‌چهارم نهایی FCS منتشر شد",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNT3dXdWdhMThPZmRsbUNOdktPYkZXV1VPUFhtTUZpX1dELWN1c00wblhOZjRDQjZ5UHRNV08wZjhMTGF5Nm5VSTYtSTg3R2ZOR0toelk1bkFDbk1qZ2p1cXc5OFZabWVkTTU4ajNjb0tVZ1lLSV9jNzB6SXUzaDBUNHhlVG03eXNFTnBLNmFoWHF3V0JJVFk4OW9nMk5Cc1VNNTU4cW5CQ0RCWE9nalpRbmtkT0REMWRYcFpIbnoyN3lVS1RXU0xtcDJabDdINlJU?oc=5",
-      "source": "Skyline Sports",
-      "published": "2026-12-12T09:21:12+00:00",
-      "summary": "ویدئوی گفتگو با مربیان و بازیکنان Montana State و Mercer پس از دیدار مرحله یک‌چهارم نهایی FCS منتشر شد. Brent Vigen به همراه Adam Jones و Rocky Lencioni درباره این رقابت صحبت کردند. Joel Taylor نیز دیدگاه‌های خود را با رسانه Skyline Sports در میان گذاشت.",
-      "keywords": [
-        "مسابقات ورزشی",
-        "مصاحبه خبری",
-        "گزارش ویدئویی"
-      ],
-      "category": "سایر",
-      "importance": "پایین"
-    },
-    {
-      "title": "طراحی رستوران Oscuro Ramen در Mexico City با الهام از سبک ژاپنی",
-      "url": "https://www.dezeen.com/2026/12/12/oscuro-ramen-restaurant-mexico-city-garcia-de-alba-ponce-arquitectos/",
-      "source": "Dezeen",
-      "published": "2026-12-12T18:00:00+00:00",
-      "summary": "استودیوی García de Alba + Ponce Arquitectos رستوران Oscuro Ramen را در Mexico City طراحی کرده است. در دکوراسیون داخلی این فضای غذاخوری از پنل‌های چوبی تیره و عناصر معماری میانه قرن ژاپن استفاده شده است.",
-      "keywords": [
-        "معماری داخلی",
-        "طراحی رستوران",
-        "طراحی ژاپنی"
-      ],
-      "category": "سایر",
-      "importance": "متوسط"
-    },
-    {
-      "title": "ساخت مرکز جامعه با مصالح زیستی توسط Studio Dera در London",
-      "url": "https://www.dezeen.com/2026/12/12/hadley-road-community-hub-studio-dera/",
-      "source": "Dezeen",
-      "published": "2026-12-12T11:00:00+00:00",
-      "summary": "استودیوی Studio Dera بنایی را در London با الهام از خانه‌های عصر نوسنگی طراحی کرد. دیوارهای این مرکز از ترکیب خاک، hemp و کاه با سیستم ساختمانی CobBauge ساخته شده‌اند.",
-      "keywords": [
-        "معماری پایدار",
-        "پایداری",
-        "CobBauge",
-        "مواد زیستی"
-      ],
-      "category": "پایداری و محیط زیست",
-      "importance": "متوسط"
-    },
-    {
-      "title": "معرفی ۶ اسپیکر Bluetooth جذاب برای علاقه‌مندان به طراحی",
-      "url": "https://www.dezeen.com/2026/12/12/bluetooth-speakers-designer-roundup/",
-      "source": "Dezeen",
-      "published": "2026-12-12T10:00:00+00:00",
-      "summary": "رسانه Dezeen شش اسپیکر Bluetooth و Wi-Fi را معرفی کرده که علاوه‌بر کیفیت صوتی خوب، از طراحی صنعتی زیبا و متمایزی برخوردارند. این محصولات برای چیدمان فضاهای مدرن گزینه‌هایی ایده‌آل هستند.",
-      "keywords": [
-        "اسپیکر",
-        "طراحی محصول",
-        "لوازم الکترونیکی",
-        "Bluetooth"
-      ],
-      "category": "لوازم الکترونیکی",
-      "importance": "متوسط"
-    },
-    {
-      "title": "افتتاح موزه Guggenheim Abu Dhabi با طراحی Frank Gehry",
-      "url": "https://www.dezeen.com/2026/12/12/frank-gehry-guggenheim-abu-dhabi-this-week/",
-      "source": "Dezeen",
-      "published": "2026-12-12T06:00:00+00:00",
-      "summary": "موزه Guggenheim Abu Dhabi که توسط معمار برجسته Frank Gehry و برنده جایزه Pritzker طراحی شده، به‌طور رسمی افتتاح شد. این پروژه یکی از مهم‌ترین رویدادهای معماری و فرهنگی منطقه است.",
-      "keywords": [
-        "معماری",
-        "Guggenheim Abu Dhabi",
-        "Frank Gehry"
-      ],
-      "category": "همایش‌ها و رویدادها",
-      "importance": "بالا"
-    },
-    {
-      "title": "رشد زیستگاه‌های دریایی روی مجسمه‌های زیرآبی Reefline در Miami",
-      "url": "https://www.dezeen.com/2026/12/11/reefline-underwater-sculpture-habitats-miami-art-week-2026/",
-      "source": "Dezeen",
-      "published": "2026-12-11T20:41:40+00:00",
-      "summary": "پروژه پارک مجسمه زیرآبی Reefline در Miami بتن‌ریزی سازگار با محیط زیست را برای نصب مجسمه جدیدی به شکل قلب نهنگ به نمایش گذاشت. این مجسمه‌ها اکنون به زیستگاهی برای موجودات دریایی تبدیل شده‌اند.",
-      "keywords": [
-        "مجسمه زیرآبی",
-        "پایداری",
-        "Reefline",
-        "محیط زیست"
-      ],
-      "category": "پایداری و محیط زیست",
-      "importance": "متوسط"
-    },
-    {
-      "title": "بیل‌های مکانیکی Liebherr برنده مدال طلای German Design Award شدند",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVTNkX05UZ0hEX0ViTmNMUDRtMnFaNVp4QldoR3pRUEY1RjB1cGc5YVdUMGM0bEdHM1ZXTEdfUjRBdTBwQ3huNWZza3BkRFJtTi1wU2Zpa2w0QTdzMnkwMDQtcG5MTU9kdTktMVRXQ3VZcnNQbEs1cmNxNmRKQVJCNUFjVEU0Q0NMMTNGNjRVcWFPeGkxS0dKcDI3WjZPT1p2S0ZlRkRSdWMtekxsUWdneEdwdldDZkVWMldOV2s2M1JBYV9BaFM2VHVB?oc=5",
-      "source": "Construction World",
-      "published": "2026-12-12T06:04:12+00:00",
-      "summary": "بیل‌های مکانیکی چرخ‌دار شرکت Liebherr موفق به دریافت جایزه طلایی German Design Award شدند. این جایزه به دلیل کیفیت بالای طراحی صنعتی، نوآوری و ارگونومی ممتاز به این محصولات اهدا شد.",
-      "keywords": [
-        "German Design Award",
-        "Liebherr",
-        "طراحی صنعتی",
-        "ماشین‌آلات"
-      ],
-      "category": "جوایز طراحی",
-      "importance": "بالا"
-    },
-    {
-      "title": "رونمایی TOTO India از شیرآلات سری GN و GK",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOcTg5ejNWZkViWU1uazNXSmlPT3FEdnR0MlFzLUcwU2Qxd1lRWnk4Z3BHVnlIZElNMHNPcnNmWnhIM3RUcTR5UkozUndFMU1Wd3B0V3MtOGxvUXhSVjQ0WmFQaFFHaEhiQ2k1OW43anA1aDBpSDJYZGdQRmVHQ0J0WUZSbDkzeGg0cHY3cDJUcjlBeG1lRVJKelM1XzZBeU9fUlVrWG1vYTNoQnJDeXJiakxjbmpjTGxqcENZRTlkZzBwY3VkbWJ4dGpqU1FvQQ?oc=5",
-      "source": "Architect and Interiors India",
-      "published": "2026-12-12T05:23:40+00:00",
-      "summary": "شرکت TOTO India از مجموعه‌های جدید شیرآلات سری GN و GK رونمایی کرد. طراحی این محصولات از میراث غنی طراحی ژاپنی الهام گرفته شده است. این سری برای فضاهای معاصر و لوکس سرویس بهداشتی در نظر گرفته شده است.",
-      "keywords": [
-        "شیرآلات",
-        "طراحی ژاپنی",
-        "تجهیزات بهداشتی",
-        "طراحی سرویس بهداشتی"
-      ],
-      "category": "طراحی محصول",
-      "importance": "پایین"
-    },
-    {
-      "title": "راز استقلال برند Massproductions در بازار مبلمان",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBmRl96OFFnMGNYTE44cGI4bkV2SWhuOTVCaG1Ea2FscGNQY0h4YjJmdl9FbFZpd1R1eEk2Q2tUZnNVNWM2alZPaUdZX3VRTm9RYlhIeHRJb1B2NEI5M0VSM20xREIxeUo2SGpBLTZkXzM?oc=5",
-      "source": "DesignWanted",
-      "published": "2026-12-12T06:01:00+00:00",
-      "summary": "این گزارش به بررسی چگونگی حفظ استقلال برند طراحی Massproductions در بازار رقابتی می‌پردازد. این شرکت با کنترل کامل بر فرایند تولید و طراحی به موفقیت تجاری دست یافته است. رویکرد آن‌ها می‌تواند الگویی پایدار برای استودیوهای مستقل طراحی باشد.",
-      "keywords": [
-        "استقلال برند",
-        "صنعت مبلمان",
-        "کسب‌وکار طراحی",
-        "استودیو طراحی"
-      ],
-      "category": "کسب‌وکار",
-      "importance": "متوسط"
-    },
-    {
-      "title": "تبدیل پروژه دانشجویی طراحی صنعتی به یک استارتاپ موفق",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQS0VyZ1NxRDVYT3RYcUg2RUdrbVN3eU9TNVRHLTBXUUFsOWl3Y0V3bHFMcm9hTUtESFJOUzJQSGlCVmtzeXVDcENzSTRXbG0xUjJwSlphc2p6SV9oX3dlLUo5UFF1OGpFUmFaSDZ6ODNfMDBRSlhJbldmRU9iSEpsVDZfanFQaDRJYmlSOUlCRnczVWtrYUF6M21oN2kyYXdyUV9tVDhzMThyZFlvdXVyblljdnp3bV9ZT0tQRXA0SVRmOGtLQ0pqVDFWR2hfZw?oc=5",
-      "source": "Core77",
-      "published": "2026-12-11T20:07:38+00:00",
-      "summary": "این گزارش مسیر توسعه یک ایده دانشگاهی را تا تبدیل شدن به کسب‌وکاری نوپا دنبال می‌کند. طراحان جوان با عبور از چالش‌های تولید و جذب سرمایه، محصول خود را تجاری‌سازی کرده‌اند. این تجربه نشان‌دهنده ظرفیت بالای پروژه‌های دانشگاهی برای حل نیازهای واقعی بازار است.",
-      "keywords": [
-        "دانشجوی طراحی صنعتی",
-        "تجاری‌سازی",
-        "کارآفرینی",
-        "پروژه دانشگاهی"
-      ],
-      "category": "استارتاپ",
-      "importance": "متوسط"
-    },
-    {
-      "title": "پنج راهبرد مدیریتی طراحی برای رشد مسئولانه کسب‌وکارها",
-      "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxNOTFhOXc2aDhBZkIzWm5LTmFLX2VPWGZNeERKYm5xNlNLMG9FU2VHMnpxd1dfT0xJb2lYbkYtbGVLQ0dyajdxbDI3Mm5xSmV3RzRHX2JyTUNRWHBDTlU4WTZkRUR2aU95Ymk0eXFSaTBWZjlnU1pBZ0xtWXRDSUgxMnhZbWlQWm5VV0d2ZzdIMzNiRlhDVlpVV0xNZmtWdHhjcEt0Qnh3UjVPN3EtV1dueTFGSFVUai1KakFpTXl6X2FYQl9ROUFjN0RrZXJ6NTVVWWpLQ3UyZGtNSFFZel9wTVNhcDB0V1VaOXVQWUlVTDZYanlZT09Dbms4Q25feHU1X0Q0d00wOHp0ZWIxeDRWWDQ4OEtMWVRt0gGYAkFVX3lxTE05MWE5dzZoOEFmQjNabktOYUtfZU9YZk14REpibnE2U0swb0VTZUcyenF3V19PTElvaVhuRi1sZUtDR3JqN3FsMjcybnFKZXdHNEdfYnJNQ1FYcENOVThZNmRFRHZpT3liaTR5cVJpMFZmOWdTWkFnTG1ZdENJSDEyeFltaVBablVXR3ZnN0gzM2JGWENWWlVXTE1ma1Z0eGNwS3RCeHdSNU83cS1XV255MUZIVVRqLUpqQWlNeXpfYVhCX1E5QWM3RGtlcno1NVVZaktDdTJka01IUVl6X3BNU2FwMHRXVVo5dVBZSVVMNlhqeVlPT0NuazhDbl94dTVfRDR3TTA4enRlYjF4NFZYNDg4S0xZVG0?oc=5",
-      "source": "ET BrandEquity",
-      "published": "2026-12-12T03:22:24+00:00",
-      "summary": "این مقاله راهکارهایی مدیریتی برای پاسخ به نیازهای رو‌به‌رشد مصرف‌کنندگان از طریق نوآوری مسئولانه ارائه می‌دهد. مدیران ارشد با تلفیق تفکر طراحی و پایداری می‌توانند رشد بلندمدت شرکت‌ها را تضمین کنند. این رویکرد به بازتعریف ارزش‌ها و نوآوری هوشمندانه در سازمان‌ها می‌پردازد.",
-      "keywords": [
-        "تفکر طراحی",
-        "نوآوری مسئولانه",
-        "مدیریت طراحی",
-        "استراتژی کسب‌وکار"
+        "ارزش دارایی",
+        "سرمایه‌گذاری",
+        "گزارش مالی"
       ],
       "category": "کسب‌وکار",
       "importance": "پایین"
     },
     {
-      "title": "کسب تقدیر بین‌المللی برای ایمنی و کیفیت Mazda CX-5",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPMmtLUzE0VUhuVVZ6RmdvWHYtdllGNTgzWXpvcnNPTmJSZE1sNVpYTUxFWEx1bE5TMVR2UnAzY1JIZjAwd0lDU05OX3djSzFCUmtSSUlIQnUwQTFtd1dxc280TTB2RGxQZHZtcWJwVFBxM0Q1cjZZLW5qT0VfYllTc3lwdGZVcDFGVDFxeG1TS2xuUVlJblZiQkliWC1UTjQwa3c?oc=5",
-      "source": "The Avondhu Newspaper",
-      "published": "2026-12-12T07:00:00+00:00",
-      "summary": "خودروی Mazda CX-5 جوایز بین‌المللی جدیدی را به خاطر ایمنی بالا، ارزش خرید و قابلیت اطمینان دریافت کرد. این کراس‌اوور به لطف مهندسی یکپارچه و طراحی ارگونومیک توجه کارشناسان را به خود جلب کرده است. این موفقیت استانداردهای بالای این مدل را در بازار جهانی بازتاب می‌دهد.",
+      "title": "داستان مسیر ورزشی Brooks Davis و ورود به فوتبال",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZUhBR2Q3aTctTmdpSWRLa0pUYWYxdC1FTkxjcVZZcWlodDB0alZOS0E0S2ktTXVIekJBTFdzeTltb3l4Q01sOHNmY2MwbHJrOHF2cXQ2aXRXblUzN0RmWXlScXF0WnN5dDFyQVlMZHllNkk5SnJPQ2dFbFBNOWRRaEIwRU1UOHdrUmVHUjdEUnhyQ2pBdHAtRHln?oc=5",
+      "source": "Skyline Sports",
+      "published": "2026-12-13T14:19:48+00:00",
+      "summary": "روایتی درباره زندگی ورزشی Brooks Davis و ورود او به میادین فوتبال منتشر شد. این گزارش بر تأثیر همراهی افراد مهم در طول مسیر حرفه‌ای او تمرکز دارد.",
+      "keywords": [
+        "مسیر حرفه‌ای",
+        "ورزشکاران",
+        "بیوگرافی"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "رکوردشکنی Jones و صعود Montana State به نیمه‌نهایی",
+      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxONEIwaEU1SWJWUDlnUGhEUnFfaXhMdHJCMzhTMlFaT1BNbzVmN2d1N0wwQWhUZGw3SVlYZE1KNGhyZUhIcFBlUmo0elJ4Wm12THdRQ0c2YU43NFVLc0w3Nm1vRjRhMWRYcC1DRGdOMDNPM0VTTHFJdlRRQjNZWmluV2lpbGVLR1BNWnVqcktldEdGR1JodmloS0tOZ2FacWtGcEItMGQ0b3NQZl9LMW5uM1JnN3pTc29CVUpvM3JlNGg3dzRhRzVrdWIydXhnWkdscFEwM1hGU3FwWVMyVFNzUG5LbG8yLWRpTVppc3JmaDY4ekprYnJBM3VjYjdMYlE?oc=5",
+      "source": "Skyline Sports",
+      "published": "2026-12-12T23:10:22+00:00",
+      "summary": "تیم Montana State با درخشش فردی Jones به نیمه‌نهایی ملی صعود کرد. این بازیکن توانست با ثبت عملکردی تازه، نام خود را در کتاب رکوردهای Bobcat ثبت کند.",
+      "keywords": [
+        "رکوردشکنی",
+        "فوتبال ورزشی",
+        "صعود به نیمه‌نهایی"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "واکنش‌ها به مسابقات مرحله یک‌چهارم نهایی FCS",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE56RWVBNjBoZEtLTi0xSDJZaHg4QzZYbzhoTVp0Xy1KeHhWYzFfZ3BVbzFjNERZWkJFa1ZPMm1KbUhabWkySk43Qjdjc3NNdk1qRGdhZDZydzNEeUZ4OGp1VGlBVjVxSXBGSkJj?oc=5",
+      "source": "Skyline Sports",
+      "published": "2026-12-12T20:25:31+00:00",
+      "summary": "رسانه Skyline Sports گزارشی درباره نتایج مرحله یک‌چهارم نهایی FCS منتشر کرده است. این خبر به رویدادهای ورزشی این لیگ می‌پردازد.",
+      "keywords": [
+        "مسابقات ورزشی",
+        "فوتبال آمریکایی",
+        "گزارش ورزشی"
+      ],
+      "category": "سایر",
+      "importance": "پایین"
+    },
+    {
+      "title": "Alfa Romeo Cuorerosso برنده طراحی کانسپت سال شد",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQd3VXOFpfek95T0o3V3RwX1dELWRnSHo5UUJfUk1EVFFrWDNFRDRBNDBPYUlHYkFFTVJxRUNnY3UtazdaLU85d1YxNWwxbWR5ODIxUkxkWWZlYkY1ZmpOZlVOMlNXUV9oem1uUVdWLXF3ZWhnQVJFNm1LZnRrWTRrdzUzbGdPdm1PQkF3?oc=5",
+      "source": "CarSifu",
+      "published": "2026-12-12T23:56:03+00:00",
+      "summary": "خودروی Alfa Romeo Cuorerosso عنوان طراحی کانسپت سال را کسب کرد. این خودروی مفهومی به دلیل زبان طراحی ویژه خود مورد توجه قرار گرفته است. رسانه CarSifu این خبر را منتشر کرده است.",
       "keywords": [
         "طراحی خودرو",
-        "ایمنی خودرو",
-        "کراس‌اوور",
-        "مهندسی خودرو"
+        "خودروی مفهومی",
+        "طراحی کانسپت"
       ],
       "category": "خودرو",
-      "importance": "پایین"
+      "importance": "متوسط"
     },
     {
-      "title": "رونمایی Maserati از کانسپت Tridente و زبان طراحی آینده",
+      "title": "رونمایی Maserati از کانسپت Tridente و طراحی آینده",
       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQYU9fVEgza0pacUh3NHFxNHkzcXlQc2o1Wlh5elREY0VtNUZNcXVnbUduZk94NjgtbjZjRlhiYkhGWUZhTmpiRUQ4T1dsRjFzVUY3TUczWWdzR1ZqMjdKaUxTMHdEelhPaUhkaXMtbUtQVTRuMm5EZWlxUVdhdWZZMEcxVHgwUnRyS0g5RW9pQ0cxWkhpV1diVkpoSWtJajMwdmlrYjBGeVA0U0pvaVFJN2JNbFpqcU5RTTdSZUMxZHBORUFfdS1kb09xZVNsWkUxRkdBUDlVdzLSAd4BQVVfeXFMUHNUYTJTVkItMW5JZFlLMmtHS1NzLUp5RVVKU2dyVFplSXpPbC1NdkI2bWs2NzR5bTJGZmlTR0FYM2NweC1UZGlHcE9nZ2ttcGZjVkJxYk5WRHlKUEQ5dFBWT3oxRk8tdDFhc3RRZTJEQTBjd1dNelB3YUJnckVWai1aUHR6dzFibEpMVXZCMGtfR1RPR0dfbUpHLUdjNmlYcEFVQ3NVLUtkTXFXcTc0T2ZrSW9UbjlBNWItYkJjUkFWRWl6VHdESlVZS01aeDNDb3YtaGMxSTR6RndlWWR3?oc=5",
       "source": "ET Auto",
-      "published": "2026-12-12T10:27:27+00:00",
-      "summary": "برند Maserati با معرفی کانسپت Tridente، پیش‌نمایشی از زبان طراحی آینده محصولات خود ارائه داد. این مدل مفهومی تلفیقی از خطوط آیرودینامیک تهاجمی و اصالت اسپرت این خودروساز است. جهت‌گیری بصری جدید، هویت نسل‌های بعدی خودروهای این برند را تعیین می‌کند.",
+      "published": "2026-12-12T23:32:00+00:00",
+      "summary": "شرکت Maserati از طرح مفهومی Tridente رونمایی کرد. این مدل پیش‌نمایشی از رویکرد و زبان طراحی آینده این خودروساز است. گزارش کامل این رونمایی در ET Auto منتشر شده است.",
       "keywords": [
-        "طراحی کانسپت",
-        "زبان طراحی",
         "طراحی خودرو",
-        "مدل مفهومی"
+        "خودروی مفهومی",
+        "زبان طراحی"
       ],
       "category": "خودرو",
-      "importance": "بالا"
+      "importance": "متوسط"
     },
     {
-      "title": "خرید استودیوی Torino Design توسط Quest Global",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbkNnTnZHdU1hdEwtWW02bjVZNmVUZlZ4YTRLdkdkVHB3cHZZM2FXS0Z4bVZMWlJvcERna0ZlSWVxR1otQnpPUWM5TTJLTEhIQUNYUDk1bzZEdzR3aTdVYjFyOVFlSXJxdlEza3JRWjVvc0oya0ZxbUhIVjBUNGVERE9HZWY4NFJVTTdURkhJS2dRZE1rWUhuZ0d1cFpCSEIzQUVrX3pWd1diUdIBqgFBVV95cUxQbkNnTnZHdU1hdEwtWW02bjVZNmVUZlZ4YTRLdkdkVHB3cHZZM2FXS0Z4bVZMWlJvcERna0ZlSWVxR1otQnpPUWM5TTJLTEhIQUNYUDk1bzZEdzR3aTdVYjFyOVFlSXJxdlEza3JRWjVvc0oya0ZxbUhIVjBUNGVERE9HZWY4NFJVTTdURkhJS2dRZE1rWUhuZ0d1cFpCSEIzQUVrX3pWd1diUQ?oc=5",
-      "source": "SMEStreet",
-      "published": "2026-12-12T10:52:37+00:00",
-      "summary": "شرکت مهندسی Quest Global استودیوی باسابقه ایتالیایی Torino Design را تملک کرد. این خرید با هدف گسترش قابلیت‌های طراحی استایل و مهندسی خودرو صورت گرفته است. این ادغام زنجیره ارزش خدمات طراحی تا تولید صنعتی را تقویت می‌کند.",
+      "title": "تمرکز Maserati بر احیای احساس در طراحی خودرو",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNQ1JHcEFRNEZpWTJfZkl3WGVIYWZFQVNYVUlORFlxd1lhODJNV2Vxc2lDd3c4NmVBYWxTX3NBaEtGbExqdkRIZmo2Z0hSRVlGMVkwRGxFVHlFcl9rZG1RbXhCM3VrN3djc0pHajdUemFURl83djdtMnVDdk5WUFd1V3BIempzcmU4UkVEZktKam1oLV9ydVBNQXlTSHl2a1RERVZGSXV4NTlONGF6WXlwSW1LT1NUanJLVnc0akt3?oc=5",
+      "source": "InsightTrendsWorld",
+      "published": "2026-12-12T23:57:52+00:00",
+      "summary": "برند Maserati رویکرد جدید خود را بر بازگرداندن حس هیجان به طراحی متمرکز کرده است. این راهبرد به دنبال خلق خودروهایی با هویت عاطفی پررنگ‌تر است. تحلیلی در این باره در InsightTrendsWorld انتشار یافته است.",
       "keywords": [
         "طراحی خودرو",
-        "استودیو طراحی",
-        "ادغام و تملک",
-        "مهندسی طراحی"
+        "طراحی احساس‌گرا",
+        "هویت برند"
       ],
-      "category": "کسب‌وکار",
-      "importance": "متوسط"
-    },
-    {
-      "title": "مجموعه Kiaura Collection برنده جایزه Best of Year شد",
-      "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxNdHd0eWhxRmNNV2pDNnVONTRRTkVrQ2w2bDBDQ09DemQtSms5ZmJxNTR5ZDNDMDlqcE5Ocl8xZ2FBam8zb3pIOEpzY1Y2a3F2ZUwzN3hxWkI0N2s2NndFQ2dDay1ZU0M5bktvT185NjVsN0pJQXJDemxQZGNwYU5vNTBvU2otZ3BfMVJMRDRjRVBTLTM1NWhFcUdGQ0lITmlMTFZ2R0ZTampKSV9iMC1iSHJmcm1tc2dqS0JuV2xiRDl0ZndyTF9tblFKU3gwN2NMTjhfTjFPcXI3RFdBMFNWa0VWN0NsZXA2V2hPVUJZODM3SXByZzBObHZhSkh0VWhJX3U1LU0wemRKY09hMU1UZHVDbzZEQXlfMXZEUmV3?oc=5",
-      "source": "StreetInsider",
-      "published": "2026-12-12T01:31:59+00:00",
-      "summary": "مجموعه مبلمان اداری Kiaura Collection اثر برند KI موفق به کسب جایزه Best of Year مجله Interior Design شد. این محصول با بهره‌گیری از فناوری Cognetic Technology و با تمرکز بر ارگونومی ساخته شده است. این جایزه ارزش‌های نوآورانه این طراحی را در ارتقای فضاهای کاری نشان می‌دهد.",
-      "keywords": [
-        "مبلمان اداری",
-        "جوایز طراحی",
-        "طراحی ارگونومیک",
-        "مبلمان مدرن"
-      ],
-      "category": "جوایز طراحی",
-      "importance": "متوسط"
-    },
-    {
-      "title": "درخشش برترین آثار در جوایز Best of Year",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPeG50R0toVU4xaWp6R1dSa2NzSDJfeFhNODlHOWx6WkY2c0dNaXpjNDJ2R0tsQ0w0d0NWSjZRZHRzUkwwbW5YS3FEcUxkWndFSEdPaEZoNGFNUzhGQTRrXzNIbXhSdXpXckY4MWNYNlp5MWIzczB0Zl9jM1J2UjNnVTY0QlFKbWM?oc=5",
-      "source": "Interior Design Magazine",
-      "published": "2026-12-11T21:22:54+00:00",
-      "summary": "مراسم معتبر Best of Year توسط مجله Interior Design برگزار شد و برترین‌های دنیای طراحی را معرفی کرد. این رویداد سالانه به ارزیابی برجسته‌ترین دستاوردهای طراحی محصول و دکوراسیون می‌پردازد. این جوایز شاخصی کلیدی برای شناسایی نوآوری‌ها و روندهای جاری صنعت طراحی هستند.",
-      "keywords": [
-        "جوایز طراحی",
-        "رویداد طراحی",
-        "طراحی محصول",
-        "معماری داخلی"
-      ],
-      "category": "جوایز طراحی",
-      "importance": "بالا"
-    },
-    {
-      "title": "شرکت مبلمان JDD عنوان تولیدکننده برتر سال را کسب کرد",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxORC11bEN1aGp2d2ItMzdPQ0E0N3B6N2RhbXI2ZFFYeGY5dEdWWTdYVUI4LUtIQ2dpVWhrN3d5bHlvT0g2RUtMYkZRQTVVdmN2MEozc2NlOEN4c1RwS2pPbDBMTHdOdzBIbDFMei01VV83aWxYbjRORXh5T1VxSWMxY3A4RmYtS3RnV0VwOVNnNUhSTDdOOU1iSkJXMmtDOWJnaWc?oc=5",
-      "source": "Stourbridge News",
-      "published": "2026-12-12T16:51:00+00:00",
-      "summary": "شرکت تولید مبلمان اداری JDD واقع در منطقه Brierley Hill به عنوان تولیدکننده برتر سال انتخاب شد. این جایزه به پاس کیفیت ساخت، نوآوری در طراحی محصول و تعهد این مجموعه به تولید بومی اعطا شده است. این موفقیت جایگاه این برند را در بازار مبلمان محیط کار ارتقا می‌دهد.",
-      "keywords": [
-        "تولید مبلمان",
-        "مبلمان اداری",
-        "تولیدکننده سال",
-        "کیفیت ساخت"
-      ],
-      "category": "مبلمان",
+      "category": "خودرو",
       "importance": "پایین"
     },
     {
-      "title": "درگذشت David Hulbert در شهر Portland",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPbHBWN3VtZ3VxVkE0d2ZVTFpUOGZ0cmlGN0VBM1V5VHhTQ1VoMzJJbkZoVDFnMnJrdWYtT1FkS0E1T29icDM1UlhycE80ZXFqc0ZtcUVJRXRFOXBvaV9aZHR1T0FNeWhmdjBPamppX1l2ejN2TTF1Q2dUWXdsUGxaNUZR?oc=5",
-      "source": "Legacy | Obituary",
-      "published": "2026-12-11T21:03:18+00:00",
-      "summary": "آگهی درگذشت David Hulbert در Portland ایالت ME منتشر شد. جزئیات بیشتری درباره سوابق یا فعالیت‌های او در دسترس نیست. این خبر صرفاً یک اطلاعیه درگذشت است.",
-      "keywords": [
-        "آگهی درگذشت",
-        "اطلاعیه عمومی",
-        "اخبار متفرقه"
-      ],
-      "category": "سایر",
-      "importance": "پایین"
-    },
-    {
-      "title": "انتصاب Mark McElhinny به مدیریت عامل شرکت 80/20",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQcUFIakw3ODdKeUcwdEw2Z3g2RVBzMElMbkltZGZ4TmZuMXlOeFFDeVB0VWlaNnFXWkVFTkozaEhGZlBfS3A3VWpteEYtNENYUzZEYXdtcmg3T0l0SDAzQUtLRlNXdDVzWEhBNW5TakNKSG45TTBEOVdpU2t6MkNldlhrZlhwb2htUEJBQkYzeEtMX05lWktPWi1qc3g0VUdDWGFDVkNUSGNDZEhuR25PM1lqc1ktYXROQzRVZmhKeEU4MTJqUTV5X3F1WQ?oc=5",
-      "source": "Pulse 2.0",
-      "published": "2026-12-12T14:57:52+00:00",
-      "summary": "شرکت 80/20 انتصاب Mark McElhinny را به سمت رئیس و مدیرعامل اعلام کرد. هدف از این اقدام توسعه بخش اتوماسیون صنعتی و سیستم‌های فریمینگ مدولار است. او هدایت برنامه‌های رشد و تولید را بر عهده خواهد داشت.",
-      "keywords": [
-        "اتوماسیون صنعتی",
-        "فریمینگ مدولار",
-        "مدیریت صنعتی",
-        "تجهیزات تولید"
-      ],
-      "category": "طراحی صنعتی",
-      "importance": "متوسط"
-    },
-    {
-      "title": "تاسیس نخستین شعبه OpenAI در China برای توسعه سخت‌افزار",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSWdJbThKQW9WNWU5ZlZLV3Vpc2FaZEJBMFRVMG1ZR2Rmck41eFM4UHRYYWpCUHRnemJIT1EyNWlZRHA2TUI5UUVuTktzRE5IU25QZmlFeUZFUTNGd0Uzd01TSzRuNkVOSHFuZkdfT25wUkU5LS0xWXkteGt5MFB1ZEpna0dVdW81akxfcW85S2VSa3otLTVkem9qcnN1QkcwUWx3?oc=5",
-      "source": "أراجيك - Arageek",
-      "published": "2026-12-11T20:21:34+00:00",
-      "summary": "شرکت OpenAI نخستین واحد فرعی خود را در سرزمین اصلی China راه‌اندازی کرد. این اقدام با هدف تقویت زنجیره تأمین و پیشبرد پروژه‌های سخت‌افزاری انجام شده است. ورود رسمی این شرکت گامی کلیدی در تولید دستگاه‌های فیزیکی هوش مصنوعی به شمار می‌رود.",
-      "keywords": [
-        "سخت‌افزار",
-        "زنجیره تامین",
-        "هوش مصنوعی",
-        "توسعه محصول"
-      ],
-      "category": "لوازم الکترونیکی",
-      "importance": "بالا"
-    },
-    {
-      "title": "بررسی دیدگاه‌های طراحی Brian Chesky در یادداشتی تازه",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1qVjNQOWh0OG9qaDJFcFBWUzVQNjVWY1hSUVREVE5jMlRJZlI0SWFLRFhNVjlJUksyc2lxRmg5ZEZST0dBUkNYRGZBU29TSWZGeUhDYnhwUjM1UWMxSUlnREVmRUc4VHRSRkZrczhxS1g?oc=5",
-      "source": "Substack",
-      "published": "2026-12-11T23:24:32+00:00",
-      "summary": "مطلبی تازه در پلتفرم Substack به بررسی تجربیات و نگرش Brian Chesky پرداخته است. او با تکیه بر پیشینه طراحی صنعتی، نقش پررنگی در تثبیت اهمیت طراحی در سطح مدیریتی داشته است. این یادداشت بر تاثیر زاویه دید طراحانه در هدایت کسب‌وکار تمرکز دارد.",
-      "keywords": [
-        "تفکر طراحی",
-        "مدیریت طراحی",
-        "طراحی صنعتی"
-      ],
-      "category": "طراحی صنعتی",
-      "importance": "پایین"
-    },
-    {
-      "title": "طراحی و بسته‌بندی جدید محصولات بومی Da Nang",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9VWm1RMGM4UVNZRDhyQ1lWamlkZHBFVXNKN3JWZEZUWnF1ZDFwRVpiUzUzNERsMlFUNlRLMDBWcF9IWERPRFprdWRmUkJ1WkZVeFI4ZGxSTW43eV9GVnpUTUszQ2pIcHZpVVVYNjVNYmpKdTBoVVBLR0x3?oc=5",
-      "source": "Vietnam.vn",
-      "published": "2026-12-12T07:08:11+00:00",
-      "summary": "برنامه‌های ترویج صنعتی در Da Nang هویت بصری و بسته‌بندی کالاهای بومی را نوسازی کرده است. این بازطراحی جلوه‌ای مدرن به سوغات و محصولات سنتی منطقه بخشیده است. هدف از این پروژه ارتقای ارزش بازاریابی و بهبود فروش این کالاها اعلام شد.",
-      "keywords": [
-        "طراحی بسته‌بندی",
-        "هویت بصری",
-        "محصولات بومی",
-        "ترویج صنعتی"
-      ],
-      "category": "بسته‌بندی",
-      "importance": "متوسط"
-    },
-    {
-      "title": "بررسی اسناد در پرونده شکایت Apple و OpenAI",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNeWVlakx6anZDRGZOSDlRVGstZm9lRW5HRExnTlZNMDJja1hXZXRiQmdSa2tiTHpuamswOHNKQnRrOW1IcGdxS1I2R3hIWG9tLUxWSzVSWnRaa1B5SmdfdXpaLUlHckwwWVNNOE1uVE1vcVAwbDl5RzRES2ZWbm43VVNQN2N4ZmFhZEJseDNzaDZCS0VtTmQ0SzAwaF9ybjJNbzZfbzRoaWd1WWZLTWM1dl930gG3AUFVX3lxTE1MejNIcDZmVkxRU1o1WlRUdlJrOGlIeThLdUZXS0RZQkJnREkzcTNGczN2UjI1NlY5M1BqRGNmZ094ODBMMUg5cDZIY2Q1dGppVjZrN3hjWW04bUNZVk5zQmVnU2pjd3NWSHNsX0xvQXRBUndrek5pQ0RKWUlabzFxQ0N0YWRCTWR5SEtQUDdfZXlNY21rMnpvaGE4dVRRd01RaVdwYXk5VVlJQi05T0I3cVkyeklVUQ?oc=5",
-      "source": "MacDailyNews",
-      "published": "2026-12-11T20:15:29+00:00",
-      "summary": "قاضی دادگاه دستور بازبینی ۶۰۰ پرونده محرمانه را توسط یکی از مدیران پیشین Apple صادر کرد. این پرونده به اتهام نقض اسرار تجاری مرتبط با OpenAI مربوط است. این اسناد شامل داده‌های حساس فنی و فرآیندهای توسعه محصول هستند.",
-      "keywords": [
-        "اسرار تجاری",
-        "مالکیت فکری",
-        "پرونده قضایی",
-        "فناوری"
-      ],
-      "category": "کسب‌وکار",
-      "importance": "متوسط"
-    },
-    {
-      "title": "گزارش مقایسه‌ای شرکت‌های نرم‌افزارهای مهندسی PTC و Synopsys",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBwSkk3eGd5V1FKRjRTVUZtM1VuVGk5enhuZGMzbVVMejNGRXZ6bDI1amk4SXRQUndkM3JZbTRqcmlsemZOWG5RcFBfcEtkRFhVUk5fc04tc2R5Zw?oc=5",
-      "source": "Quantisnow",
-      "published": "2026-12-12T03:31:48+00:00",
-      "summary": "تحلیلی جامع درباره مقایسه جایگاه مالی و راهبردی دو شرکت PTC و Synopsys منتشر شد. هر دو شرکت ارائه‌دهنده ابزارهای بنیادین طراحی مهندسی، مدلسازی و توسعه قطعات هستند. این گزارش روند رقابت و نوآوری نرم‌افزاری آن‌ها را ارزیابی می‌کند.",
-      "keywords": [
-        "نرم‌افزار مهندسی",
-        "طراحی صنعتی",
-        "ابزارهای مدلسازی"
-      ],
-      "category": "تکنولوژی",
-      "importance": "پایین"
-    },
-    {
-      "title": "طراحی بومی‌محور مراکز داده جدید در US",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9pZDVLS3VlaUgtWnVoUHFDT1YxU1JQQU9lMnB6d0h2c283cXV6VXk1UTA4YUNzMnFmYWJ3VnFjdm5UeWNSUXlFQm1mYkhESkwxN01mbFpEbFRCMlgyZ3JjUDgxNGwyUQ?oc=5",
-      "source": "Limapagi",
-      "published": "2026-12-12T15:55:28+00:00",
-      "summary": "توسعه‌دهندگان مراکز داده در US به منظور جلب رضایت معترضان به طراحی‌های هماهنگ با بستر محلی روی آورده‌اند. در این طرح‌ها نمای خارجی ساختمان‌ها با بافت معماری و محیط زیست منطقه یکپارچه می‌شود. این تدبیر کاهش مخالفت‌های شهری را به همراه دارد.",
-      "keywords": [
-        "طراحی بومی",
-        "مراکز داده",
-        "معماری محیطی",
-        "زیرساخت فناوری"
-      ],
-      "category": "سایر",
-      "importance": "متوسط"
-    },
-    {
-      "title": "انتصاب Janet Allgaier به سمت ارشد Sandisk",
-      "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE0xV01fMlAtT2ZyYTNybkpoU0VsMXItWjBIMExLWVRHUW0wMTNiVGlCQlBaODA0OXUtWGpiNjBGQ1U?oc=5",
-      "source": "yespress.io",
-      "published": "2026-12-12T01:47:03+00:00",
-      "summary": "شرکت Sandisk خبر از انتصاب Janet Allgaier به عنوان مدیر ارشد بخش مصرف‌کننده داد. او هدایت استراتژی‌های فروش، شناخت نیاز مشتریان و توسعه بازار را به عهده می‌گیرد. این مسئولیت شامل ارتقای تجربه محصولات ذخیره‌سازی این برند خواهد بود.",
-      "keywords": [
-        "لوازم دیجیتال",
-        "مدیریت محصول",
-        "تجربه مصرف‌کننده"
-      ],
-      "category": "لوازم الکترونیکی",
-      "importance": "پایین"
-    },
-    {
-      "title": "راه‌اندازی نخستین شرکت تابعه OpenAI در خاک China",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPRngtMzl6U09MMUZHVEZQZEZNanlaNExFY092RTZKSjVUT1BiaWRjcnBTdTdJVENwZWY4UU1jcGp0U1dYWTl0RTVWX2tPel9BaHJrbldVcHAyTnBkRXRuai1UNzhESmV3bGNFT3dldTdtMzJLSmZCb0s1MmZjM3dpQlJTMjlyRDR6SWFibEUtam1fNE5DcjBvTE5JQmtSaEpSYmZubEZKWjlJbGQ2S1dhbjhLZ0ZZRk4wTDI0bFB2VkdYc2lWaDU3bNIBzgFBVV95cUxPcUEwNU11YW56Tm1ZaDBCMDAxYkhzMDB5am9KdDZBRUlhRlFJZUpSZG9vYUdBczRfRUlBRmZIRDdZT3Z1T2p4dmNJMlhxNEE5OHIzZXNkYXVZWTlnZlo1d2d0aGozYzNUN2xTOW5zRjJOMnlxekhZSk1QMnowaHFYREJHSjVGTkh0WDdTTlctT2RkTU1sLTlHTktQOEJhYktBbDN1c3dyUU1BNm5oLUhXN05NWjlhTEx6MUZzWVl2Z1VQd1RnQ3FVS3FYUjRyZw?oc=5",
-      "source": "The Economic Times",
-      "published": "2026-12-12T04:53:44+00:00",
-      "summary": "شرکت OpenAI رسماً نخستین واحد تابعه خود را در سرزمین اصلی China ثبت کرد. این اقدام توسعه زنجیره تولید و هماهنگی عملیاتی با تولیدکنندگان محلی را هدف قرار داده است. کارشناسان این گام را سرآغاز مرحله‌ای نو در عرضه محصولات فیزیکی هوشمند می‌دانند.",
-      "keywords": [
-        "هوش مصنوعی",
-        "زنجیره تولید",
-        "سخت‌افزار هوشمند",
-        "کسب‌وکار بین‌المللی"
-      ],
-      "category": "کسب‌وکار",
-      "importance": "بالا"
-    },
-    {
-      "title": "تأسیس واحد جدید OpenAI در چین برای توسعه سخت‌افزارها",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTTYtS0dNNTRaM3RxUEFFb21sLVJZSkd3U1NOcU1LSWZUbk11b3dRTWYyLUFXSTdEa3dBZW1MNmV2d2V3bk9fN1JZZ1Vndl9vWjRNYjloTXA1WVRTNnJYaUlBMjdkdjlvQ0loSWk2WTlQcENrVk9EN1pPeVhvZ0NLbTNmb1dsUHFLTnVma2RHMGU3N3hUSXJpT2xZQVV0QkZ0RUdTUTFybEp4S1VMdGE4LWVFWTJMaERqYXN5dlozYUI1Z3c?oc=5",
-      "source": "Asia Business Outlook",
-      "published": "2026-12-11T23:03:29+00:00",
-      "summary": "شرکت OpenAI یک واحد ویژه در چین برای تقویت زنجیره تأمین دستگاه‌های سخت‌افزاری ایجاد کرد. هدف این اقدام تسریع تولید و عرضه محصولات هوش مصنوعی فیزیکی است.",
-      "keywords": [
-        "سخت‌افزار هوش مصنوعی",
-        "زنجیره تأمین",
-        "محصول هوشمند",
-        "طراحی دستگاه"
-      ],
-      "category": "لوازم الکترونیکی",
-      "importance": "بالا"
-    },
-    {
-      "title": "به‌روزرسانی پایگاه خبری رسمی جایزه Red Dot",
+      "title": "به‌روزرسانی اتاق خبر رسمی Red Dot",
       "url": "https://www.mynewsdesk.com/red-dot-design-award",
       "source": "Red Dot",
       "published": null,
-      "summary": "سازمان Red Dot بخش اتاق خبر وب‌سایت خود را برای پوشش تازه‌ترین اطلاعیه‌ها به‌روزرسانی کرد. این بستر برای دسترسی سریع‌تر به رویدادها و برندگان طراحی شده است.",
+      "summary": "بخش رسانه‌ای جایزه Red Dot آخرین اخبار و اطلاعیه‌های خود را به روز کرد. این درگاه اطلاعات مرتبط با رویدادهای پیش رو را به اشتراک می‌گذارد.",
       "keywords": [
-        "اخبار طراحی",
-        "اطلاعیه رسمی",
-        "رسانه طراحی"
+        "جوایز طراحی",
+        "اتاق خبر",
+        "اخبار طراحی"
       ],
       "category": "جوایز طراحی",
       "importance": "پایین"
     },
     {
-      "title": "انتشار راهنمای رسانه‌ای جایزه Red Dot Design Award",
+      "title": "انتشار اطلاعات مطبوعاتی جایزه Red Dot Design Award",
       "url": "https://www.red-dot.org/fileadmin/bilder/Presse_Archiv/2026_PI_About_Red_Dot_Design_Award.pdf",
       "source": "Red Dot",
       "published": null,
-      "summary": "دبیرخانه Red Dot Design Award اطلاعات رسانه‌ای جامع خود را برای فعالان حوزه خبر منتشر ساخت. این گزارش شامل جزئیات ساختار داوری و آمارهای دوره جدید است.",
+      "summary": "دبیرخانه Red Dot Design Award اطلاعات جامع مطبوعاتی این رویداد را منتشر کرد. این سند به معرفی دسته‌بندی‌ها و فرآیند داوری می‌پردازد. این رویداد از معتبرترین رقابت‌های بین‌المللی طراحی به شمار می‌رود.",
       "keywords": [
-        "داوری طراحی",
-        "رسانه طراحی",
-        "گزارش رسمی"
+        "طراحی صنعتی",
+        "جوایز طراحی",
+        "مسابقه بین‌المللی"
       ],
       "category": "جوایز طراحی",
-      "importance": "پایین"
-    },
-    {
-      "title": "نمایش آثار ۱۸ طراح جوان در رویداد ModaPortugal Links",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdmUyS05hOWZEcEJKTk9wY0M3YjBqTE5Qd0ZOSmxGN0d4UGF5U3U5OXZ4ZFJaOEtvT2FBQmdod1V4UjE2a09lTFhuTC1XQy1tVnByRmJNRFp6VDlpQnBBWGhEZC1XbmdFMEozSTNDRTRVdWxjLUFMVS10MTdvdUZEaDRXLXJtRkFqcGRYZFFDLVZDOG51dGNGZmRtdnMyemVIdEJZc1pLbENZNGd6Q0pTMXFYZk1hdFA5QkFWejc0WWdnZ0hCVkFBcHhmZ1hWMzN0?oc=5",
-      "source": "FashionNetwork - The World's Fashion Business News",
-      "published": "2026-12-12T19:42:48+00:00",
-      "summary": "رویداد ModaPortugal Links مجموعه‌های جدید ۱۸ طراح نوظهور اروپایی را به نمایش گذاشت. این مراسم بستری ویژه برای تعامل میان طراحان خلاق و فعالان صنعت فراهم کرد.",
-      "keywords": [
-        "طراحان جوان",
-        "نمایشگاه طراحی",
-        "استعدادهای نوظهور"
-      ],
-      "category": "همایش‌ها و رویدادها",
-      "importance": "متوسط"
-    },
-    {
-      "title": "معرفی مسابقات جدید معماری و طراحی شامل Brick Award",
-      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPbkZ2X3ZoMUNxMnIxeDFpZ1NTMmJ0NDM5djZIN1c0U0ZVTG1kb1lnUWtQc0UtN0txZ2RFalJ3RC11SF9qQVV2TGpISnlQTzNORUp5M1FDWFNlTGx1M2ltcm1lTzRRZmQ3TnAzdFE3bkc3dUJpc01ZMkdCNnY3WENSMXNNSEl6bTctc2ZKcEhscjZXbFNvZEZteGpQUEJEZ1ZhTWVKcThid0NSSTNST0ZDcnAwV1Q4Nng4c1NQa29aRkpaVXJpWjhHbzJ2VWlub080SW5hVjF6aUtUTFlxQVFEdDZnOFVuVkQ4VkhnVUl2bTJkMlZSb3JjOU16Rkk0bTJrcGc?oc=5",
-      "source": "Bustler.net",
-      "published": "2026-12-11T20:07:07+00:00",
-      "summary": "فهرست رقابت‌های بین‌المللی جدید از جمله Brick Award و Wheelwright Prize برای ثبت‌نام طراحان اعلام شد. این فراخوان‌ها بر پروژه‌های نوآورانه ساختمانی و بازآفرینی شهری تمرکز دارند.",
-      "keywords": [
-        "فراخوان رقابت",
-        "مسابقه بین‌المللی",
-        "نوآوری فرمی"
-      ],
-      "category": "مسابقات طراحی",
-      "importance": "متوسط"
-    },
-    {
-      "title": "نصب چهار پاویون زمستانی Warming Huts در The Forks",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOdWl0cDZOV2dGQ3Y3dnVmalFPZFBMUEZIVDFTRUhaTWUtOGdBS2pVSXh1akFNSzBoT1UySWFRNTlMbVVsdlY0SUV5UDVtd2JURDVneTVvWi0wbmxGSnBKcE9tWUNFTmJnOFk2VkxwWUdKQlFESFMyQUFXejhOZ2N2RlVpaEZnVjg?oc=5",
-      "source": "ChrisD.ca",
-      "published": "2026-12-12T18:00:17+00:00",
-      "summary": "چهار طرح برگزیده از پاویون‌های موقت Warming Huts برای فصل سرما در منطقه The Forks برپا می‌شوند. این سازه‌ها با هدف ترکیب عملکرد پناهگاه‌های گرمایشی و فرم‌های تجربی ساخته شده‌اند.",
-      "keywords": [
-        "پاویون موقت",
-        "طراحی فصلی",
-        "سازه شهری"
-      ],
-      "category": "طراحی صنعتی",
-      "importance": "متوسط"
-    },
-    {
-      "title": "کسب جایزه تشویقی رقابت VEDC 2026 توسط تیم UIT",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOMko5RDk5aHdER1ZERFNYV0lScnZSTEgtR2Vxcmw0c3JFUDJQMkhoUWNHS0tNQUQwUGhqcFN2RGlSVWtUSHNjaEdqNkJJOTNlNW1SMGFrSzJMbHpTS0N0NWpGSnFNWjB2a2tualZRRDR2dlIyVjk5V0dwUmhkM0tCWTRyb3djWTFzTDE2Ykd4YzZ1VHFoc3NZ?oc=5",
-      "source": "Vietnam.vn",
-      "published": "2026-12-12T05:43:23+00:00",
-      "summary": "تیم دانشجویی AD CONNECTED – TTLAB از دانشگاه UIT موفق به دریافت جایزه تشویقی مسابقه VEDC 2026 شد. این گروه طرحی فناورانه برای چالش‌های کاربردی ارائه داده بود.",
-      "keywords": [
-        "طراحی دانشجویی",
-        "طرح کاربردی",
-        "جایزه نوآوری"
-      ],
-      "category": "جوایز طراحی",
-      "importance": "پایین"
-    },
-    {
-      "title": "فرودگاه Guwahati Airport برنده جایزه جهانی طراحی شد",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNNXRVenFGcWItclo5bXNKa1lpRHB1RzBVX1NFMnFtT0ZoenJIeHAwbHFZVTJMTVVpRGY4TmtzYjBOR2swOURxb2k3QUdGaW54c2d0ZHlranMwNF84N3NHdnZJQ2JjNkUwUEFrNmYzWXQyVGJZcUt6QTg3UHV1Y3VlQ3JHbUE4YXBRcFMxVlRIRW91cXJDSkZ4Mw?oc=5",
-      "source": "Inshorts",
-      "published": "2026-12-12T05:19:15+00:00",
-      "summary": "ترمینال فرودگاه Guwahati Airport جایزه بین‌المللی طراحی فضای داخلی را از آن خود کرد. در این طرح الگوهای بومی و معماری نوین برای تسهیل تردد مسافران با یکدیگر تلفیق شده‌اند.",
-      "keywords": [
-        "طراحی داخلی",
-        "فضای عمومی",
-        "طراحی پایانه"
-      ],
-      "category": "جوایز طراحی",
-      "importance": "متوسط"
-    },
-    {
-      "title": "برگزاری رویداد هنری Flower Festival با محوریت خلاقیت",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1taFZyb0FhLWJwVnE2bGpMV2Z1eFpsUmpodlVxU2oyZFo3VHBwMEtvbVB0dy1fb21FQ2NkVTlQVDREX1ZOdVJOMG4xRGVfZkdlMWxCcG1VQzB4dEhKUEc3RVpyVXpNUVhNcGd5ZXg1RFI5ZGlmbDR3Sw?oc=5",
-      "source": "Vietnam.vn",
-      "published": "2026-12-12T06:53:01+00:00",
-      "summary": "جشنواره Flower Festival با تمرکز بر ایده‌پردازی خلاق و فضاسازی محیطی آغاز به کار کرد. این رویداد فرصتی برای تبادل نظر هنرمندان و طراحی چیدمان‌های تعاملی است.",
-      "keywords": [
-        "چیدمان محیطی",
-        "ایده‌پردازی",
-        "رویداد هنری"
-      ],
-      "category": "همایش‌ها و رویدادها",
-      "importance": "پایین"
-    },
-    {
-      "title": "رقابت طراحی تزیینات فصلی در Lord Baltimore Hotel",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQUl94bnF5WFZXOTU5RXU2QnJKQmtHZVV4RndfTlhFYXVlVGt1aUhTamRsRU43Qnk5TVZkbzZLelJkSzh6Y3hkblcyeG80eTZ0d3A5d0FuTmtIdTM5ZThVOEVKV3VKXzA0bUlORDJWT1hQOFpaVjVzRloxTTVSbWtScUZaS0tFcTJlVFA4NmpVbEdYVFJCTTlMd1M5QzJ2M0d2aXFXLVVHWGNmOG1CQWZ3bGFYMEdkdmhhVVZVcFpjeGJRb0RrdFBN?oc=5",
-      "source": "WMAR 2 News Baltimore",
-      "published": "2026-12-12T18:12:08+00:00",
-      "summary": "طراحان در رقابت طراحی المان‌های فصلی در محل Lord Baltimore Hotel آثار متفاوتی را ارائه کردند. این رویداد به بررسی کاربری فرم‌های مد در طراحی سازه‌های تزیینی پرداخته است.",
-      "keywords": [
-        "طراحی دکوراتیو",
-        "چیدمان فصلی",
-        "مسابقه خلاقیت"
-      ],
-      "category": "مسابقات طراحی",
-      "importance": "پایین"
-    },
-    {
-      "title": "فروشگاه سابق Kmart برنده یک جایزه بین‌المللی معماری شد",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQZ1VMdmM5aWJUR3JiUS1waFNKdW03b2NzdGprTUF3WHU4akdhSGQ4eDV6OERwTE9UcEZzdVpUYmNkVTdZd0JjZk93bUN6aXdqSXRxZ1pqdWJpT2oxbVlYSEQ5QnA5UU9Dck9nbWhUMTdYOUF2RkdQejVxMjNhRWtnQUpxb2hkQjM2Q3FMNWdGVnBVWTBLUUZPTUQ0cWxoVmozOGFwUkVIZFAtcW95OFg5blN5UWdiRnA5Mkl5czlIbGxDSVhSOEdabjU3THNnekJaOVd3a1RVcW5Tb2xTU3RN?oc=5",
-      "source": "The Sheridan Press",
-      "published": "2026-12-12T09:00:00+00:00",
-      "summary": "پروژه بازطراحی ساختمان پیشین فروشگاه Kmart موفق به دریافت جایزه‌ای بین‌المللی شد. این پروژه نمونه‌ای از احیای فضاهای تجاری قدیمی و تغییر کاربری آن‌هاست. جزییات این طرح بازسازی مورد توجه معماران قرار گرفته است.",
-      "keywords": [
-        "معماری",
-        "تغییر کاربری",
-        "بازسازی فضاهای تجاری",
-        "جوایز بین‌المللی"
-      ],
-      "category": "جوایز طراحی",
-      "importance": "متوسط"
-    },
-    {
-      "title": "فراخوان طراحی لباس ورزشی برای Shai Gilgeous-Alexander",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQWjBvWXJ2RjZpNFpXMVpTeHRmOTg2ZHdDNEZJWG9hOHlJeGRHbFYwNHhNekcyQl9QNEFVaFpZaGJLWXN3TVlqNmwwRV9SbmJZcERWdHFNejF3OW85eDhUUllRNnlMQXlrdXB1MEYzZ2xhOW5xQkQ3ZG1oRXNTNzNXbHpwRTN5bnI0RVpHLWRn?oc=5",
-      "source": "Yahoo Sports",
-      "published": "2026-12-12T13:00:00+00:00",
-      "summary": "دانشجویان طراحی برای راهیابی طرح‌های خود به کمد لباس ورزشی Shai Gilgeous-Alexander در سال 2027 به رقابت می‌پردازند. این پروژه فرصتی منحصربه‌فرد برای معرفی استعدادهای نسل جدید طراحان است. آثار برتر در مجموعه‌های اختصاصی به کار گرفته خواهند شد.",
-      "keywords": [
-        "طراحی مد",
-        "لباس ورزشی",
-        "رقابت دانشجویی"
-      ],
-      "category": "مسابقات طراحی",
-      "importance": "پایین"
-    },
-    {
-      "title": "گزارش NKBA درباره روندهای طراحی حمام در سال 2027",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPc1RDTmZvM0VGdFBJTUlfT0hMak1jdnY2SS0xR3RFNXh6QXJwdkxqZW5BZHNhVEs3M3U5Z29qWEd6Vl9aS2tVT1RwYzMyX2l0TEJRRlN5Y1JocC1BYWJxd0lURDhFdl9ialUzQi1SR0lwamw4eGFMYjFpOUt0dzBWeUNwM0VYYjBC?oc=5",
-      "source": "REMI Network - Real Estate Management Industry Network",
-      "published": "2026-12-11T22:22:57+00:00",
-      "summary": "انجمن NKBA پیش‌بینی‌های کلیدی خود را درباره ترندهای طراحی حمام برای سال 2027 منتشر کرد. در این گزارش به تغییر نیاز کاربران و اهمیت فناوری‌های نوین پرداخته شده است. متریال‌های سازگار با محیط زیست نقشی اساسی در این تغییرات دارند.",
-      "keywords": [
-        "طراحی سرویس بهداشتی",
-        "ترند طراحی",
-        "طراحی داخلی"
-      ],
-      "category": "طراحی صنعتی",
-      "importance": "متوسط"
-    },
-    {
-      "title": "رقابت دانشجویان در مسابقه ساخت و طراحی پل",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSEx2S3NWWFhUMTB6WXFlYUFLVHg1TDFyLVJ6UjY2OWtzYlZuVFprTTAyR2Y1Wk8zbjBxRmxwQWlVdVE1MkRRbVUtWWNzcE5kLXMyZHVoM1VrRVMyeFF2ZnVXSlBGOVVGRWJUVGdoLW83TzFaMWQ4SnpaN0tIbEpyb0tFN2Rza01aaXRqMW92S3pzUHRqVVFXazd3VGF3b1k0ZEtiVQ?oc=5",
-      "source": "Thunder Bay News - TBNewsWatch.com",
-      "published": "2026-12-12T17:02:03+00:00",
-      "summary": "دانشجویان مهندسی و طراحی مهارت‌های عملی خود را در رقابت ساخت سازه‌های پل به چالش کشیدند. این مسابقه به سنجش استحکام، بهینه‌سازی وزن و مقاومت سازه می‌پردازد. طرح‌های منتخب آزمون بارگذاری نهایی را پشت سر گذاشتند.",
-      "keywords": [
-        "مسابقه دانشجویی",
-        "طراحی سازه",
-        "مهندسی"
-      ],
-      "category": "مسابقات طراحی",
-      "importance": "پایین"
-    },
-    {
-      "title": "انتخاب طرح دانش‌آموز ساکن Bury برای کارت کریسمس رسمی",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPX3JCRlJFN24yUWc5bVV5V1hUd2N3dk53ajEyQlYzNTdlZVByWWFQSGJOaUNXSkRrMmhjeG9mMjJ5RFJaQnY3N1BPcmJPc1pSazRHbmNjVFdGREg0bHo4dXE2c20xLWtXanlsVnRoa1c3dmx1THhPb2NJSkVySHp1NnkwUkhQVVZta1VmdzZaVEJHZng5SjFFTGlwcU1oREdreWc?oc=5",
-      "source": "The Bury Times",
-      "published": "2026-12-12T05:00:00+00:00",
-      "summary": "طرح یک دانش‌آموز از منطقه Bury میان بیش از ۲۰۰ اثر برای کارت کریسمس رسمی نماینده پارلمان برگزیده شد. این مسابقه سالانه با هدف تشویق خلاقیت کودکان و نوجوانان برگزار می‌شود. کارت‌های چاپ‌شده برای چهره‌های رسمی ارسال خواهند شد.",
-      "keywords": [
-        "طراحی کارت",
-        "مسابقه دانش‌آموزی",
-        "طراحی گرافیک"
-      ],
-      "category": "مسابقات طراحی",
-      "importance": "پایین"
-    },
-    {
-      "title": "معرفی راهبرد جدید محصولات در SRT متعلق به Stellantis",
-      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBsVVhOenJUVUEyUWlTek5raE54R28xT3FfclRpNmdNcW9xd0JiWHVEbC1FZElKMkZVSWNMeXhmNF9mLUV5X2VBMWlR?oc=5",
-      "source": "yespress.io",
-      "published": "2026-12-12T15:40:09+00:00",
-      "summary": "تیم SRT زیرمجموعه شرکت Stellantis برنامه‌های خود را در زمینه برنامه‌ریزی محصول معرفی کرد. Daniel Guedez Vasquez مدیریت راهبردها و عملیات مرتبط را بر عهده دارد. هدف این تغییرات ارتقای کیفیت و عملکرد مدل‌های آتی است.",
-      "keywords": [
-        "صنعت خودرو",
-        "استراتژی محصول",
-        "توسعه محصول"
-      ],
-      "category": "خودرو",
-      "importance": "پایین"
-    },
-    {
-      "title": "ایستگاه Colosseo-Fori Imperiali برنده جایزه طراحی بین‌المللی شد",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZXl1RmVMa3d0U3ZLUWNhZkx0UndvVzA4a0V4QnpYVWdXQkgtcUZBMzJoR01GUWxCRXpLZmZyYUlva2c4b3Q4YVM4cm1zb21rQWlFOXJvT283QWdfalBkOHhsTlJ3SURuREhsckNzOWthQ3p4T3o5cjBFNjZsY3U3Q21GZXc3Y3M2bzQ2YVBUQ3phV1VYN25YYk80WGxZVTNGaHM0aHlnU0RWQ0tieGNpZkpB?oc=5",
-      "source": "Foro3D",
-      "published": "2026-12-12T10:17:36+00:00",
-      "summary": "پروژه طراحی ایستگاه Colosseo-Fori Imperiali یک جایزه بین‌المللی معتبر در زمینه طراحی و معماری کسب کرد. این طرح بر هماهنگی ساختار مدرن حمل‌ونقل با بافت تاریخی تمرکز دارد. داوران تلفیق معماری باستانی و معاصر را ستوده‌اند.",
-      "keywords": [
-        "طراحی ایستگاه",
-        "طراحی حمل‌ونقل",
-        "معماری شهری",
-        "جایزه طراحی"
-      ],
-      "category": "جوایز طراحی",
-      "importance": "بالا"
-    },
-    {
-      "title": "پیروزی هنرمند جوان در مسابقه طراحی کارت کریسمس",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNV1VhdjRiQkItZk45RmMwY0dDQjk4aFE0UXFtWjJvWF80TldrcF9hM1FYMjVORjFmbmJGNURkR1owSC1IS3JuY1Y0UjlPbEFVLXV1VWNBM0pZTDU3SDdfUUc2Z09ReURZbEVnVERneUZUU2VHYTBHU2hoanp4QWtnT2ZyTFdyUkhfemJPZG0xYy11WTFCRnhDRFpn?oc=5",
-      "source": "Southend Echo",
-      "published": "2026-12-12T17:00:00+00:00",
-      "summary": "شورای محلی در south Essex برنده مسابقه طراحی کارت تبریک سال نو را معرفی کرد. یک طراح و هنرمند جوان با ارائه اثری خلاقانه عنوان نخست را به دست آورد. طرح برنده در مکاتبات رسمی شورای منطقه استفاده خواهد شد.",
-      "keywords": [
-        "طراحی کارت",
-        "مسابقه هنری",
-        "طراحی خلاقانه"
-      ],
-      "category": "مسابقات طراحی",
-      "importance": "پایین"
-    },
-    {
-      "title": "فراخوان مسابقه طراحی نشانه گردشگری Maharashtra با جایزه نقدی",
-      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNVFBqdzJxTXdOSHhNWUVDMTFVRFJPWkdScEozSXNicGt2RF9XakJ4cmQ5NnlkVE9CMFVCbElnM2xWNWlNb0UtWDd0d1liYUFzTHhBZlB6aDF3V3RyMnR3ajdHOEpmejlMRWY5bFlFY25CUFYxX2FEMGZDUVcxTE5KX0huUXUtSkg0Vll6ZGRPdlZHNE9ZTFR2dWdKQU9LVWk2Sld4UVp0UFczalRKX0pGbEU5SGlnNFV0QW82LWtZNk42M2ZTVmw3TXl6aVl2dTFoYUhlaXZhVnB2RGdTUWZHMkEtc1B4eXpodllYenBRRHUxeWs?oc=5",
-      "source": "The Live Nagpur",
-      "published": "2026-12-12T12:37:33+00:00",
-      "summary": "منطقه Maharashtra برای طراحی نشانه و شعار تبلیغاتی گردشگری خود فراخوان عمومی اعلام کرد. برای برندگان هر بخش مبلغ 50,000 روپیه جایزه نقدی در نظر گرفته شده است. این رقابت با هدف بهبود برندسازی شهری برگزار می‌شود.",
-      "keywords": [
-        "طراحی نشانه",
-        "برندینگ گردشگری",
-        "هویت بصری",
-        "مسابقه"
-      ],
-      "category": "مسابقات طراحی",
-      "importance": "پایین"
-    },
-    {
-      "title": "انتخاب نقاشی Jack برای کارت تبریک منطقه Haydon Wick",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSjAtblpJd2hkT1ZWelpUakpLYjZyQ3phbS1tS29hUmd0cnp5eDc5NU9RZk5aUC0zS0x0S0RaSzNERF9PZ3lIS1NpZ2VEYXVfS01meXJyTXZOSVBwZ1RKU0JTMF80MjI0TVI1cnlZZjFZenBnOHRQUWh3dG1lN05fSXJLak5JYnFTWjU0cnlCbjBTVEJLQXh6X2xXOVdjYXdXb0o0aEVyTVUxLU9f?oc=5",
-      "source": "Swindon Advertiser",
-      "published": "2026-12-12T05:00:00+00:00",
-      "summary": "اثر نقاشی Jack، پسربچه‌ای از اهالی Haydon Wick، به عنوان تصویر اصلی کارت تبریک محله انتخاب شد. این اثر برای اهالی و ساکنان منطقه ارسال می‌شود. این رویداد با هدف جلب مشارکت عمومی کودکان در ایام عید برگزار شد.",
-      "keywords": [
-        "کارت تبریک",
-        "تصویرسازی",
-        "مسابقه طراحی"
-      ],
-      "category": "مسابقات طراحی",
-      "importance": "پایین"
-    },
-    {
-      "title": "معرفی برندگان جوایز The Home Depot College Football 2026",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPa0xtR2xwNW1HclJCN1U0OGYycGRuNElTUldCM3NZeWJjc3JsWEhVamY1WFV1WmZrY25KNWVNZGoyMF9RVF95aldFM20yUjRGVmk4TnBDWFdWbnJORm1MT3pQa3MxSXh5WjdvYXY4MVVDa3kzMzlfTmhUSmR3Tml3S3psRjdGdzlKYnRUcXFZX281R3lGWUJ5RE1UWnIwSWVQbGpJUw?oc=5",
-      "source": "ABC7 Chicago",
-      "published": "2026-12-12T07:08:34+00:00",
-      "summary": "فهرست کامل برندگان جوایز فوتبال کالج در سال ۲۰۲۶ اعلام شد. The Home Depot به عنوان حامی اصلی این رویداد ورزشی برگزیدگان را معرفی کرد. این برنامه سالانه برترین عملکردهای فصل را مورد تقدیر قرار می‌دهد.",
-      "keywords": [
-        "فوتبال کالج",
-        "جوایز ورزشی",
-        "The Home Depot"
-      ],
-      "category": "سایر",
-      "importance": "پایین"
-    },
-    {
-      "title": "تجلیل از Aisling Camps با جایزه Empowered Vision Award 2026",
-      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQdjQtNjQ5OFVxLTVXU05iRDg1OFIxUGlUVkZwQ3JqOEMyd3BZX3NhRXhHY1BIc21DZjNjT0o3OF9NZGRHV3NYNDMteFdCWW5QbTBQRWp5WmRuVXRteWtOb3h5SWpiUVJxQ3FUUmZjdjlibGw5YWNSZGNkYmxnbmlBQnVGRS16SkhraXdWXzVsaEFRMlZSREFOVGI3QXVlM0daY2RlS1dROTdEUFg3Z3dUaFh5SW9MOVpYT0JpMi1nZmZQOXpoUmRVOXZQTXpHRFhEUU1PRlVDT0ZPbDRG?oc=5",
-      "source": "WWD",
-      "published": "2026-12-11T21:58:23+00:00",
-      "summary": "طراح مد Aisling Camps برنده جایزه Empowered Vision Award در سال ۲۰۲۶ شد. او به اهمیت حمایت مستمر از طراحان سیاه‌پوست در صنعت مد اشاره کرد. این جایزه با هدف ایجاد فرصت‌های برابر برای استعدادهای نوظهور اهدا می‌شود.",
-      "keywords": [
-        "طراحی مد",
-        "توانمندسازی",
-        "تنوع در طراحی",
-        "جوایز طراحی"
-      ],
-      "category": "جوایز طراحی",
-      "importance": "متوسط"
-    },
-    {
-      "title": "اعطای مدال طلای AIA 2027 به Billie Tsien و Tod Williams",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNQmNTdktiOG1NVlhwdmNkOWpIT3ZVb1JHX3pOQ0l6Z2poOVoyVGdZSjZEZjZ0TjFGWVZVTHJxZlJVUHhkaExWNWxmSVBRX013WVNtSlVtSHZMRE9SWm9SSGc3QXpoNWVPMVlDM2FXLVN2NUk1M0pIbUtBa2h6cFdZRGdNQUcteGMxSmkwZA?oc=5",
-      "source": "Bustler.net",
-      "published": "2026-12-11T21:17:07+00:00",
-      "summary": "زوج معمار Tod Williams و Billie Tsien مدال طلای معتبر AIA 2027 را دریافت کردند. این مدال بالاترین نشان افتخار مؤسسه معماری آمریکا به شمار می‌رود. داوران دستاوردهای ماندگار و کیفیت بالای پروژه‌های این دو طراح را ستودند.",
-      "keywords": [
-        "مدال طلا",
-        "AIA",
-        "طراحی معماری",
-        "جوایز بین‌المللی"
-      ],
-      "category": "جوایز طراحی",
-      "importance": "بالا"
-    },
-    {
-      "title": "درخشش David Baker Architects در جوایز سالانه AIA",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbFlWNFhhVjFkaEViQ2xoZF9rQVlGNTFUb0hrU1Y4ZUxNOV9aeFQzQ01TVndldTZjRkhCUFNtMDdIQ3FfNXh5c2hXLUVJNFJjZnY2Z2xwUU44MFVrSWkxTEtPUzVIbU5BRmtIWDkxNWdZcy1SMlhFamR6bkplMm9hc0wtek1DVWg4NW5VLVBWd3ZoOFd5enRmU0lPZ2c?oc=5",
-      "source": "The Architect’s Newspaper",
-      "published": "2026-12-11T22:25:48+00:00",
-      "summary": "دفتر David Baker Architects همراه با Dan Rockhill و Yu-Ngok Lo موفق به کسب جوایز AIA شدند. این افتخار برای برتری در رویکرد طراحی و تعهد حرفه‌ای به آنها اختصاص یافت. برنامه سالانه AIA از تأثیرگذارترین چهره‌های معماری تقدیر می‌کند.",
-      "keywords": [
-        "جوایز AIA",
-        "معماری پایدار",
-        "رهبری طراحی"
-      ],
-      "category": "جوایز طراحی",
-      "importance": "متوسط"
-    },
-    {
-      "title": "کارگاه ساخت طبل مینیاتوری با Lance Cardinal در نیویورک",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQMEhOOVhibTNiMklOMUNKT2JRX3lwR0FGVDVVaUphVzNyUFNMUUxQREYwbW1nSmtralF4MkhKY0poNE8xR2Z2U283QkdPMjZmYU96TVlrbnQxbmxkWW5lTDQ4ck14WVhYMXhkMWtoWUdxQ3J5emZhNFZEZnUtREpHRWpNaXVQLTg?oc=5",
-      "source": "Smithsonian",
-      "published": "2026-12-12T15:51:37+00:00",
-      "summary": "مؤسسه Smithsonian کارگاهی عملی با حضور Lance Cardinal در نیویورک برگزار می‌کند. در این رویداد تکنیک‌های ساخت طبل مینیاتوری بر اساس صنایع دستی بومی آموزش داده می‌شود. تمرکز برنامه بر مهارت‌های دستی سنتی و شناخت متریال است.",
-      "keywords": [
-        "کارگاه آموزشی",
-        "صنایع دستی",
-        "طبل مینیاتوری",
-        "مهارت‌های سنتی"
-      ],
-      "category": "آموزش طراحی",
-      "importance": "پایین"
-    },
-    {
-      "title": "مروری بر برترین‌های طراحی مد در سال ۲۰۲۶",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAtdC1fMFl1M203M0dmVVNkNjdVRFFUUTlaQkJfTmR5YUViTFNxcHhMZWgyZGE2ajRRbndCaU43UWRjUHpsRHZwd0dvUTZ6Y2tuR0tDX2xWT2trNVprMnQtQTRDU29Xc1NlbmtJUVhLYVlfT2k5UFotWUcwa3daTWs?oc=5",
-      "source": "The Impression",
-      "published": "2026-12-12T05:49:13+00:00",
-      "summary": "رسانه The Impression برترین مجموعه‌ها و رویکردهای طراحی مد سال ۲۰۲۶ را معرفی کرد. این گزارش نوآوری در فرم، فرمول‌های بصری و برش‌های خلاقانه لباس را بررسی می‌کند. طراحان برگزیده با تکیه بر زیبایی‌شناسی معاصر انتخاب شده‌اند.",
-      "keywords": [
-        "طراحی مد",
-        "ترندهای طراحی",
-        "پوشاک",
-        "نوآوری"
-      ],
-      "category": "سایر",
-      "importance": "متوسط"
-    },
-    {
-      "title": "اعلام فهرست رسمی نامزدهای جوایز AACTA 2027",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE52MS1USUhsZ0t2Vnl2OFFfdzVDTV9FY2hSaHh4YXdRMmtQSm5wanFuZ0lMRno5OE4tbjFvb0RWZklISTlrdXFySDdXY0RjSk9rc0JpcmxGVlJZOGV4RzF5TloxVGcwaVJKRUlUOE9kZTNocGhHZk9BSHZmYkk?oc=5",
-      "source": "AACTA",
-      "published": "2026-12-12T13:45:47+00:00",
-      "summary": "نامزدهای دور جدید جوایز سینمایی و تلویزیونی AACTA 2027 مشخص شدند. این رویداد مهم‌ترین دستاوردهای تصویری استرالیا را به رقابت می‌گذارد. برندگان در شاخه‌های گوناگون تولید هنری به زودی معرفی خواهند شد.",
-      "keywords": [
-        "جوایز AACTA",
-        "طراحی صحنه",
-        "هنرهای تصویری"
-      ],
-      "category": "سایر",
-      "importance": "پایین"
-    },
-    {
-      "title": "انتشار آثار برگزیده مسابقه بین‌المللی reFocus Awards 2026",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOc0NVUDFMNEVFb1NQV2FtSHpVLVIyVFoxcEZMbXhDWXY2VUN6Z25SMFpqeDlJdHRkYUFDZzNFLXhIS3RQTFhqTFlrTnhpdi11bzdYV1lZa0p6U2tQVV9GRVNSY2Q0VjBjWDFxZ1luNkVxUXk4eE1jVlNUXy1NSHRjdF9IdVI3SUJ2?oc=5",
-      "source": "Bored Panda",
-      "published": "2026-12-12T04:23:40+00:00",
-      "summary": "۳۲ تصویر برتر از برندگان مسابقه عکاسی reFocus Awards 2026 به نمایش درآمد. داوران در انتخاب این آثار بر قدرت روایت بصری و ترکیب‌بندی هنری تأکید داشته‌اند. این رقابت جهانی استعدادهای خلاق عکاسی را گردهم می‌آورد.",
-      "keywords": [
-        "عکاسی هنری",
-        "مسابقه عکاسی",
-        "reFocus Awards",
-        "روایت بصری"
-      ],
-      "category": "مسابقات طراحی",
       "importance": "پایین"
     }
   ]
