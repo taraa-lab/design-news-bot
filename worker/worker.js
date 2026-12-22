@@ -211,6 +211,76 @@ async function registerAdmin(env, token, msg) {
   return true;
 }
 
+const SUB_SEP = "━━━━━━━━━━";
+
+function utf8ToB64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function b64ToUtf8(b64) {
+  const bin = atob(String(b64).replace(/\n/g, ""));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function draftFromSubmission(body) {
+  const url = (body.match(/https?:\/\/[^\s<>"')]+/) || [])[0] || CHANNEL_URL;
+  const lines = body.split("\n").map((s) => s.trim()).filter(Boolean).filter((l) => !/^https?:\/\/\S+$/.test(l));
+  const first = lines[0] || "خبر ارسالی مخاطب";
+  const rest = lines.slice(1).join(" ").trim();
+  const now = new Date();
+  const p2 = (n) => String(n).padStart(2, "0");
+  const id = `m-${now.getUTCFullYear()}${p2(now.getUTCMonth() + 1)}${p2(now.getUTCDate())}-${p2(now.getUTCHours())}${p2(now.getUTCMinutes())}${p2(now.getUTCSeconds())}-${Math.random().toString(36).slice(2, 5)}`;
+  return {
+    id, title_fa: shorten(first, 90), summary_fa: shorten(rest || first || "(متن خبر را در داشبورد ویرایش کن)", 380),
+    title_en: "", summary_en: "", category: "سایر", importance: "medium", url, source: "ارسالی مخاطب", ttl_hours: 30,
+    created_at: now.toISOString(), expires_at: new Date(+now + 30 * 3600e3).toISOString(), mode: "draft",
+  };
+}
+
+async function addManualDraft(env, item) {
+  const url = `https://api.github.com/repos/${GITHUB_REPO}/contents/data/manual_news.json`;
+  const headers = { Authorization: `token ${String(env.GH_PAT_FOR_WORKER || "").trim()}`, Accept: "application/vnd.github+json",
+                    "User-Agent": "design-news-bot-worker", "Content-Type": "application/json" };
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const g = await fetch(`${url}?ref=main`, { headers });
+    let data = { items: [] }, sha;
+    if (g.ok) { const j = await g.json(); sha = j.sha; try { data = JSON.parse(b64ToUtf8(j.content)); } catch { data = { items: [] }; } }
+    else if (g.status !== 404) throw new Error("GitHub read " + g.status);
+    data.items = [item, ...(data.items || [])];
+    const body = { message: "bot: audience submission approved -> draft", content: utf8ToB64(JSON.stringify(data, null, 2) + "\n"), branch: "main" };
+    if (sha) body.sha = sha;
+    const p = await fetch(url, { method: "PUT", headers, body: JSON.stringify(body) });
+    if (p.ok) return item;
+    if (![409, 422].includes(p.status)) throw new Error("GitHub write " + p.status);
+  }
+  throw new Error("GitHub write conflict");
+}
+
+async function handleSubmissionDecision(env, cq, approve) {
+  const chatId = cq.message.chat.id, messageId = cq.message.message_id;
+  const token = await getGoogleAccessToken(env);
+  const admins = await getAdminIds(env, token);
+  if (!admins.includes(String(cq.from.id))) { await answerCallback(env, cq.id, "فقط ادمین می‌تواند تأیید یا رد کند.", true); return; }
+  const mark = (text) => tg(env, "editMessageReplyMarkup", { chat_id: chatId, message_id: messageId, reply_markup: { inline_keyboard: [[{ text, callback_data: "noop" }]] } });
+  if (!approve) { await answerCallback(env, cq.id, "رد شد"); await mark("❌ رد شد"); return; }
+  const raw = String(cq.message.text || "");
+  const i = raw.indexOf(SUB_SEP);
+  const body = i >= 0 ? raw.slice(i + SUB_SEP.length).trim() : "";
+  try {
+    const item = await addManualDraft(env, draftFromSubmission(body));
+    await answerCallback(env, cq.id, "پیش‌نویس ساخته شد");
+    await mark("✅ تأیید شد — پیش‌نویس در داشبورد");
+    await sendHtml(env, chatId, `✅ پیش‌نویس ساخته شد:\n<b>${escHtml(item.title_fa)}</b>\nدر داشبورد (تب «خبر دستی») دسته‌بندی را تنظیم کن، آزمایشی بفرست و منتشرش کن.`);
+  } catch (e) {
+    console.error("draft creation failed:", e);
+    await answerCallback(env, cq.id, "ساخت پیش‌نویس ناموفق بود؛ دوباره امتحان کن.", true);
+  }
+}
+
 async function handleSubmission(env, msg, inlineText) {
   const lang = userLang(msg);
   const T = SUBMIT_TEXTS[lang];
@@ -228,13 +298,15 @@ async function handleSubmission(env, msg, inlineText) {
 
   const u = msg.from || {};
   const name = [u.first_name, u.last_name].filter(Boolean).join(" ") || "—";
-  const info = `📨 <b>خبر جدید از مخاطب</b>\nنام: ${escHtml(name)}\nیوزرنیم: ${u.username ? "@" + escHtml(u.username) : "—"}\nشناسه: <code>${escHtml(u.id)}</code>`;
+  const body = String(inlineText || msg.text || msg.caption || "").trim().slice(0, 3000);
+  const head = `📨 <b>خبر جدید از مخاطب</b>\nنام: ${escHtml(name)}\nیوزرنیم: ${u.username ? "@" + escHtml(u.username) : "—"}\nشناسه: <code>${escHtml(u.id)}</code>`;
+  const info = body ? `${head}\n${SUB_SEP}\n${escHtml(body)}` : head;
+  const kb = { inline_keyboard: [[{ text: "✅ تأیید و ساخت پیش‌نویس", callback_data: "sub_ok" }, { text: "❌ رد", callback_data: "sub_no" }]] };
   let delivered = 0;
   for (const aid of admins) {
-    const r1 = await tg(env, "sendMessage", { chat_id: aid, text: info, parse_mode: "HTML" });
+    const r1 = await tg(env, "sendMessage", { chat_id: aid, text: info, parse_mode: "HTML", disable_web_page_preview: true, reply_markup: kb });
     if (r1.ok) delivered++;
-    if (inlineText) await tg(env, "sendMessage", { chat_id: aid, text: inlineText.slice(0, 3500), disable_web_page_preview: true });
-    else await tg(env, "copyMessage", { chat_id: aid, from_chat_id: chatId, message_id: msg.message_id });
+    if (hasMedia) await tg(env, "copyMessage", { chat_id: aid, from_chat_id: chatId, message_id: msg.message_id });
   }
   await sendHtml(env, chatId, delivered > 0 ? T.thanks : T.unavailable);
 }
@@ -570,7 +642,10 @@ async function handleCallback(env, cq) {
   const data = cq.data;
   const name = cq.from.first_name || cq.from.username || "Unknown";
 
+  if (data === "sub_ok" || data === "sub_no") { await handleSubmissionDecision(env, cq, data === "sub_ok"); return; }
+
   await answerCallback(env, cq.id);
+  if (data === "noop") return;
 
   // Competitions tab: language is encoded in the button, so no Sheets lookup is needed.
   if (data.startsWith("comp")) {
