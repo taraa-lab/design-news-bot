@@ -1,8 +1,17 @@
 name: Daily Design News Bot
 
+# v2: split into collect (once) + parallel send shards (4x).
+#   collect: RSS -> dedup -> rank top 40 -> AI enrich -> cache (committed,
+#            so the Cloudflare Worker /news can read it instantly).
+#   send:    4 parallel matrix jobs, each sending 1/4 of users from the
+#            cache artifact. No AI calls, no re-collection.
+#   finalize: merge the shards' blocked-user lists and commit them.
+# Each job is well inside its timeout at ~300 users; a failed send shard
+# can be re-run on its own. Production runs here (GitHub Actions +
+# Cloudflare Worker + Google Sheets) and does NOT depend on Muse.
 on:
   schedule:
-    - cron: "30 4 * * *"
+    - cron: "30 4 * * *"   # 04:30 UTC = 08:00 Tehran (UTC+3:30)
   workflow_dispatch:
     inputs:
       skip_send:
@@ -14,9 +23,11 @@ permissions:
   contents: write
 
 jobs:
-  run-bot:
+  collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
+    outputs:
+      cache_artifact: news-cache
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,23 +40,22 @@ jobs:
                       google-auth google-auth-httplib2 google-api-python-client
       - name: Create required directories
         run: mkdir -p reports logs data
-      - name: Run bot
-        id: runbot
+      - name: Collect + enrich + cache
+        id: collect
         continue-on-error: true
         env:
           ANTHROPIC_API_KEY:       ${{ secrets.ANTHROPIC_API_KEY }}
           OPENROUTER_API_KEY:      ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY:          ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN:      ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID:        ${{ secrets.TELEGRAM_CHAT_ID }}
           GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
           GOOGLE_SHEET_ID:         ${{ secrets.GOOGLE_SHEET_ID }}
-          SKIP_SEND:               ${{ inputs.skip_send }}
-          GEMINI_API_KEY:          ${{ secrets.GEMINI_API_KEY }}
+          MAX_ENRICH_ARTICLES:     "40"
         run: |
           cd src
-          python main.py 2>&1 | tee ../run_output.txt
+          python main.py --mode collect 2>&1 | tee ../run_output.txt
           exit ${PIPESTATUS[0]}
-      - name: Save debug log on failure
+      - name: Save debug log
         if: always()
         run: |
           mkdir -p data
@@ -55,19 +65,100 @@ jobs:
           git add data/last_run_output.txt
           git commit -m "chore: save last run log [skip ci]" || echo "nothing to commit"
           git push
-      - name: Commit cache to repo
-        if: steps.runbot.outcome == 'success'
+      - name: Commit cache to repo (for the Worker /news + competitions)
+        if: steps.collect.outcome == 'success'
         run: |
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
           git add data/cache_fa.json data/cache_en.json
           git commit -m "chore: refresh news cache [skip ci]" || echo "nothing to commit"
           git push
+      - name: Upload cache artifact for send shards
+        if: steps.collect.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-cache
+          path: |
+            data/cache_fa.json
+            data/cache_en.json
+          retention-days: 2
       - uses: actions/upload-artifact@v4
         with:
           name: design-news-${{ github.run_id }}
           path: reports/
           retention-days: 30
-      - name: Fail job if bot run failed
-        if: steps.runbot.outcome == 'failure'
+      - name: Fail job if collect failed
+        if: steps.collect.outcome == 'failure'
         run: exit 1
+
+  send:
+    needs: collect
+    if: ${{ !inputs.skip_send }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4 python-dateutil lxml \
+                      google-auth google-auth-httplib2 google-api-python-client feedparser
+      - name: Download cache artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: news-cache
+          path: data/
+      - name: Send shard
+        env:
+          TELEGRAM_BOT_TOKEN:      ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
+          GOOGLE_SHEET_ID:         ${{ secrets.GOOGLE_SHEET_ID }}
+          USER_SHARD_INDEX:        ${{ matrix.shard }}
+          USER_SHARD_COUNT:        4
+          SEND_WORKERS:            "5"
+        run: |
+          mkdir -p data
+          cd src
+          python send_batch.py 2>&1 | tee ../send_output_${{ matrix.shard }}.txt
+          exit ${PIPESTATUS[0]}
+      - name: Upload blocked-users artifact for this shard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blocked-shard-${{ matrix.shard }}
+          path: data/blocked_users.json
+          if-no-files-found: ignore
+          retention-days: 2
+
+  finalize:
+    needs: send
+    if: ${{ always() && needs.send.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Download all blocked-user artifacts
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: blocked-shard-*
+          path: blocked-artifacts/
+          merge-multiple: true
+      - name: Merge blocked users and commit
+        run: |
+          python scripts/merge_blocked.py blocked-artifacts/ data/blocked_users.json || echo "no blocked files to merge"
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/blocked_users.json || true
+          git commit -m "chore: update blocked users [skip ci]" || echo "nothing to commit"
+          git pull --rebase origin main && git push
