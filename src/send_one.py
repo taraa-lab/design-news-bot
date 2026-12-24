@@ -19,11 +19,13 @@ def get_articles(lang):
         logger.info("Using fresh cache (%d articles)", len(articles))
         return articles
     logger.info("Cache missing/stale — running live pipeline (slower)...")
-    from collector  import collect_all
-    from dedup      import deduplicate
+    from collector import collect_all
+    from dedup import deduplicate
+    from ranking import rank_articles
     from summarizer import enrich_articles
     raw = collect_all()
-    return enrich_articles(deduplicate(raw), lang=lang) if raw else []
+    top, _ = rank_articles(deduplicate(raw))  # v2: same top-N cap as daily collect
+    return enrich_articles(top, lang=lang) if top else []
 
 
 def main():

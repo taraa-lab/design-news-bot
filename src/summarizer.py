@@ -30,6 +30,14 @@ MAX_TOKENS = 5000
 BUDGET_SECONDS = 1500                          # per enrich_articles() call
 MAX_MODEL_CANDIDATES = 5
 
+# v2: last call's enrichment outcome, for the run summary in main.py.
+# {"matched": int, "failed": int, "total": int}
+LAST_ENRICH_STATS = {"matched": 0, "failed": 0, "total": 0}
+
+
+def get_last_enrich_stats() -> dict:
+    return dict(LAST_ENRICH_STATS)
+
 _EXAMPLE_FA = ('[{"id": 1, "title_fa": "Studio Aria یک صندلی چوبی تاشوی جدید معرفی کرد", '
                '"summary": "این صندلی با چوب بازیافتی ساخته شده و بدون ابزار جمع می‌شود. '
                'طراحان آن را برای آپارتمان‌های کوچک ساخته‌اند. فروش از بهار آینده شروع می‌شود.", '
@@ -240,17 +248,24 @@ def _enrich_claude(articles, lang):
         except Exception as e:
             logger.error("Claude batch error: %s", e)
             res = []
-        return _apply_results(b, res, lang)[0]
+        enriched, matched, failed = _apply_results(b, res, lang)
+        return enriched, matched, len(failed)
 
-    done = {}
+    done, matched_total, failed_total = {}, 0, 0
     with ThreadPoolExecutor(max_workers=MAX_WORKERS_CLAUDE) as ex:
         futs = {ex.submit(work, b): i for i, b in enumerate(batches)}
         for f in as_completed(futs):
             try:
-                done[futs[f]] = f.result()
+                arts, m, fl = f.result()
+                done[futs[f]] = arts
+                matched_total += m
+                failed_total += fl
             except Exception as e:
                 logger.error("Batch failed: %s", e)
                 done[futs[f]] = batches[futs[f]]
+                failed_total += len(batches[futs[f]])
+    LAST_ENRICH_STATS.update({"matched": matched_total, "failed": failed_total,
+                              "total": len(articles)})
     return [a for i in range(len(batches)) for a in done.get(i, batches[i])]
 
 
@@ -426,6 +441,7 @@ def _call_api(user_msg, lang):
 def _enrich_sequential(articles, lang, batch_fn, size, delay, last_good_fn):
     batches = [articles[i:i + size] for i in range(0, len(articles), size)]
     started, out = time.time(), []
+    matched_total, failed_total = 0, 0
     for i, batch in enumerate(batches):
         within = time.time() - started < BUDGET_SECONDS
         results = batch_fn(_build_user_message(batch), lang, None) if within else []
@@ -436,16 +452,25 @@ def _enrich_sequential(articles, lang, batch_fn, size, delay, last_good_fn):
             res2 = batch_fn(_build_user_message(retry), lang, last_good_fn())
             _, m2, _ = _apply_results(retry, res2, lang)
             matched += m2
+        matched_total += matched
+        failed_total += len(batch) - matched
         logger.info("Batch %d/%d: %d/%d enriched with valid output", i + 1, len(batches), matched, len(batch))
         out.extend(enriched)
         if i < len(batches) - 1:
             time.sleep(delay)
+    LAST_ENRICH_STATS.update({"matched": matched_total, "failed": failed_total,
+                              "total": len(articles)})
     return out
 
 
 def enrich_articles(articles, lang="fa"):
     if not articles:
         return []
+    # v2: snapshot originals so a failed / blank AI result can never ship
+    # an article with no usable title. _fallback already keeps the original
+    # title/summary, but this is the belt-and-braces guarantee.
+    from ranking import ensure_usable
+    originals = {id(a): (a.title, a.summary) for a in articles}
     if os.environ.get("ANTHROPIC_API_KEY"):
         provider, enriched = "Claude", _enrich_claude(articles, lang)
     elif os.environ.get("GEMINI_API_KEY"):
@@ -460,6 +485,9 @@ def enrich_articles(articles, lang="fa"):
     for a in enriched:
         imp[a.importance] = imp.get(a.importance, 0) + 1
     other = ("سایر", "Other")
+    restored = ensure_usable(enriched, originals)
+    if restored:
+        logger.warning("Restored %d blanked title/summary field(s) from originals", restored)
     logger.info("Enriched %d articles via %s. Non-Other: %d/%d. Importance: %s", len(enriched), provider,
                 sum(1 for a in enriched if a.category not in other), len(enriched), imp)
     return enriched
