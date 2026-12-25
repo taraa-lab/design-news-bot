@@ -10,8 +10,10 @@ name: Daily Design News Bot
 # can be re-run on its own. Production runs here (GitHub Actions +
 # Cloudflare Worker + Google Sheets) and does NOT depend on Muse.
 on:
-  schedule:
-    - cron: "30 4 * * *"   # 04:30 UTC = 08:00 Tehran (UTC+3:30)
+  # No GitHub schedule: it dropped the 2026-12-25 run. The Cloudflare
+  # Worker cron (worker/wrangler.toml, 04:30 + 04:45 UTC) dispatches
+  # this workflow instead; keeping both risks a delayed GitHub run
+  # double-sending the digest.
   workflow_dispatch:
     inputs:
       skip_send:
@@ -93,7 +95,7 @@ jobs:
 
   send:
     needs: collect
-    if: ${{ !inputs.skip_send }}
+    if: ${{ inputs.skip_send != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:

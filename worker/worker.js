@@ -964,6 +964,50 @@ async function triggerPersonalNews(env, chatId, lang, interests) {
   return resp.ok;
 }
 
+
+// ─────────────────────────────────────────────
+// Daily digest trigger — Cloudflare Cron (08:00 Tehran, retry 08:15)
+// GitHub's own schedule dropped the 2026-12-25 run entirely, so the
+// Worker (already holding GH_PAT_FOR_WORKER) dispatches the daily
+// workflow instead. The GitHub `schedule:` entry is removed to avoid
+// a delayed GitHub run double-sending. Idempotent: if a daily run
+// already exists today after 04:25 UTC (07:55 Tehran) — e.g. a manual
+// real send — this does nothing. Note: a manual cache-only dispatch
+// after 07:55 Tehran would also count; run those before 07:55.
+// ─────────────────────────────────────────────
+async function triggerDailyNews(env) {
+  const headers = {
+    Authorization: `token ${(env.GH_PAT_FOR_WORKER || "").trim()}`,
+    Accept: "application/vnd.github+json",
+    "User-Agent": "design-news-bot-worker",
+  };
+  const runsUrl = `https://api.github.com/repos/${GITHUB_REPO}/actions/workflows/daily-news.yml/runs?per_page=5`;
+  const runsResp = await fetch(runsUrl, { headers });
+  if (runsResp.ok) {
+    const data = await runsResp.json();
+    const windowStart = new Date();
+    windowStart.setUTCHours(4, 25, 0, 0);
+    const already = (data.workflow_runs || []).some(
+      (r) => new Date(r.created_at) >= windowStart
+    );
+    if (already) {
+      console.log("daily digest already triggered today; skipping");
+      return;
+    }
+  } else {
+    console.error("runs check failed:", runsResp.status);
+  }
+  const resp = await fetch(
+    `https://api.github.com/repos/${GITHUB_REPO}/actions/workflows/daily-news.yml/dispatches`,
+    {
+      method: "POST",
+      headers: { ...headers, "Content-Type": "application/json" },
+      body: JSON.stringify({ ref: "main", inputs: { skip_send: "false" } }),
+    }
+  );
+  console.log("daily digest dispatch:", resp.status, await resp.text());
+}
+
 // ─────────────────────────────────────────────
 // Update handlers
 // ─────────────────────────────────────────────
@@ -1157,6 +1201,10 @@ async function handleCallback(env, cq) {
 // Entry point
 // ─────────────────────────────────────────────
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(triggerDailyNews(env));
+  },
+
   async fetch(request, env) {
     if (request.method !== "POST") {
       return new Response("Design News Bot webhook is alive.", { status: 200 });

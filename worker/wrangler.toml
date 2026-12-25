@@ -3,6 +3,10 @@ main = "worker.js"
 compatibility_date = "2024-09-01"
 workers_dev = true
 
+# Daily digest at 08:00 Tehran (04:30 UTC), idempotent retry 08:15.
+[triggers]
+crons = ["30 4 * * *", "45 4 * * *"]
+
 [vars]
 ADMIN_USERNAME = "widd_iran_admin"
 # Using the bot requires membership of this channel. The bot MUST be
