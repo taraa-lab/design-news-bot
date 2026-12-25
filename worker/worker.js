@@ -388,7 +388,7 @@ async function sendCompetitions(env, chatId, lang) {
   const T = COMP_TEXTS[lang];
   const cache = await loadCache(lang);
   if (!cache || !Array.isArray(cache.articles)) {
-    await sendHtml(env, chatId, T.unavailable);
+    await sendHtml(env, chatId, T.unavailable, competitionsKeyboard(lang));
     return;
   }
 
@@ -399,7 +399,7 @@ async function sendCompetitions(env, chatId, lang) {
     return true;
   });
   if (!items.length) {
-    await sendHtml(env, chatId, T.none);
+    await sendHtml(env, chatId, T.none, competitionsKeyboard(lang));
     return;
   }
 
@@ -409,7 +409,9 @@ async function sendCompetitions(env, chatId, lang) {
   const date = String(cache.generated_at || "").slice(0, 10);
   const header = `${T.head}\n<i>${items.length} ${T.items}${date ? ` · ${T.updated}: ${date}` : ""}</i>`;
   const chunks = packBlocks([header, ...items.map((a) => compItemBlock(a, T))]);
-  for (const chunk of chunks) await sendHtml(env, chatId, chunk);
+  for (let i = 0; i < chunks.length; i++) {
+    await sendHtml(env, chatId, chunks[i], i === chunks.length - 1 ? competitionsKeyboard(lang) : undefined);
+  }
 }
 
 function langKeyboard() {
