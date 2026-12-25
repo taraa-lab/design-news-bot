@@ -96,11 +96,21 @@ SCRAPE_SOURCES = [
     },
 ]
 
-# Google News RSS queries
+# Google News RSS queries (data/sources.json overrides these at runtime;
+# keep the two in sync). Note the call-for-entries queries and the absence
+# of a "winners" query: the competitions section is for actionable open
+# calls only, so we actively search for فراخوان/registration/deadline news.
 GOOGLE_NEWS_QUERIES = [
-    "industrial design",
-    "product design award",
-    "design competition 2025",
+    "industrial design when:2d",
+    "product design award when:2d",
+    "design competition when:2d",
+    '"call for entries" design award when:2d',
+    '"call for submissions" industrial design when:2d',
+    '"entries open" design competition when:2d',
+    "design award registration deadline when:2d",
+    '"jewelry design" when:2d',
+    '"automotive design" concept when:2d',
+    '"furniture design" award when:2d',
 ]
 
 GOOGLE_NEWS_BASE = "https://news.google.com/rss/search?q={query}&hl=en-US&gl=US&ceid=US:en"

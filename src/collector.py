@@ -38,6 +38,13 @@ class Article:
     keywords: list = field(default_factory=list)
     category: str = "Other"
     importance: str = "Medium"
+    # Open-call classification (2026-12-25): True only for actionable
+    # competition/award calls (registration open / deadline ahead).
+    # deadline is the exact deadline text from the source, "" if unstated
+    # — never invented. Old caches lack both fields; from_dict defaults
+    # them and the Worker falls back to keyword filtering.
+    is_open_call: bool = False
+    deadline: str = ""
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -53,6 +60,8 @@ class Article:
             published=published, summary=d.get("summary",""),
             keywords=d.get("keywords",[]), category=d.get("category","Other"),
             importance=d.get("importance","Medium"),
+            is_open_call=bool(d.get("is_open_call", False)),
+            deadline=str(d.get("deadline") or ""),
         )
 
 

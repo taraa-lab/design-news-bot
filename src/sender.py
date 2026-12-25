@@ -124,6 +124,8 @@ def item_block(a, lang: str) -> str:
         lines.append(f"<b>{_esc(title)}</b>")
     if summary:
         lines.append(f"<blockquote>{_esc(_shorten(summary, SUMMARY_MAX_CHARS))}</blockquote>")
+    if getattr(a, "is_open_call", False) and getattr(a, "deadline", ""):
+        lines.append(f"⏰ {'مهلت' if lang == 'fa' else 'Deadline'}: {_esc(a.deadline)}")
     meta = []
     if _hashtag(a.category):
         meta.append(f"🏷 {_hashtag(a.category)}")

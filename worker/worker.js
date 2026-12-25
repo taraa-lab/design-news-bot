@@ -104,30 +104,105 @@ const IMP_ORDER = { "بالا": 0, "High": 0, "متوسط": 1, "Medium": 1, "پ�
 const COMP_TEXTS = {
   fa: {
     btn: "🏆 مسابقات طراحی",
-    head: "🏆 <b>مسابقات و جوایز طراحی</b>",
-    items: "مورد",
+    head: "🏆 <b>فراخوان‌های فعال مسابقات و جوایز طراحی</b>",
+    items: "فراخوان فعال",
     updated: "آخرین به‌روزرسانی",
     cat: "🏷 دسته‌بندی",
-    link: "لینک خبر",
-    none: "در آخرین به‌روزرسانی خبری از مسابقات و جوایز طراحی نبود. فردا دوباره سر بزن.",
+    deadline: "⏰ مهلت",
+    link: "لینک خبر و ثبت‌نام",
+    none: "فعلاً فراخوان فعالی برای ثبت‌نام در مسابقات و جوایز طراحی نیست. هر روز سر بزن؛ به‌محض انتشار فراخوان جدید همین‌جا می‌بینی‌اش.",
     unavailable: "اخبار هنوز آماده نیست. چند دقیقه‌ی دیگر دوباره امتحان کن.",
   },
   en: {
     btn: "🏆 Design Competitions",
-    head: "🏆 <b>Design Competitions &amp; Awards</b>",
-    items: "items",
+    head: "🏆 <b>Open design competition &amp; award calls</b>",
+    items: "open calls",
     updated: "Last updated",
     cat: "🏷 Category",
-    link: "Read more",
-    none: "No design competition or award news in the latest update. Check back tomorrow.",
+    deadline: "⏰ Deadline",
+    link: "Details &amp; registration",
+    none: "No open design competition or award calls right now. Check back daily — new calls for entries will appear here as soon as they are announced.",
     unavailable: "The news is not ready yet. Please try again in a few minutes.",
   },
 };
 
+// ─────────────────────────────────────────────
+// Open-call filter (Tara, 2026-12-25): the competitions section shows
+// ONLY actionable calls — فراخوان / registration / deadline — never
+// winners, results, ceremonies or misc award news (those stay in the
+// daily digest). Mirror of src/open_call.py — KEEP THE LISTS IN SYNC.
+// Title counts double; an item needs positive >= 2 and positive >
+// negative. The AI is_open_call flag (new caches) also counts, but a
+// clear winners/results signal vetoes everything.
+// ─────────────────────────────────────────────
+const OPEN_CALL_POSITIVE = [
+  [/فراخوان/, 3],
+  [/مهلت\s*(ارسال|ثبت نام|شرکت|پذیرش)/, 3],
+  [/تمدید مهلت|آخرین مهلت|مهلت نهایی/, 3],
+  [/ارسال آثار|ارسال اثر|پذیرش آثار|ثبت آثار/, 3],
+  [/دعوت به شرکت|دعوت از طراحان/, 3],
+  [/ثبت نام[^.]{0,40}(آغاز|شروع|باز شد|باز است)/, 3],
+  [/(آغاز|شروع)\s*(ثبت نام|پذیرش آثار|ارسال آثار)/, 3],
+  [/call for (entries|submissions|designs|proposals|applications)/i, 3],
+  [/open call/i, 3],
+  [/(entries|registration|submissions) (are |is )?(now )?open/i, 3],
+  [/now accepting (entries|submissions|applications)|accepting entries/i, 3],
+  [/submit your (design|entry|entries|work|project)/i, 3],
+  [/apply now|enter now|register now/i, 3],
+  [/(entry|submission|registration) deadline|deadline (extended|approaching|for entries)/i, 3],
+  [/ثبت نام|نام نویسی/, 2],
+  [/مهلت/, 2],
+  [/آثار[^.]{0,40}(ارسال|ثبت)\s*(کنند|کنید|شود|می شود)/, 2],
+  [/شرکت کنید|برای شرکت در/, 2],
+  [/(مسابقه|رقابت)[^.]{0,30}برگزار می (شود|کند)/, 2],
+  [/how to enter|entry fee|early bird|last chance to enter|final call/i, 2],
+  [/registration|deadline/i, 2],
+  [/(launches|announces|opens)[^.]{0,40}(competition|award|call for)/i, 2],
+  [/شرکت در (مسابقه|رقابت|جایزه)/, 1],
+  [/participate|take part/i, 1],
+];
+const OPEN_CALL_NEGATIVE = [
+  [/برندگان/, 3],
+  [/برنده\s*(شد|شدند|مسابقه|جایزه|رقابت)/, 3],
+  [/اعلام (نتایج|برندگان)|نتایج[^.]{0,30}اعلام|برندگان[^.]{0,40}(معرفی|اعلام|مشخص)/, 3],
+  [/کسب (جایزه|جوایز|مدال|عنوان)|مدال (طلا|نقره|برنز)/, 3],
+  [/جایزه[^.]{0,30}دریافت|به پیروزی رسید|پیروزی[^.]{0,30}در (مسابقه|رقابت)/, 3],
+  [/مراسم (اهدای|اعلام)|اهدای جوایز/, 3],
+  [/(ثبت نام|مهلت|پذیرش آثار|ارسال آثار)[^.]{0,40}(به پایان|تمام شد|گذشت|پایان یافت)/, 3],
+  [/winners? (announced|revealed|named)|announces? (the )?winners/i, 3],
+  [/results announced|shortlist(ed)? (announced|revealed)|finalists announced/i, 3],
+  [/award ceremony|\bceremony\b/i, 3],
+  [/entries closed|registration closed|submissions closed|deadline (has )?passed|no longer accepting/i, 3],
+  [/برنده|برگزیده|برگزیدگان|انتخاب شد|تقدیر/, 2],
+  [/\bwinner|\bwinners|award-winning|\bwon\b|\bwins\b|shortlist|finalists|honou?red/i, 2],
+  [/نتایج|\bresults\b/i, 1],
+];
+
+function normalizeFa(text) {
+  return String(text || "").toLowerCase().replace(/\u200c/g, " ").replace(/ي/g, "ی").replace(/ك/g, "ک");
+}
+
+function openCallScores(title, summary) {
+  let pos = 0, neg = 0;
+  for (const [text, mult] of [[normalizeFa(title), 2], [normalizeFa(summary), 1]]) {
+    if (!text) continue;
+    for (const [rx, w] of OPEN_CALL_POSITIVE) if (rx.test(text)) pos += mult * w;
+    for (const [rx, w] of OPEN_CALL_NEGATIVE) if (rx.test(text)) neg += mult * w;
+  }
+  return [pos, neg];
+}
+
+function isOpenCallItem(a) {
+  const [pos, neg] = openCallScores(a.title, a.summary);
+  if (neg >= 6 && neg > pos) return false;   // clear winners/results: veto
+  if (a.is_open_call === true) return true;  // AI flag from new caches
+  return pos >= 2 && pos > neg;              // keyword fallback (old caches)
+}
+
 TEXTS.fa.saved2 = "از فردا هر روز ساعت ۸ صبح اخبار مرتبط با علاقه‌مندی‌هات می‌رسه.\n\n🏆 مسابقات طراحی — دکمه‌ی زیر یا /competitions\n/news — اخبار همین الان\n/start — تغییر تنظیمات\n/help — راهنما";
 TEXTS.en.saved2 = "From tomorrow you'll get relevant news every morning at 8AM Tehran time.\n\n🏆 Design Competitions — the button below or /competitions\n/news — Get news now\n/start — Change settings\n/help — Help";
-TEXTS.fa.help = "📚 راهنما\n/competitions — مسابقات و جوایز طراحی\n/news — اخبار همین الان\n/start — تغییر زبان یا علاقه‌مندی\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
-TEXTS.en.help = "📚 Help\n/competitions — Design competitions & awards\n/news — Get news now\n/start — Change language/interests\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
+TEXTS.fa.help = "📚 راهنما\n/competitions — فراخوان‌های فعال مسابقات و جوایز طراحی (ثبت‌نام و مهلت)\n/news — اخبار همین الان\n/start — تغییر زبان یا علاقه‌مندی\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
+TEXTS.en.help = "📚 Help\n/competitions — Open design competition & award calls (registration & deadlines)\n/news — Get news now\n/start — Change language/interests\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
 
 // ─────────────────────────────────────────────
 // 📨 Audience submissions → admin review (@widd_iran_admin)
@@ -154,8 +229,8 @@ const SUBMIT_TEXTS = {
   },
 };
 
-TEXTS.fa.help = "📚 راهنما\n/competitions — مسابقات و جوایز طراحی\n/submit — ارسال خبر به تیم WIDD\n/news — اخبار همین الان\n/start — تغییر زبان یا علاقه‌مندی\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
-TEXTS.en.help = "📚 Help\n/competitions — Design competitions & awards\n/submit — Send news to the WIDD team\n/news — Get news now\n/start — Change language/interests\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
+TEXTS.fa.help = "📚 راهنما\n/competitions — فراخوان‌های فعال مسابقات و جوایز طراحی (ثبت‌نام و مهلت)\n/submit — ارسال خبر به تیم WIDD\n/news — اخبار همین الان\n/start — تغییر زبان یا علاقه‌مندی\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
+TEXTS.en.help = "📚 Help\n/competitions — Open design competition & award calls (registration & deadlines)\n/submit — Send news to the WIDD team\n/news — Get news now\n/start — Change language/interests\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
 
 function isAdminUser(env, from) {
   const admin = String(env.ADMIN_USERNAME || "widd_iran_admin").toLowerCase();
@@ -337,6 +412,7 @@ function compItemBlock(a, T) {
   const lines = [];
   if (title) lines.push(`<b>${escHtml(title)}</b>`);
   if (summary) lines.push(escHtml(shorten(summary, 380)));
+  if (a.deadline) lines.push(`${T.deadline}: ${escHtml(a.deadline)}`);
   lines.push(`${T.cat}: ${escHtml(a.category)}`);
   lines.push(`<a href="${escHtml(a.url).replace(/"/g, "&quot;")}">${T.link}</a>`);
   lines.push(CHANNEL_URL);
@@ -367,6 +443,89 @@ async function loadCache(lang) {
   }
 }
 
+// Persistent open-calls list (data/open_calls.json, accumulated daily by
+// src/open_calls.py): a call announced days ago stays visible until its
+// deadline passes, or 30 days from first_seen if no deadline parses.
+// Mirror of the Python expiry rules — keep TTL in sync (30 days).
+const OPEN_CALLS_TTL_MS = 30 * 24 * 3600e3;
+const OPEN_CALLS_MAX_SHOWN = 25;
+
+async function loadOpenCalls() {
+  try {
+    const r = await fetch(`https://raw.githubusercontent.com/${GITHUB_REPO}/main/data/open_calls.json`,
+      { headers: { "User-Agent": "design-news-bot-worker" } });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (e) {
+    console.error("open calls load error:", e);
+    return null;
+  }
+}
+
+const EN_MONTHS = { january: 0, february: 1, march: 2, april: 3, may: 4, june: 5,
+  july: 6, august: 7, september: 8, october: 9, november: 10, december: 11,
+  jan: 0, feb: 1, mar: 2, apr: 3, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+const FA_GREG_MONTHS = { "ژانویه": 0, "فوریه": 1, "مارس": 2, "آوریل": 3, "مه": 4,
+  "ژوئن": 5, "ژوئیه": 6, "اوت": 7, "آگوست": 7, "سپتامبر": 8, "اکتبر": 9, "نوامبر": 10, "دسامبر": 11 };
+const JALALI_MONTHS = { "فروردین": 1, "اردیبهشت": 2, "خرداد": 3, "تیر": 4, "مرداد": 5,
+  "شهریور": 6, "مهر": 7, "آبان": 8, "آذر": 9, "دی": 10, "بهمن": 11, "اسفند": 12 };
+
+function jalaliToGregorianMs(jy, jm, jd) {
+  jy += 1595;
+  let days = -355668 + 365 * jy + Math.floor(jy / 33) * 8 + Math.floor((jy % 33 + 3) / 4) + jd;
+  days += jm < 7 ? (jm - 1) * 31 : (jm - 7) * 30 + 186;
+  let gy = 400 * Math.floor(days / 146097);
+  days %= 146097;
+  if (days > 36524) {
+    gy += 100 * Math.floor((days - 1) / 36524);
+    days = (days - 1) % 36524;
+    if (days >= 365) days += 1;
+  }
+  gy += 4 * Math.floor(days / 1461);
+  days %= 1461;
+  if (days > 365) { gy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+  let gd = days + 1;
+  const leap = (gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0;
+  const md = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  let gm = 0;
+  while (gm < 12 && gd > md[gm]) { gd -= md[gm]; gm++; }
+  return Date.UTC(gy, gm, gd);
+}
+
+// Conservative deadline parse (year required), mirror of
+// src/open_calls.py parse_deadline. Returns UTC ms at date start or null.
+function parseDeadlineMs(text) {
+  if (!text) return null;
+  const t = String(text)
+    .replace(/[۰-۹]/g, (c) => "۰۱۲۳۴۵۶۷۸۹".indexOf(c))
+    .replace(/[٠-٩]/g, (c) => "٠١٢٣٤٥٦٧٨٩".indexOf(c))
+    .replace(/\u200c/g, " ");
+  let m = t.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/);
+  if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  const low = t.toLowerCase();
+  m = low.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]{3,9})\.?\s+(\d{4})\b/);
+  if (m && m[2] in EN_MONTHS) return Date.UTC(+m[3], EN_MONTHS[m[2]], +m[1]);
+  m = low.match(/\b([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b/);
+  if (m && m[1] in EN_MONTHS) return Date.UTC(+m[3], EN_MONTHS[m[1]], +m[2]);
+  for (const name of Object.keys(FA_GREG_MONTHS)) {
+    m = t.match(new RegExp("(\\d{1,2})\\s+" + name + "\\s+(\\d{4})\\b"));
+    if (m) return Date.UTC(+m[2], FA_GREG_MONTHS[name], +m[1]);
+  }
+  for (const name of Object.keys(JALALI_MONTHS)) {
+    m = t.match(new RegExp("(\\d{1,2})\\s+" + name + "\\s+(\\d{4})\\b"));
+    if (m && +m[2] >= 1300 && +m[2] <= 1500)
+      return jalaliToGregorianMs(+m[2], JALALI_MONTHS[name], +m[1]);
+  }
+  return null;
+}
+
+function openCallExpired(a, nowMs) {
+  const deadline = parseDeadlineMs(a.deadline);
+  if (deadline !== null) return deadline < nowMs - (nowMs % 86400e3); // deadline day counts
+  const firstSeen = Date.parse(a.first_seen || "");
+  return !isNaN(firstSeen) && nowMs - firstSeen > OPEN_CALLS_TTL_MS;
+}
+
 async function sendHtml(env, chat_id, text, keyboard) {
   const payload = { chat_id, text, parse_mode: "HTML", disable_web_page_preview: true };
   if (keyboard) payload.reply_markup = keyboard;
@@ -386,29 +545,54 @@ async function sendHtml(env, chat_id, text, keyboard) {
 async function sendCompetitions(env, chatId, lang) {
   if (lang !== "en") lang = "fa";
   const T = COMP_TEXTS[lang];
-  const cache = await loadCache(lang);
-  if (!cache || !Array.isArray(cache.articles)) {
+  // Accumulated open calls first (still-open calls from previous days),
+  // merged with today's cache so a call found today shows immediately,
+  // even before data/open_calls.json is committed. Either source alone
+  // is enough; both missing means the news is not ready.
+  const [stored, cache] = await Promise.all([loadOpenCalls(), loadCache(lang)]);
+  const storedItems = stored && Array.isArray(stored[lang]) ? stored[lang] : null;
+  const cacheItems = cache && Array.isArray(cache.articles) ? cache.articles : null;
+  if (!storedItems && !cacheItems) {
     await sendHtml(env, chatId, T.unavailable, competitionsKeyboard(lang));
     return;
   }
 
-  const seen = new Set();
-  const items = cache.articles.filter((a) => {
-    if (!COMP_CATS.includes(a.category) || !a.url || seen.has(a.url)) return false;
-    seen.add(a.url);
-    return true;
-  });
+  const nowMs = Date.now();
+  const byUrl = new Map();
+  for (const a of storedItems || []) {
+    if (!a.url || byUrl.has(a.url) || openCallExpired(a, nowMs)) continue;
+    // Stored items were vetted on entry; re-check so a winners/results
+    // signal can never slip into this section.
+    if (isOpenCallItem(a)) byUrl.set(a.url, a);
+  }
+  for (const a of cacheItems || []) {
+    if (!COMP_CATS.includes(a.category) || !a.url) continue;
+    // Only actionable open calls (فراخوان/ثبت‌نام/مهلت); winners/results/misc
+    // stay in the daily digest, never in this section.
+    if (!isOpenCallItem(a) || openCallExpired(a, nowMs)) continue;
+    const prev = byUrl.get(a.url);
+    // Today's version wins (fresher text/deadline), first_seen is kept.
+    byUrl.set(a.url, prev ? { ...a, first_seen: prev.first_seen, deadline: a.deadline || prev.deadline } : a);
+  }
+  const items = [...byUrl.values()];
   if (!items.length) {
     await sendHtml(env, chatId, T.none, competitionsKeyboard(lang));
     return;
   }
 
-  const ts = (a) => (a.published ? Date.parse(a.published) || 0 : 0);
-  items.sort((x, y) => ((IMP_ORDER[x.importance] ?? 2) - (IMP_ORDER[y.importance] ?? 2)) || (ts(y) - ts(x)));
+  const ts = (a) => Date.parse(a.last_seen || a.published || "") || 0;
+  items.sort((x, y) => {
+    const dx = parseDeadlineMs(x.deadline), dy = parseDeadlineMs(y.deadline);
+    if ((dx === null) !== (dy === null)) return dx === null ? 1 : -1; // dated first
+    if (dx !== null && dx !== dy) return dx - dy;                     // soonest deadline
+    return ((IMP_ORDER[x.importance] ?? 2) - (IMP_ORDER[y.importance] ?? 2)) || (ts(y) - ts(x));
+  });
+  const shown = items.slice(0, OPEN_CALLS_MAX_SHOWN);
 
-  const date = String(cache.generated_at || "").slice(0, 10);
-  const header = `${T.head}\n<i>${items.length} ${T.items}${date ? ` · ${T.updated}: ${date}` : ""}</i>`;
-  const chunks = packBlocks([header, ...items.map((a) => compItemBlock(a, T))]);
+  const updated = [stored?.updated_at, cache?.generated_at].filter(Boolean).sort().pop() || "";
+  const date = String(updated).slice(0, 10);
+  const header = `${T.head}\n<i>${shown.length} ${T.items}${date ? ` · ${T.updated}: ${date}` : ""}</i>`;
+  const chunks = packBlocks([header, ...shown.map((a) => compItemBlock(a, T))]);
   for (let i = 0; i < chunks.length; i++) {
     await sendHtml(env, chatId, chunks[i], i === chunks.length - 1 ? competitionsKeyboard(lang) : undefined);
   }

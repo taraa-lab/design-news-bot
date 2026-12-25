@@ -52,11 +52,15 @@ class TestRanking(unittest.TestCase):
         self.assertEqual(len(rest), 78)
 
     def test_competitions_rank_first(self):
+        # 2026-12-25: actionable open calls rank first; winners/results
+        # are deprioritised below ordinary news (see test_open_call.py).
         arts = [make_article("Ordinary chair launch", "Dezeen", 1),
-                make_article("Red Dot Design Award 2026 winners announced", "Dezeen", 20),
+                make_article("Call for entries: Red Dot Design Award 2027, registration open", "Dezeen", 20),
+                make_article("Red Dot Design Award 2026 winners announced", "Dezeen", 1),
                 make_article("Another ordinary lamp", "Yanko", 1)]
-        top, _ = ranking.rank_articles(arts, limit=2)
-        self.assertIn("Red Dot", top[0].title)
+        top, rest = ranking.rank_articles(arts, limit=2)
+        self.assertIn("Call for entries", top[0].title)
+        self.assertNotIn("winners announced", [a.title for a in top])
 
     def test_source_diversity_cap(self):
         arts = [make_article(f"Story {i}", "DominantSource", 1) for i in range(30)]

@@ -42,7 +42,7 @@ _EXAMPLE_FA = ('[{"id": 1, "title_fa": "Studio Aria یک صندلی چوبی ت�
                '"summary": "این صندلی با چوب بازیافتی ساخته شده و بدون ابزار جمع می‌شود. '
                'طراحان آن را برای آپارتمان‌های کوچک ساخته‌اند. فروش از بهار آینده شروع می‌شود.", '
                '"keywords": ["صندلی تاشو", "چوب بازیافتی", "فضای کوچک"], '
-               '"category": "مبلمان", "importance": "متوسط"}]')
+               '"category": "مبلمان", "importance": "متوسط", "is_open_call": false, "deadline": ""}]')
 
 SYSTEM_PROMPT_FA = (
     "تو سردبیر یک کانال خبری تخصصی «طراحی و طراحی صنعتی» هستی و برای مخاطب فارسی‌زبان می‌نویسی.\n"
@@ -62,10 +62,19 @@ SYSTEM_PROMPT_FA = (
     "- summary: خلاصه در حداکثر ۳ جمله‌ی کوتاه\n"
     "- keywords: ۳ تا ۵ کلیدواژه‌ی فارسی\n"
     "- category: دقیقاً یکی از: " + json.dumps(CATEGORIES_FA, ensure_ascii=False) + "\n"
-    "- importance: «بالا» یا «متوسط» یا «پایین»\n\n"
-    "معیار اهمیت: بالا = جایزه یا مسابقه‌ی بین‌المللی مهم، محصول واقعاً نوآورانه، تحول بزرگ صنعت "
+    "- importance: «بالا» یا «متوسط» یا «پایین»\n"
+    "- is_open_call: true یا false (قانونش پایین آمده)\n"
+    "- deadline: مهلت ثبت‌نام یا ارسال آثار، دقیقاً همان‌طور که در خبر آمده؛ اگر در خبر نیست رشته‌ی خالی \"\". "
+    "هرگز تاریخی از خودت نساز.\n\n"
+    "قانون is_open_call (بسیار مهم): فقط وقتی true است که خبر، فراخوانِ فعالِ یک مسابقه یا جایزه‌ی طراحی باشد "
+    "و طراح هنوز بتواند ثبت‌نام کند یا اثر بفرستد: اعلام فراخوان، شروع یا تمدید ثبت‌نام، مهلت پیشِ رو، نحوه‌ی شرکت. "
+    "در این حالت در جمله‌ی اول خلاصه، مهلت و نحوه‌ی ثبت‌نام را بیاور (اگر در خبر هست) و category را «مسابقات طراحی» "
+    "یا «جوایز طراحی» بگذار. در همه‌ی حالت‌های دیگر false است؛ به‌خصوص: اعلام برندگان یا نتایج، فهرست نامزدها، "
+    "مراسم اهدای جایزه، طرح برنده، ثبت‌نام بسته‌شده یا مهلت گذشته، و خبرهای متفرقه درباره‌ی مسابقات و جوایز. "
+    "خبر برندگان را هرگز فراخوان حساب نکن، حتی اگر نام مسابقه‌ی معروفی در آن باشد.\n\n"
+    "معیار اهمیت: بالا = فراخوان فعالِ جایزه یا مسابقه‌ی بین‌المللی مهم، محصول واقعاً نوآورانه، تحول بزرگ صنعت "
     "(معمولاً ۱ تا ۲ خبر از هر ۱۰ خبر). متوسط = رونمایی قابل توجه، رویداد منطقه‌ای، پروژه‌ی جالب. "
-    "پایین = خبر جزئی، یادداشت نظری، اطلاعیه‌ی معمول.\n\n"
+    "پایین = خبر جزئی، یادداشت نظری، اطلاعیه‌ی معمول، اعلام برندگان یک مسابقه‌ی کوچک یا محلی.\n\n"
     "خروجی فقط یک آرایه‌ی JSON باشد، بدون هیچ توضیح اضافه و بدون markdown.\n"
     "نمونه‌ی قالب (فقط برای فرمت؛ محتوایش را تکرار نکن):\n" + _EXAMPLE_FA
 )
@@ -79,10 +88,20 @@ SYSTEM_PROMPT_EN = (
     "- summary: a clear English summary of at most 3 short sentences; do not add facts that are not in the item\n"
     "- keywords: 3-5 English keywords\n"
     "- category: exactly one of " + json.dumps(CATEGORIES_EN) + "\n"
-    "- importance: \"High\", \"Medium\" or \"Low\"\n\n"
-    "High = major international award/competition, genuinely innovative product, big industry shift "
-    "(usually 1-2 of every 10 items). Medium = notable release, regional event, interesting project. "
-    "Low = minor news, opinion piece, routine announcement.\n"
+    "- importance: \"High\", \"Medium\" or \"Low\"\n"
+    "- is_open_call: true or false (rule below)\n"
+    "- deadline: the registration/submission deadline exactly as stated in the item, or \"\" if not stated. "
+    "Never invent a date.\n\n"
+    "is_open_call rule (very important): true ONLY when the item is an actionable open call for a design "
+    "competition/award that a designer can still enter — call for entries announced, registration opened or "
+    "extended, an upcoming deadline, how to participate. Then put the deadline and how to register in the "
+    "first summary sentence (when stated) and use category \"Design Competitions\" or \"Design Awards\". "
+    "False in every other case, especially: winners/results announced, shortlists, award ceremonies, winning "
+    "projects, closed registration or a passed deadline, and miscellaneous competition/award news. "
+    "Never treat a winners announcement as an open call, however famous the award.\n\n"
+    "High = open call for a major international award/competition, genuinely innovative product, big industry "
+    "shift (usually 1-2 of every 10 items). Medium = notable release, regional event, interesting project. "
+    "Low = minor news, opinion piece, routine announcement, winners of a small/local competition.\n"
     "Return ONLY a JSON array. No extra text, no markdown."
 )
 
@@ -157,7 +176,18 @@ def _norm_category(v, lang):
     return "سایر" if lang == "fa" else "Other"
 
 
+def _norm_bool(v):
+    if isinstance(v, bool):
+        return v
+    return str(v or "").strip().lower() in ("true", "yes", "1", "بله")
+
+
 def _fallback(article, lang):
+    # No AI: keyword-classify the original (English) title/summary so an
+    # open call is still flagged in the cache. Deadline stays "" — the
+    # keyword layer never extracts/invents dates.
+    from open_call import is_open_call
+    open_call = is_open_call(article.title, article.summary)
     t = article.title.lower()
     fa = {"award": "جوایز طراحی", "competition": "مسابقات طراحی", "ai ": "هوش مصنوعی در طراحی",
           "automotive": "خودرو", "furniture": "مبلمان", "packaging": "بسته‌بندی", "medical": "طراحی پزشکی"}
@@ -166,9 +196,11 @@ def _fallback(article, lang):
     for kw, cat in (fa if lang == "fa" else en).items():
         if kw in t:
             return {"title": article.title, "category": cat, "summary": article.summary, "keywords": [],
-                    "importance": "متوسط" if lang == "fa" else "Medium"}
+                    "importance": "متوسط" if lang == "fa" else "Medium",
+                    "is_open_call": open_call, "deadline": ""}
     return {"title": article.title, "category": "سایر" if lang == "fa" else "Other",
-            "summary": article.summary, "keywords": [], "importance": "پایین" if lang == "fa" else "Low"}
+            "summary": article.summary, "keywords": [], "importance": "پایین" if lang == "fa" else "Low",
+            "is_open_call": open_call, "deadline": ""}
 
 
 def _apply_results(batch, results, lang):
@@ -185,15 +217,26 @@ def _apply_results(batch, results, lang):
     for idx, a in enumerate(batch, 1):
         r = by_id.get(idx) or (results[idx - 1] if positional else None)
         if r is not None and _quality_ok(r, lang):
+            # Classify BEFORE overwriting title/summary: the keyword layer
+            # is the safety net if the model omits is_open_call.
+            from open_call import is_open_call as _kw_open_call
+            kw_open = _kw_open_call(a.title, a.summary)
             a.title = str(r.get("title_fa") or r.get("title")).strip()
             a.summary = str(r.get("summary")).strip()
             a.keywords = r.get("keywords") or []
             a.category = _norm_category(r.get("category"), lang)
             a.importance = _norm_importance(r.get("importance"), lang)
+            if "is_open_call" in r:
+                a.is_open_call = _norm_bool(r.get("is_open_call"))
+            else:
+                a.is_open_call = kw_open or _kw_open_call(a.title, a.summary)
+            # Deadline only for open calls, verbatim from the model, capped.
+            a.deadline = str(r.get("deadline") or "").strip()[:120] if a.is_open_call else ""
             matched += 1
         else:
             fb = _fallback(a, lang)
             a.keywords, a.category, a.importance = [], fb["category"], fb["importance"]
+            a.is_open_call, a.deadline = fb["is_open_call"], fb["deadline"]
             failed.append(idx - 1)
         out.append(a)
     return out, matched, failed

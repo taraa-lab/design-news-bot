@@ -59,6 +59,16 @@ v2 fixes that in three places:
    `finalize` job). If AI enrichment fails for an item, the original
    title/summary are kept — an item is never sent blank.
 
+**Competitions section = open calls only.** The 🏆 مسابقات طراحی button
+shows only actionable calls — فراخوان / registration open / deadline —
+never winners, results or ceremonies (those stay in the daily digest).
+Each collect run accumulates the day's open calls into
+`data/open_calls.json` (per language, deduped by URL, capped at 50), so a
+call announced days ago stays visible until its parsed deadline passes,
+or 30 days from first seen when no deadline can be parsed. The Worker
+reads that file first and merges in today's cache, sorted by soonest
+deadline.
+
 ### What it can handle now (estimate)
 
 | | v1 (measured) | v2 (estimated) |
@@ -117,6 +127,8 @@ design-news-bot/
 │   ├── main.py                   ← v2: --mode collect | send | all
 │   ├── sheets.py                 ← Google Sheets user DB (schema unchanged)
 │   ├── cache.py                  ← data/cache_{fa,en}.json
+│   ├── open_call.py              ← open call vs winners/results classifier
+│   ├── open_calls.py             ← persistent open-calls list (data/open_calls.json)
 │   └── manual.py                 ← admin-curated news (data/manual_news.json)
 ├── scripts/
 │   └── merge_blocked.py          ← merge blocked-user lists from send shards
@@ -129,6 +141,7 @@ design-news-bot/
 ├── data/
 │   ├── sources.json              ← source list (overrides src/sources.py)
 │   ├── cache_{fa,en}.json        ← daily enriched cache (committed by the collect job)
+│   ├── open_calls.json           ← accumulated open competition/award calls (see below)
 │   └── blocked_users.json        ← v2: users who blocked the bot (auto-maintained)
 ├── reports/                      ← Generated .md files (auto-created)
 ├── logs/                         ← Run logs (auto-created)

@@ -18,9 +18,13 @@ not sent as title+link-only items. Rationale:
     ranked counts), so a drop is observable, not silent.
 
 Ranking signals, in order:
-  1. Competition / award keywords in the title (competitions are a
-     first-class feature of the bot and must survive the cap).
-  2. High-signal keywords (winner, launch, breakthrough, innovation, ...).
+  1. ACTIONABLE open calls (فراخوان / registration / deadline — see
+     open_call.py) score highest by far: the 🏆 competitions section
+     shows only those, so they must survive the cap. Generic
+     competition/award items score moderately, and winners/results/
+     ceremony items are actively deprioritised (they flooded the
+     top-40 on 2026-12-25: 13 of 14 competition items were misc).
+  2. High-signal keywords (launch, breakthrough, innovation, ...).
   3. Recency (published in the last 6h scores above 6–12h, above 12–24h).
   4. Source diversity: a greedy pass caps any single source at
      max(5, N // 5) items in the top N, so one prolific feed (e.g. a
@@ -35,8 +39,8 @@ from datetime import datetime, timezone
 DEFAULT_MAX_ENRICH = 40
 
 _COMPETITION_RE = re.compile(
-    r"award|competition|prize|winner|red dot|i ?f design|good design|"
-    r"design award|design competition|call for entries|deadline|shortlist",
+    r"award|competition|prize|red dot|i ?f design|good design|"
+    r"design award|design competition|call for entries|deadline",
     re.I,
 )
 _HIGH_SIGNAL_RE = re.compile(
@@ -67,10 +71,19 @@ def _age_hours(article) -> float | None:
 
 def score_article(article) -> float:
     """Higher = more worth enriching. Pure function of title/source/date."""
+    from open_call import open_call_scores
     title = (getattr(article, "title", "") or "")
+    summary = (getattr(article, "summary", "") or "")
     score = 0.0
-    if _COMPETITION_RE.search(title):
-        score += 30.0
+    pos, neg = open_call_scores(title, summary)
+    if pos >= 2 and pos > neg:
+        score += 60.0          # actionable open call: must survive the cap
+    elif _COMPETITION_RE.search(title):
+        score += 20.0          # generic competition/award news
+        if neg >= 6 and neg > pos:
+            score -= 25.0      # winners/results/ceremony: deprioritise
+    if "competition" in (getattr(article, "source", "") or "").lower():
+        score += 15.0          # e.g. Dezeen Competitions feed
     if _HIGH_SIGNAL_RE.search(title):
         score += 10.0
     # Longer RSS summary = more substance to summarise (capped).

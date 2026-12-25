@@ -49,6 +49,7 @@ from sender import send_to_all_users
 from sheets import SheetsDB
 from cache import save_cache, load_cache
 from manual import load_manual_articles
+from open_calls import update_open_calls
 
 
 def _env_shard():
@@ -103,6 +104,20 @@ def collect() -> dict:
     save_cache("fa", articles_fa)
     if articles_en:
         save_cache("en", articles_en)
+
+    # Accumulate actionable competition/award calls across days, so the
+    # 🏆 section still shows a call announced days ago (see open_calls.py).
+    # Runs in collect, so cache-only (skip_send) runs update it too; the
+    # collect job commits data/open_calls.json with the cache.
+    try:
+        new_calls = {"fa": articles_fa}
+        if articles_en:
+            new_calls["en"] = articles_en
+        accumulated = update_open_calls(new_calls)
+        summary["open_calls_fa"] = len(accumulated["fa"])
+        summary["open_calls_en"] = len(accumulated["en"])
+    except Exception as e:  # never fail the daily run over this list
+        logger.error("Open-calls update failed (continuing): %s", e)
 
     markdown = build_markdown(articles_fa)
     save_report(markdown, output_dir=REPORTS_DIR)
