@@ -5,3 +5,8 @@ workers_dev = true
 
 [vars]
 ADMIN_USERNAME = "widd_iran_admin"
+# Using the bot requires membership of this channel. The bot MUST be
+# an administrator of the channel or Telegram refuses getChatMember
+# (the gate then fails open — see isChannelMember in worker.js).
+# Set to "" to disable the membership gate.
+REQUIRED_CHANNEL = "@WIDD_Iran"

@@ -168,6 +168,34 @@ class TestSender(unittest.TestCase):
         self.assertIn("Red Dot", chunks[0])
         self.assertTrue(all(len(c) <= 3800 for c in chunks))
 
+    def test_channel_link_once_at_end_of_last_chunk(self):
+        # Many long items -> multi-chunk digest. The channel link must
+        # appear exactly once, as the last line of the last chunk,
+        # never between items / in earlier chunks.
+        arts = []
+        for i in range(30):
+            a = make_article(f"Product design story number {i} with a long title",
+                             "Dezeen", hours_ago=i + 1)
+            a.category = "طراحی محصول"
+            a.summary = ("خلاصه‌ی خبر طراحی محصول. " * 20).strip()
+            arts.append(a)
+        for lang in ("fa", "en"):
+            chunks = sender.build_personal_digest_chunks(arts, ["product"], lang)
+            self.assertGreater(len(chunks), 1, lang)
+            joined = "\n\n".join(chunks)
+            self.assertEqual(joined.count(sender.CHANNEL_URL), 1, lang)
+            self.assertEqual(chunks[-1].splitlines()[-1], sender.CHANNEL_URL, lang)
+            for c in chunks[:-1]:
+                self.assertNotIn(sender.CHANNEL_URL, c, lang)
+            self.assertTrue(all(len(c) <= sender.MAX_CHUNK_CHARS for c in chunks), lang)
+        # Single-item block: no channel link unless explicitly requested
+        # (broadcast manual item), then exactly once as the last line.
+        block = sender.item_block(arts[0], "fa")
+        self.assertNotIn(sender.CHANNEL_URL, block)
+        single = sender.item_block(arts[0], "fa", channel_footer=True)
+        self.assertEqual(single.count(sender.CHANNEL_URL), 1)
+        self.assertEqual(single.splitlines()[-1], sender.CHANNEL_URL)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

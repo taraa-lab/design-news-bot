@@ -65,7 +65,9 @@ def main():
             if not item:
                 log.error("manual item not found")
                 sys.exit(1)
-            return item_block(item_to_article(item, lang), lang), main_keyboard(lang)
+            # Single-item message: channel link once, as its last line.
+            return item_block(item_to_article(item, lang), lang,
+                              channel_footer=True), main_keyboard(lang)
         text = os.environ.get("BROADCAST_TEXT", "").strip()
         if not text:
             log.error("empty message")

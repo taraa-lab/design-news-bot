@@ -12,6 +12,14 @@
  *   GOOGLE_SHEET_ID
  *   GH_PAT_FOR_WORKER         (GitHub PAT with repo+workflow scope)
  *   WEBHOOK_SECRET            (random string, verified against Telegram header)
+ *
+ * Channel membership gate (Tara, 2026-12-25): using the bot requires
+ * membership of @WIDD_Iran (REQUIRED_CHANNEL var in wrangler.toml).
+ * IMPORTANT: the bot must be an ADMINISTRATOR of that channel or
+ * Telegram refuses getChatMember. On any API/network error the gate
+ * FAILS OPEN (allows the user, logs the error) so a missing channel
+ * admin can never lock everyone out; only a definitive left/kicked
+ * answer blocks. See isChannelMember below.
  */
 
 const GITHUB_REPO = "taraa-lab/design-news-bot";
@@ -91,6 +99,92 @@ function answerCallback(env, callback_id, text, alert) {
   const payload = { callback_query_id: callback_id };
   if (text) { payload.text = text; payload.show_alert = !!alert; }
   return tg(env, "answerCallbackQuery", payload);
+}
+
+// ─────────────────────────────────────────────
+// 📢 Required channel membership (@WIDD_Iran)
+// To start/use the bot, the user must be a member of the channel.
+// Gated entry points: /start, /lang, /news, /competitions,
+// comp_/compcat_ callbacks, submit_ callback and /submit.
+// NOT gated: admin approve/reject (sub_ok/sub_no), mid-onboarding
+// steps (lang_/int_/int_done — the user just passed the gate at
+// /start, re-checking could strand them), a Reply to an already
+// issued 📨 submit prompt (don't lose a submission mid-flow; the
+// entry points are gated), and /help (information only).
+// The admin account (ADMIN_USERNAME) is exempt so admin
+// auto-registration can never be blocked by the gate.
+// ─────────────────────────────────────────────
+const JOIN_TEXTS = {
+  fa: {
+    prompt: "📢 برای استفاده از ربات اخبار دیزاین، اول باید عضو کانال <b>WIDD_Iran</b> بشی.\n\nعضو شو و بعد دکمه «✅ عضو شدم، بررسی کن» رو بزن.",
+    joinBtn: "📢 عضویت در کانال WIDD_Iran",
+    checkBtn: "✅ عضو شدم، بررسی کن",
+    stillNot: "هنوز عضو کانال نیستی. اول عضو شو، بعد دوباره بررسی کن.",
+    joined: "✅ عضویتت تأیید شد!",
+  },
+  en: {
+    prompt: "📢 To use the Design News bot, you first need to join the <b>WIDD_Iran</b> channel.\n\nJoin the channel, then tap “✅ I joined, check”.",
+    joinBtn: "📢 Join the WIDD_Iran channel",
+    checkBtn: "✅ I joined, check",
+    stillNot: "You are not a channel member yet. Join first, then check again.",
+    joined: "✅ Membership confirmed!",
+  },
+};
+
+function requiredChannel(env) {
+  // Var in wrangler.toml; code default keeps deploys working if absent.
+  // Set REQUIRED_CHANNEL to "" to disable the gate entirely.
+  const v = env.REQUIRED_CHANNEL;
+  return v === undefined || v === null ? "@WIDD_Iran" : String(v).trim();
+}
+
+function requiredChannelUrl(env) {
+  const ch = requiredChannel(env);
+  return ch.startsWith("@") ? `https://t.me/${ch.slice(1)}` : CHANNEL_URL;
+}
+
+// true = joined (or gate disabled, or check impossible — see below).
+// FAIL-OPEN on API/network error: Telegram only answers getChatMember
+// reliably when the bot is an administrator of the channel; if Tara
+// hasn't added the bot as channel admin yet, every check errors
+// ("member list is inaccessible" etc.) and failing closed would lock
+// EVERYONE out. So an error allows the user and logs loudly, while a
+// definitive left/kicked/restricted-not-member answer blocks.
+async function isChannelMember(env, userId) {
+  const channel = requiredChannel(env);
+  if (!channel || !userId) return true;
+  try {
+    const res = await tg(env, "getChatMember", { chat_id: channel, user_id: userId });
+    if (!res || !res.ok || !res.result) {
+      console.error("getChatMember failed (fail-open; is the bot an admin of " +
+        channel + "?):", JSON.stringify(res));
+      return true;
+    }
+    const m = res.result;
+    if (["creator", "administrator", "member"].includes(m.status)) return true;
+    if (m.status === "restricted") return m.is_member === true;
+    return false; // left / kicked
+  } catch (e) {
+    console.error("getChatMember error (fail-open):", e);
+    return true;
+  }
+}
+
+async function sendJoinPrompt(env, chatId, lang) {
+  if (lang !== "en") lang = "fa";
+  const T = JOIN_TEXTS[lang];
+  await sendHtml(env, chatId, T.prompt, { inline_keyboard: [
+    [{ text: T.joinBtn, url: requiredChannelUrl(env) }],
+    [{ text: T.checkBtn, callback_data: `check_join_${lang}` }],
+  ] });
+}
+
+// Returns true if the user may proceed; otherwise sends the join
+// prompt (instead of the requested action) and returns false.
+async function ensureChannelMember(env, chatId, userId, lang) {
+  if (await isChannelMember(env, userId)) return true;
+  await sendJoinPrompt(env, chatId, lang);
+  return false;
 }
 
 // ─────────────────────────────────────────────
@@ -500,7 +594,8 @@ function compItemBlock(a, T) {
   if (a.deadline) lines.push(`${T.deadline}: ${escHtml(a.deadline)}`);
   lines.push(`${T.cat}: ${escHtml(a.category)}`);
   lines.push(`<a href="${escHtml(a.url).replace(/"/g, "&quot;")}">${T.link}</a>`);
-  lines.push(CHANNEL_URL);
+  // No channel link per item: it appears once, as the last line of
+  // the last chunk (see sendCompetitions).
   return lines.join("\n");
 }
 
@@ -689,7 +784,15 @@ async function sendCompetitions(env, chatId, lang, brand) {
   const updated = [stored?.updated_at, cache?.generated_at].filter(Boolean).sort().pop() || "";
   const date = String(updated).slice(0, 10);
   const header = `${T.headBrand.replace("{brand}", name)}\n<i>${shown.length} ${T.items}${date ? ` · ${T.updated}: ${date}` : ""}</i>`;
-  const chunks = packBlocks([header, ...shown.map((a) => compItemBlock(a, T))]);
+  const blocks = [header, ...shown.map((a) => compItemBlock(a, T))];
+  // Channel link exactly once, as the last line of the last chunk
+  // (above the buttons). Re-pack reserving its length if needed so
+  // the chunk limit holds and it never becomes its own message.
+  const footer = `\n${CHANNEL_URL}`;
+  let chunks = packBlocks(blocks);
+  if (chunks.length && chunks[chunks.length - 1].length + footer.length > 3800)
+    chunks = packBlocks(blocks, 3800 - footer.length);
+  if (chunks.length) chunks[chunks.length - 1] += footer;
   for (let i = 0; i < chunks.length; i++) {
     // Submenu on the last chunk: pick another brand without starting over.
     await sendHtml(env, chatId, chunks[i], i === chunks.length - 1 ? competitionsMenuKeyboard(lang) : undefined);
@@ -864,15 +967,38 @@ async function triggerPersonalNews(env, chatId, lang, interests) {
 // ─────────────────────────────────────────────
 // Update handlers
 // ─────────────────────────────────────────────
+// Normal /start onboarding: language selection (fa welcome + both
+// language buttons, as before). Reached directly by channel members
+// and via the ✅ check_join button once membership is confirmed.
+async function startOnboarding(env, chatId) {
+  await sendMessage(env, chatId, TEXTS.fa.welcome, langKeyboard());
+}
+
+// Admin auto-registration: the @ADMIN_USERNAME account presses /start
+// (or /admin, or passes check_join) once and is recorded in Sheets.
+async function maybeRegisterAdmin(env, chatId, from) {
+  if (!isAdminUser(env, from)) return;
+  try {
+    const token = await getGoogleAccessToken(env);
+    if (await registerAdmin(env, token, { chat: { id: chatId }, from }))
+      await sendHtml(env, chatId, SUBMIT_TEXTS[userLang({ from })].adminOk);
+  } catch (e) { console.error("admin registration error:", e); }
+}
+
 async function handleMessage(env, msg) {
   if (msg.chat.type && msg.chat.type !== "private") return;
   const chatId = msg.chat.id;
   const text = (msg.text || msg.caption || "").trim();
   const cmd = text.startsWith("/") ? text.split(/\s/)[0].toLowerCase() : "";
 
-  // Audience submissions: a Reply to the "📨" prompt (text/photo/…), or "/submit <text>"
+  // Audience submissions: a Reply to the "📨" prompt (text/photo/…), or "/submit <text>".
+  // The Reply itself is NOT membership-gated: the prompt was already
+  // issued through a gated entry point, and gating here could lose a
+  // submission mid-flow if the user left the channel in between.
   if (isSubmitReply(msg)) { await handleSubmission(env, msg, null); return; }
   if (cmd === "/submit") {
+    if (!isAdminUser(env, msg.from) &&
+        !(await ensureChannelMember(env, chatId, msg.from?.id, userLang(msg)))) return;
     const inline = text.slice(cmd.length).trim();
     if (inline) await handleSubmission(env, msg, inline);
     else await sendSubmitPrompt(env, chatId, userLang(msg));
@@ -880,18 +1006,16 @@ async function handleMessage(env, msg) {
   }
 
   // Admin auto-registration: the @ADMIN_USERNAME account presses /start (or /admin) once.
-  if ((cmd === "/start" || cmd === "/admin") && isAdminUser(env, msg.from)) {
-    try {
-      const token = await getGoogleAccessToken(env);
-      if (await registerAdmin(env, token, msg)) await sendHtml(env, chatId, SUBMIT_TEXTS[userLang(msg)].adminOk);
-    } catch (e) { console.error("admin registration error:", e); }
-    if (cmd === "/admin") return;
-  }
+  // The admin is exempt from the channel gate (see JOIN_TEXTS note).
+  if (cmd === "/start" || cmd === "/admin") await maybeRegisterAdmin(env, chatId, msg.from);
+  if (cmd === "/admin") return;
 
   if (!cmd) return;   // ordinary chatter: nothing to do (and no Sheets calls)
 
   if (cmd === "/start" || cmd === "/lang") {
-    await sendMessage(env, chatId, TEXTS.fa.welcome, langKeyboard());
+    if (!isAdminUser(env, msg.from) &&
+        !(await ensureChannelMember(env, chatId, msg.from?.id, userLang(msg)))) return;
+    await startOnboarding(env, chatId);
     return;
   }
 
@@ -900,6 +1024,9 @@ async function handleMessage(env, msg) {
   const lang = user?.lang || "fa";
 
   if (cmd === "/news") {
+    // Existing users are gated too: leaving the channel ends access.
+    if (!isAdminUser(env, msg.from) &&
+        !(await ensureChannelMember(env, chatId, msg.from?.id, lang))) return;
     if (!user || !user.interests) {
       await sendMessage(env, chatId, TEXTS[lang].not_reg);
       return;
@@ -910,6 +1037,8 @@ async function handleMessage(env, msg) {
   }
 
   if (cmd === "/competitions") {
+    if (!isAdminUser(env, msg.from) &&
+        !(await ensureChannelMember(env, chatId, msg.from?.id, lang))) return;
     await sendCompetitionsMenu(env, chatId, lang);
     return;
   }
@@ -926,7 +1055,24 @@ async function handleCallback(env, cq) {
   const data = cq.data;
   const name = cq.from.first_name || cq.from.username || "Unknown";
 
+  // Admin approve/reject is never membership-gated.
   if (data === "sub_ok" || data === "sub_no") { await handleSubmissionDecision(env, cq, data === "sub_ok"); return; }
+
+  // ✅ عضو شدم، بررسی کن — re-check channel membership; on success go
+  // straight into the normal /start onboarding. On failure just alert:
+  // the join prompt above still has both buttons, so no duplicate
+  // prompt messages pile up however often the user taps.
+  if (data.startsWith("check_join_")) {
+    const lang = data.split("_")[2] === "en" ? "en" : "fa";
+    if (isAdminUser(env, cq.from) || await isChannelMember(env, cq.from.id)) {
+      await answerCallback(env, cq.id, JOIN_TEXTS[lang].joined);
+      await maybeRegisterAdmin(env, chatId, cq.from);
+      await startOnboarding(env, chatId);
+    } else {
+      await answerCallback(env, cq.id, JOIN_TEXTS[lang].stillNot, true);
+    }
+    return;
+  }
 
   await answerCallback(env, cq.id);
   if (data === "noop") return;
@@ -934,20 +1080,34 @@ async function handleCallback(env, cq) {
   // Competitions tab: language is encoded in the button, so no Sheets lookup is needed.
   // comp_{lang} opens the brand submenu; compcat_{lang}_{brand} lists
   // only that brand's open calls (other = none of the four brands).
+  // Both are membership-gated, like /competitions.
   if (data.startsWith("compcat_")) {
     const [, langPart, brand] = data.split("_");
-    await sendCompetitions(env, chatId, langPart === "en" ? "en" : "fa", brand);
+    const lang = langPart === "en" ? "en" : "fa";
+    if (!isAdminUser(env, cq.from) &&
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+    await sendCompetitions(env, chatId, lang, brand);
     return;
   }
   if (data.startsWith("comp_")) {
-    await sendCompetitionsMenu(env, chatId, data.split("_")[1] === "en" ? "en" : "fa");
+    const lang = data.split("_")[1] === "en" ? "en" : "fa";
+    if (!isAdminUser(env, cq.from) &&
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+    await sendCompetitionsMenu(env, chatId, lang);
     return;
   }
 
   if (data.startsWith("submit_")) {
-    await sendSubmitPrompt(env, chatId, data.split("_")[1] === "en" ? "en" : "fa");
+    const lang = data.split("_")[1] === "en" ? "en" : "fa";
+    if (!isAdminUser(env, cq.from) &&
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+    await sendSubmitPrompt(env, chatId, lang);
     return;
   }
+
+  // lang_/int_/int_done below are mid-onboarding steps and are NOT
+  // re-gated: the user passed the membership check at /start moments
+  // earlier, and re-checking could strand them halfway through.
 
   const token = await getGoogleAccessToken(env);
 

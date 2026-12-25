@@ -209,8 +209,18 @@ no AI keys.
 ### Step 3 — Get Telegram Credentials
 
 1. Open Telegram → `@BotFather` → `/newbot` → copy the token.
-2. Add the bot as admin to your channel (e.g. `@WIDD_Iran`) if you want
-   channel posts; for personal digests users just `/start` the bot.
+2. **Add the bot as an administrator of the `@WIDD_Iran` channel.**
+   Using the bot requires channel membership (`REQUIRED_CHANNEL` in
+   `worker/wrangler.toml`, default `@WIDD_Iran`): `/start`, `/news`,
+   `/competitions` and news submissions first check membership via
+   Telegram `getChatMember`, and non-members get a join prompt with a
+   «✅ عضو شدم، بررسی کن» button. Telegram only answers that check
+   reliably when the bot is a channel admin — admin permissions can
+   be minimal, the bot does not need to post. If the check errors
+   (e.g. bot not yet channel admin), the gate **fails open** and lets
+   the user through, so nobody is locked out; only a definitive
+   left/kicked answer blocks. Note the daily digest (Python sender)
+   does not re-check membership for already-registered users.
 
 ### Step 4 — Google Sheet
 

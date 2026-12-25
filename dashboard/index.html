@@ -171,7 +171,8 @@ function mdToTelegramHtml(text) {
 function isBalanced(html) { const st = []; const re = /<(\/?)(b|i|a|blockquote)(?:\s[^>]*)?>/g; let m;
   while ((m = re.exec(html))) { if (!m[1]) st.push(m[2]); else if (st.pop() !== m[2]) return false; } return st.length === 0; }
 
-/* ───────── item layout preview (mirrors src/sender.py item_block) ───────── */
+/* ── item layout preview (single manual item: mirrors broadcast.py
+      item_block(channel_footer=True) — channel link once, last line) ── */
 function hashtag(cat) { const t = String(cat || "").replace(/[^\p{L}\p{N}_]+/gu, "_").replace(/^_+|_+$/g, ""); return t ? "#" + t : ""; }
 function itemPreviewHtml(it) {
   const L = [];

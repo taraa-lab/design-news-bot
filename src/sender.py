@@ -6,7 +6,11 @@ Layout per news item:
     <blockquote>خلاصه (حداکثر ~۳ خط)</blockquote>
     🏷 #دسته_بندی  📰 منبع
     🔗 لینک خبر                (hyperlink)
-    https://t.me/WIDD_Iran
+
+The channel link https://t.me/WIDD_Iran appears exactly ONCE per
+digest, as the last line of the last chunk (Tara, 2026-12-25) — not
+after every item. A single-item broadcast keeps it once at the end
+(item_block(channel_footer=True)).
 
 Messages are split on item boundaries only (never inside a tag).
 """
@@ -114,7 +118,10 @@ def _filter_for_user(articles: list, interests: list) -> list:
     return out
 
 
-def item_block(a, lang: str) -> str:
+def item_block(a, lang: str, channel_footer: bool = False) -> str:
+    """One news item. The channel link is NOT part of the item (it goes
+    once at the end of the whole digest); channel_footer=True is only
+    for single-item messages (broadcast manual item)."""
     link_word = "لینک خبر" if lang == "fa" else "Read more"
     title, summary = (a.title or "").strip(), (a.summary or "").strip()
     if summary == title:
@@ -134,18 +141,19 @@ def item_block(a, lang: str) -> str:
     if meta:
         lines.append("   ".join(meta))
     lines.append(f'<a href="{html.escape(a.url, quote=True)}">🔗 {link_word}</a>')
-    lines.append(CHANNEL_URL)
+    if channel_footer:
+        lines.append(CHANNEL_URL)
     return "\n".join(lines)
 
 
 _item_block = item_block   # backward-compatible name
 
 
-def _pack(blocks: list) -> list:
+def _pack(blocks: list, max_chars: int = MAX_CHUNK_CHARS) -> list:
     chunks, cur = [], ""
     for b in blocks:
-        b = b[:MAX_CHUNK_CHARS]
-        if cur and len(cur) + 2 + len(b) > MAX_CHUNK_CHARS:
+        b = b[:max_chars]
+        if cur and len(cur) + 2 + len(b) > max_chars:
             chunks.append(cur)
             cur = b
         else:
@@ -153,6 +161,7 @@ def _pack(blocks: list) -> list:
     if cur:
         chunks.append(cur)
     return chunks
+
 
 
 def build_personal_digest_chunks(articles: list, interests: list, lang: str) -> list:
@@ -179,7 +188,16 @@ def build_personal_digest_chunks(articles: list, interests: list, lang: str) -> 
             blocks.append(f"<b>{labels.get(imp, _esc(imp))}</b>\n\n{item_block(a, lang)}")
         else:
             blocks.append(f"{ITEM_SEP}\n{item_block(a, lang)}")
-    return _pack(blocks)
+    # Channel link exactly once, as the last line of the last chunk.
+    # If that chunk has no room for it, re-pack reserving its length
+    # so the size limit holds and it never becomes its own message.
+    footer = f"\n{CHANNEL_URL}"
+    chunks = _pack(blocks)
+    if chunks and len(chunks[-1]) + len(footer) > MAX_CHUNK_CHARS:
+        chunks = _pack(blocks, MAX_CHUNK_CHARS - len(footer))
+    if chunks:
+        chunks[-1] += footer
+    return chunks
 
 
 def build_personal_digest(articles: list, interests: list, lang: str) -> str:
