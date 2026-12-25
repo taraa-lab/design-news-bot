@@ -105,6 +105,110 @@ def is_open_call(title: str, summary: str = "") -> bool:
     return pos >= MIN_POSITIVE and pos > neg
 
 
+# ─────────────────────────────────────────────
+# Brand detection for the competitions submenu (Tara, 2026-12-25):
+# 🏆 مسابقات طراحی → [IDA] [A' Award] [iF] [Red Dot] [سایر مسابقات].
+# Each brand button shows ONLY that award's open calls; سایر = none of
+# the four. worker/worker.js detectBrand() is the mirror — KEEP IN SYNC.
+#
+# False-positive guards (deliberate):
+#   * Bare "IDA" / "iF" match case-SENSITIVELY (uppercase IDA, camel iF)
+#     and need design/award context nearby — "Florida" never matches
+#     IDA, the English word "if" never matches iF, a person named Ida
+#     does not match either.
+#   * Generic "a design award" does NOT match A' Design Award; the
+#     apostrophe form, the domain, or "A Design Award <year>" is needed.
+#   * Persian «جایزه بین‌المللی طراحی» alone does NOT match IDA (any
+#     international award could be described that way).
+#   * Persian «نقطه قرمز» needs award/design context; «رد دات» is enough.
+# Field priority: title first, then url/source, then summary — so a
+# call about one brand that merely mentions another in its summary is
+# filed under the brand in its title.
+# ─────────────────────────────────────────────
+BRANDS = ("ida", "aaward", "if", "reddot")
+
+_BRAND_PATTERNS = {
+    # (normalized-lowercase patterns, original-case patterns)
+    "ida": (
+        [r"international design awards",
+         r"idesignawards\.com",
+         r"\bida design awards?\b",
+         r"آی دی ای"],  # آی‌دی‌ای after ZWNJ normalization
+        [r"\bIDA\b[^.]{0,40}(design|award|جایزه|طراحی)",
+         r"(design|award|جایزه|طراحی)[^.]{0,40}\bIDA\b"],
+    ),
+    "aaward": (
+        [r"a' design award",
+         r"adesignaward\.com",
+         r"\ba design award (?:19|20)\d\d\b",
+         r"ای دیزاین"],  # distinctive transliteration of A' Design
+        [],
+    ),
+    "if": (
+        [r"ifdesign\.com",
+         r"آی اف"],  # distinctive transliteration of iF
+        [r"\biF (?:DESIGN|Design)\b",
+         r"\biF\b[^.]{0,40}(design|award|جایزه|طراحی)",
+         r"(design|award|جایزه|طراحی)[^.]{0,40}\biF\b"],
+    ),
+    "reddot": (
+        [r"\bred[ -]?dot\b",
+         r"reddot\.org|red-dot\.org",
+         r"رد دات",
+         r"نقطه قرمز[^.]{0,40}(جایزه|طراحی|دیزاین|award|design)",
+         r"(جایزه|طراحی|دیزاین|award|design)[^.]{0,40}نقطه قرمز"],
+        [],
+    ),
+}
+_BRAND_RX = {
+    brand: ([re.compile(p) for p in lower], [re.compile(p) for p in orig])
+    for brand, (lower, orig) in _BRAND_PATTERNS.items()
+}
+
+
+def _brand_normalize(text: str) -> str:
+    """Lowercase + ZWNJ/Arabic-letter normalization + curly apostrophes."""
+    t = _normalize(text)
+    return t.replace("\u2019", "'").replace("\u2018", "'").replace("\u00b4", "'")
+
+
+def _field_brand(text: str):
+    if not text:
+        return None
+    lower = _brand_normalize(text)
+    orig = text.replace("\u200c", " ")
+    for brand in BRANDS:
+        lower_rx, orig_rx = _BRAND_RX[brand]
+        if any(rx.search(lower) for rx in lower_rx):
+            return brand
+        if any(rx.search(orig) for rx in orig_rx):
+            return brand
+    return None
+
+
+def detect_brand(article):
+    """
+    Which submenu brand an item belongs to:
+    "ida" | "aaward" | "if" | "reddot" | None (سایر مسابقات).
+    Accepts a cache dict, an Article-like object, or a plain title str.
+    """
+    if isinstance(article, str):
+        fields = [article]
+    elif isinstance(article, dict):
+        fields = [article.get("title") or "",
+                  f"{article.get('url') or ''} {article.get('source') or ''}",
+                  article.get("summary") or ""]
+    else:
+        fields = [getattr(article, "title", "") or "",
+                  f"{getattr(article, 'url', '') or ''} {getattr(article, 'source', '') or ''}",
+                  getattr(article, "summary", "") or ""]
+    for text in fields:
+        brand = _field_brand(text)
+        if brand:
+            return brand
+    return None
+
+
 def is_open_call_item(article) -> bool:
     """
     Verdict for a cache article (dict or Article-like object).

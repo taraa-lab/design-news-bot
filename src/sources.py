@@ -100,6 +100,10 @@ SCRAPE_SOURCES = [
 # keep the two in sync). Note the call-for-entries queries and the absence
 # of a "winners" query: the competitions section is for actionable open
 # calls only, so we actively search for فراخوان/registration/deadline news.
+# The four brand queries (IDA / A' / iF / Red Dot submenu, 2026-12-25)
+# use when:7d: these awards announce a call rarely, a 2d window would
+# usually miss it, and collector._lookback_hours_for_query honours the
+# wider window while dedupe + data/open_calls.json absorb repeats.
 GOOGLE_NEWS_QUERIES = [
     "industrial design when:2d",
     "product design award when:2d",
@@ -108,6 +112,10 @@ GOOGLE_NEWS_QUERIES = [
     '"call for submissions" industrial design when:2d',
     '"entries open" design competition when:2d',
     "design award registration deadline when:2d",
+    '"International Design Awards" "call for entries" when:7d',
+    "\"A' Design Award\" \"call for entries\" when:7d",
+    '"iF DESIGN AWARD" registration when:7d',
+    '"Red Dot Design Award" registration deadline when:7d',
     '"jewelry design" when:2d',
     '"automotive design" concept when:2d',
     '"furniture design" award when:2d',

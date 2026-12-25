@@ -1,6 +1,8 @@
 """
 collector.py — Fetch articles from RSS feeds and scraped pages, in PARALLEL.
-Returns only articles published in the last 24 hours.
+Returns only articles published in the last 24 hours, except Google News
+queries with an explicit wider window (when:7d brand call queries for
+IDA / A' / iF / Red Dot — see sources.py), which keep that many days.
 """
 
 import feedparser
@@ -65,10 +67,10 @@ class Article:
         )
 
 
-def _is_recent(dt: Optional[datetime]) -> bool:
+def _is_recent(dt: Optional[datetime], lookback_hours: int = LOOKBACK_HOURS) -> bool:
     if dt is None:
         return True
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=LOOKBACK_HOURS)
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=lookback_hours)
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
     return dt >= cutoff
@@ -85,7 +87,23 @@ def _parse_date(entry) -> Optional[datetime]:
     return None
 
 
-def fetch_rss(source: dict) -> list[Article]:
+def _lookback_hours_for_query(query: str) -> int:
+    """
+    Google News when:Nd window -> collector lookback. The default
+    when:2d queries keep the historical 24h lookback (unchanged
+    behaviour); only an explicitly wider window (when:7d brand call
+    queries — IDA/A'/iF/Red Dot announce rarely, and dedupe +
+    open_calls accumulation absorb repeats) extends it. Without this,
+    when:7d results older than 24h would be dropped here anyway.
+    """
+    import re
+    m = re.search(r"when:(\d+)d\b", query or "")
+    if m and int(m.group(1)) > 2:
+        return int(m.group(1)) * 24
+    return LOOKBACK_HOURS
+
+
+def fetch_rss(source: dict, lookback_hours: int = LOOKBACK_HOURS) -> list[Article]:
     articles = []
     try:
         feed = feedparser.parse(source["url"])
@@ -93,7 +111,7 @@ def fetch_rss(source: dict) -> list[Article]:
             return []
         for entry in feed.entries:
             published = _parse_date(entry)
-            if not _is_recent(published):
+            if not _is_recent(published, lookback_hours):
                 continue
             summary = ""
             for attr in ("summary", "description", "content"):
@@ -164,7 +182,7 @@ def fetch_scraped(source: dict) -> list[Article]:
 def fetch_google_news(query: str) -> list[Article]:
     url = GOOGLE_NEWS_BASE.format(query=urllib.parse.quote(query))
     source = {"name": f"Google News: {query}", "url": url}
-    return fetch_rss(source)
+    return fetch_rss(source, lookback_hours=_lookback_hours_for_query(query))
 
 
 def collect_all() -> list[Article]:

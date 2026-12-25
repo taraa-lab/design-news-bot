@@ -112,6 +112,11 @@ const COMP_TEXTS = {
     link: "لینک خبر و ثبت‌نام",
     none: "فعلاً فراخوان فعالی برای ثبت‌نام در مسابقات و جوایز طراحی نیست. هر روز سر بزن؛ به‌محض انتشار فراخوان جدید همین‌جا می‌بینی‌اش.",
     unavailable: "اخبار هنوز آماده نیست. چند دقیقه‌ی دیگر دوباره امتحان کن.",
+    menu: "🏆 <b>فراخوان‌های فعال مسابقات و جوایز طراحی</b>\nکدوم رو می‌خوای ببینی؟",
+    otherBtn: "سایر مسابقات",
+    otherName: "سایر مسابقات",
+    headBrand: "🏆 <b>فراخوان‌های فعال {brand}</b>",
+    noneBrand: "فعلاً فراخوان فعالی برای {brand} نیست. هر روز سر بزن؛ به‌محض انتشار فراخوان جدید همین‌جا می‌بینی‌اش.",
   },
   en: {
     btn: "🏆 Design Competitions",
@@ -123,6 +128,11 @@ const COMP_TEXTS = {
     link: "Details &amp; registration",
     none: "No open design competition or award calls right now. Check back daily — new calls for entries will appear here as soon as they are announced.",
     unavailable: "The news is not ready yet. Please try again in a few minutes.",
+    menu: "🏆 <b>Open design competition &amp; award calls</b>\nWhich one do you want to see?",
+    otherBtn: "Other competitions",
+    otherName: "other competitions",
+    headBrand: "🏆 <b>Open {brand} calls</b>",
+    noneBrand: "No open {brand} calls right now. Check back daily — new calls for entries will appear here as soon as they are announced.",
   },
 };
 
@@ -197,6 +207,68 @@ function isOpenCallItem(a) {
   if (neg >= 6 && neg > pos) return false;   // clear winners/results: veto
   if (a.is_open_call === true) return true;  // AI flag from new caches
   return pos >= 2 && pos > neg;              // keyword fallback (old caches)
+}
+
+// ─────────────────────────────────────────────
+// Brand detection for the competitions submenu (Tara, 2026-12-25):
+// 🏆 مسابقات طراحی → [IDA] [A' Award] [iF] [Red Dot] [سایر مسابقات].
+// Each brand button shows ONLY that award's open calls; سایر = none of
+// the four. Mirror of src/open_call.py detect_brand — KEEP IN SYNC.
+// Guards: bare IDA/iF are case-sensitive + need design/award context
+// ("Florida" ≠ IDA, English "if" ≠ iF); generic "a design award" ≠
+// A' Design Award; «جایزه بین‌المللی طراحی» alone ≠ IDA; «نقطه قرمز»
+// needs award/design context. Field priority: title, url/source, summary.
+// ─────────────────────────────────────────────
+const COMP_BRANDS = [
+  { key: "ida",    btn: "IDA",       name: "IDA" },
+  { key: "aaward", btn: "A' Award",  name: "A' Design Award" },
+  { key: "if",     btn: "iF",        name: "iF Design Award" },
+  { key: "reddot", btn: "Red Dot",   name: "Red Dot" },
+];
+const BRAND_PATTERNS = {
+  ida: [
+    [/international design awards/, /idesignawards\.com/, /\bida design awards?\b/, /آی دی ای/],
+    [/\bIDA\b[^.]{0,40}(design|award|جایزه|طراحی)/, /(design|award|جایزه|طراحی)[^.]{0,40}\bIDA\b/],
+  ],
+  aaward: [
+    [/a' design award/, /adesignaward\.com/, /\ba design award (?:19|20)\d\d\b/, /ای دیزاین/],
+    [],
+  ],
+  if: [
+    [/ifdesign\.com/, /آی اف/],
+    [/\biF (?:DESIGN|Design)\b/, /\biF\b[^.]{0,40}(design|award|جایزه|طراحی)/, /(design|award|جایزه|طراحی)[^.]{0,40}\biF\b/],
+  ],
+  reddot: [
+    [/\bred[ -]?dot\b/, /reddot\.org|red-dot\.org/, /رد دات/,
+     /نقطه قرمز[^.]{0,40}(جایزه|طراحی|دیزاین|award|design)/,
+     /(جایزه|طراحی|دیزاین|award|design)[^.]{0,40}نقطه قرمز/],
+    [],
+  ],
+};
+
+function fieldBrand(text) {
+  if (!text) return null;
+  const lower = normalizeFa(text).replace(/[\u2019\u2018\u00b4]/g, "'");
+  const orig = String(text).replace(/\u200c/g, " ");
+  for (const { key } of COMP_BRANDS) {
+    const [lowerRx, origRx] = BRAND_PATTERNS[key];
+    if (lowerRx.some((rx) => rx.test(lower))) return key;
+    if (origRx.some((rx) => rx.test(orig))) return key;
+  }
+  return null;
+}
+
+function detectBrand(a) {
+  for (const text of [a.title || "", `${a.url || ""} ${a.source || ""}`, a.summary || ""]) {
+    const brand = fieldBrand(text);
+    if (brand) return brand;
+  }
+  return null;
+}
+
+function brandName(lang, brand) {
+  if (brand === "other") return COMP_TEXTS[lang].otherName;
+  return (COMP_BRANDS.find((b) => b.key === brand) || {}).name || brand;
 }
 
 TEXTS.fa.saved2 = "از فردا هر روز ساعت ۸ صبح اخبار مرتبط با علاقه‌مندی‌هات می‌رسه.\n\n🏆 مسابقات طراحی — دکمه‌ی زیر یا /competitions\n/news — اخبار همین الان\n/start — تغییر تنظیمات\n/help — راهنما";
@@ -393,6 +465,19 @@ function competitionsKeyboard(lang) {
   ] };
 }
 
+// Competitions submenu: one button per award brand + سایر مسابقات
+// (open calls belonging to none of the four). 📨 ارسال خبر stays
+// reachable. Callback data stays far below Telegram's 64-byte limit.
+function competitionsMenuKeyboard(lang) {
+  const btn = (b) => ({ text: b.btn, callback_data: `compcat_${lang}_${b.key}` });
+  return { inline_keyboard: [
+    [btn(COMP_BRANDS[0]), btn(COMP_BRANDS[1])],          // IDA | A' Award
+    [btn(COMP_BRANDS[2]), btn(COMP_BRANDS[3])],          // iF | Red Dot
+    [{ text: COMP_TEXTS[lang].otherBtn, callback_data: `compcat_${lang}_other` }],
+    [{ text: SUBMIT_TEXTS[lang].btn, callback_data: `submit_${lang}` }],
+  ] };
+}
+
 function escHtml(s) {
   return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
@@ -542,9 +627,18 @@ async function sendHtml(env, chat_id, text, keyboard) {
   }
 }
 
-async function sendCompetitions(env, chatId, lang) {
+async function sendCompetitionsMenu(env, chatId, lang) {
   if (lang !== "en") lang = "fa";
+  await sendHtml(env, chatId, COMP_TEXTS[lang].menu, competitionsMenuKeyboard(lang));
+}
+
+// brand: "ida" | "aaward" | "if" | "reddot" | "other" (none of the four).
+// Only that brand's actionable open calls are sent.
+async function sendCompetitions(env, chatId, lang, brand) {
+  if (lang !== "en") lang = "fa";
+  if (![...COMP_BRANDS.map((b) => b.key), "other"].includes(brand)) brand = "other";
   const T = COMP_TEXTS[lang];
+  const name = brandName(lang, brand);
   // Accumulated open calls first (still-open calls from previous days),
   // merged with today's cache so a call found today shows immediately,
   // even before data/open_calls.json is committed. Either source alone
@@ -553,7 +647,7 @@ async function sendCompetitions(env, chatId, lang) {
   const storedItems = stored && Array.isArray(stored[lang]) ? stored[lang] : null;
   const cacheItems = cache && Array.isArray(cache.articles) ? cache.articles : null;
   if (!storedItems && !cacheItems) {
-    await sendHtml(env, chatId, T.unavailable, competitionsKeyboard(lang));
+    await sendHtml(env, chatId, T.unavailable, competitionsMenuKeyboard(lang));
     return;
   }
 
@@ -574,9 +668,12 @@ async function sendCompetitions(env, chatId, lang) {
     // Today's version wins (fresher text/deadline), first_seen is kept.
     byUrl.set(a.url, prev ? { ...a, first_seen: prev.first_seen, deadline: a.deadline || prev.deadline } : a);
   }
-  const items = [...byUrl.values()];
+  const items = [...byUrl.values()].filter((a) => {
+    const b = detectBrand(a);
+    return brand === "other" ? b === null : b === brand;
+  });
   if (!items.length) {
-    await sendHtml(env, chatId, T.none, competitionsKeyboard(lang));
+    await sendHtml(env, chatId, T.noneBrand.replace("{brand}", name), competitionsMenuKeyboard(lang));
     return;
   }
 
@@ -591,10 +688,11 @@ async function sendCompetitions(env, chatId, lang) {
 
   const updated = [stored?.updated_at, cache?.generated_at].filter(Boolean).sort().pop() || "";
   const date = String(updated).slice(0, 10);
-  const header = `${T.head}\n<i>${shown.length} ${T.items}${date ? ` · ${T.updated}: ${date}` : ""}</i>`;
+  const header = `${T.headBrand.replace("{brand}", name)}\n<i>${shown.length} ${T.items}${date ? ` · ${T.updated}: ${date}` : ""}</i>`;
   const chunks = packBlocks([header, ...shown.map((a) => compItemBlock(a, T))]);
   for (let i = 0; i < chunks.length; i++) {
-    await sendHtml(env, chatId, chunks[i], i === chunks.length - 1 ? competitionsKeyboard(lang) : undefined);
+    // Submenu on the last chunk: pick another brand without starting over.
+    await sendHtml(env, chatId, chunks[i], i === chunks.length - 1 ? competitionsMenuKeyboard(lang) : undefined);
   }
 }
 
@@ -812,7 +910,7 @@ async function handleMessage(env, msg) {
   }
 
   if (cmd === "/competitions") {
-    await sendCompetitions(env, chatId, lang);
+    await sendCompetitionsMenu(env, chatId, lang);
     return;
   }
 
@@ -834,8 +932,15 @@ async function handleCallback(env, cq) {
   if (data === "noop") return;
 
   // Competitions tab: language is encoded in the button, so no Sheets lookup is needed.
-  if (data.startsWith("comp")) {
-    await sendCompetitions(env, chatId, data.split("_")[1] === "en" ? "en" : "fa");
+  // comp_{lang} opens the brand submenu; compcat_{lang}_{brand} lists
+  // only that brand's open calls (other = none of the four brands).
+  if (data.startsWith("compcat_")) {
+    const [, langPart, brand] = data.split("_");
+    await sendCompetitions(env, chatId, langPart === "en" ? "en" : "fa", brand);
+    return;
+  }
+  if (data.startsWith("comp_")) {
+    await sendCompetitionsMenu(env, chatId, data.split("_")[1] === "en" ? "en" : "fa");
     return;
   }
 

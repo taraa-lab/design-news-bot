@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("TELEGRAM_BOT_TOKEN", "dummy-token")
 
 from collector import Article  # noqa: E402
-from open_call import is_open_call, is_open_call_item, open_call_scores  # noqa: E402
+from open_call import detect_brand, is_open_call, is_open_call_item, open_call_scores  # noqa: E402
 from open_calls import merge_open_calls, parse_deadline, MAX_PER_LANG, TTL_DAYS  # noqa: E402
 import ranking  # noqa: E402
 import summarizer  # noqa: E402
@@ -117,6 +117,13 @@ class TestRanking(unittest.TestCase):
         self.assertGreater(ranking.score_article(call), ranking.score_article(ordinary))
         self.assertGreater(ranking.score_article(ordinary), ranking.score_article(winners))
 
+    def test_brand_open_call_boost(self):
+        # Brand calls (IDA/A'/iF/Red Dot submenu) must not be crowded
+        # out of the top-40 by generic open calls.
+        brand = self._art("Call for entries: Red Dot Design Award 2027, registration open")
+        generic = self._art("Call for entries: Some Design Award 2027, registration open")
+        self.assertGreater(ranking.score_article(brand), ranking.score_article(generic))
+
     def test_competitions_feed_source_bonus(self):
         a = self._art("A new design competition for students", source="Dezeen Competitions")
         b = self._art("A new design competition for students", source="Dezeen")
@@ -185,6 +192,67 @@ class TestSummarizerFields(unittest.TestCase):
         c = Article.from_dict(old)  # pre-2026-12-25 cache: no new fields
         self.assertFalse(c.is_open_call)
         self.assertEqual(c.deadline, "")
+
+
+class TestBrandDetection(unittest.TestCase):
+    """Competitions submenu: IDA / A' Award / iF / Red Dot / سایر."""
+
+    def test_ida(self):
+        self.assertEqual(detect_brand("International Design Awards 2027 call for entries"), "ida")
+        self.assertEqual(detect_brand("IDA 2027 design awards registration open"), "ida")
+        self.assertEqual(detect_brand({"title": "فراخوان طراحی محصول",
+                                       "url": "https://idesignawards.com/enter",
+                                       "source": "x", "summary": ""}), "ida")
+        self.assertEqual(detect_brand("فراخوان جایزه آی‌دی‌ای آغاز شد"), "ida")
+
+    def test_aaward(self):
+        self.assertEqual(detect_brand("A' Design Award 2027 call for entries"), "aaward")
+        self.assertEqual(detect_brand("A’ Design Award entries open"), "aaward")  # curly '
+        self.assertEqual(detect_brand("A Design Award 2027 registration open"), "aaward")
+        self.assertEqual(detect_brand({"title": "فراخوان طراحی",
+                                       "url": "https://adesignaward.com/x",
+                                       "source": "x", "summary": ""}), "aaward")
+        self.assertEqual(detect_brand("فراخوان ای دیزاین آغاز شد"), "aaward")
+
+    def test_if(self):
+        self.assertEqual(detect_brand("iF DESIGN AWARD 2027 registration open"), "if")
+        self.assertEqual(detect_brand("Call for entries: iF Design Award"), "if")
+        self.assertEqual(detect_brand({"title": "فراخوان طراحی",
+                                       "url": "https://ifdesign.com/en/award",
+                                       "source": "x", "summary": ""}), "if")
+        self.assertEqual(detect_brand("ثبت‌نام جایزه آی‌اف آغاز شد"), "if")
+
+    def test_reddot(self):
+        self.assertEqual(detect_brand("Red Dot Design Award 2027 registration deadline"), "reddot")
+        self.assertEqual(detect_brand({"title": "فراخوان طراحی",
+                                       "url": "https://www.red-dot.org/award",
+                                       "source": "x", "summary": ""}), "reddot")
+        self.assertEqual(detect_brand("فراخوان رد دات آغاز شد"), "reddot")
+        self.assertEqual(detect_brand("فراخوان جایزه نقطه قرمز آغاز شد"), "reddot")
+
+    def test_false_positives_are_other(self):
+        # سایر مسابقات = none of the four brands.
+        self.assertIsNone(detect_brand("Florida design award call for entries"))  # not IDA
+        self.assertIsNone(detect_brand("Ida won a prize for her chair design"))    # a person
+        self.assertIsNone(detect_brand("جایزه بین‌المللی طراحی فراخوان داد"))     # ambiguous fa
+        self.assertIsNone(detect_brand("She won a design award yesterday"))       # generic
+        self.assertIsNone(detect_brand("If design award winners are announced, celebrate"))  # English "if"
+        self.assertIsNone(detect_brand("نقطه قرمز روی دیوار گالری دیده شد"))     # generic red dot
+        self.assertIsNone(detect_brand("فراخوان مسابقه طراحی کارت تبریک فرماندار Alaska"))
+
+    def test_title_brand_wins_over_summary_mention(self):
+        item = {"title": "فراخوان Red Dot آغاز شد", "url": "https://e.com/1",
+                "source": "Dezeen",
+                "summary": "این جایزه در کنار iF Design Award از معتبرترین جوایز طراحی است."}
+        self.assertEqual(detect_brand(item), "reddot")
+
+    def test_collector_brand_query_window(self):
+        import collector
+        self.assertEqual(collector._lookback_hours_for_query('"Red Dot" when:7d'), 7 * 24)
+        self.assertEqual(collector._lookback_hours_for_query("industrial design when:2d"),
+                         collector.LOOKBACK_HOURS)
+        self.assertEqual(collector._lookback_hours_for_query("no window"),
+                         collector.LOOKBACK_HOURS)
 
 
 def _call(url, title="فراخوان مسابقه طراحی محصول", deadline="", importance="متوسط",

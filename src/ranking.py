@@ -71,13 +71,18 @@ def _age_hours(article) -> float | None:
 
 def score_article(article) -> float:
     """Higher = more worth enriching. Pure function of title/source/date."""
-    from open_call import open_call_scores
+    from open_call import detect_brand, open_call_scores
     title = (getattr(article, "title", "") or "")
     summary = (getattr(article, "summary", "") or "")
     score = 0.0
     pos, neg = open_call_scores(title, summary)
     if pos >= 2 and pos > neg:
         score += 60.0          # actionable open call: must survive the cap
+        if detect_brand(article):
+            # IDA / A' / iF / Red Dot submenu (2026-12-25): brand calls
+            # are rare and each has its own button, so never let one be
+            # crowded out of the top-40 by generic open calls.
+            score += 25.0
     elif _COMPETITION_RE.search(title):
         score += 20.0          # generic competition/award news
         if neg >= 6 and neg > pos:
