@@ -106,7 +106,7 @@ function answerCallback(env, callback_id, text, alert) {
 // To start/use the bot, the user must be a member of the channel.
 // Gated entry points: /start, /lang, /news, /competitions,
 // comp_/compcat_ callbacks, /papers, papers_/papercat_ callbacks,
-// submit_ callback and /submit.
+// submit_ callback and /submit, menu_ callback (back to main menu).
 // NOT gated: admin approve/reject (sub_ok/sub_no), mid-onboarding
 // steps (lang_/int_/int_done — the user just passed the gate at
 // /start, re-checking could strand them), a Reply to an already
@@ -553,12 +553,33 @@ async function handleSubmission(env, msg, inlineText) {
   await sendHtml(env, chatId, delivered > 0 ? T.thanks : T.unavailable);
 }
 
+// 🏠 Back to main menu (Tara, 2026-12-27): after checking any section
+// (competitions / papers) the user should be able to return to the
+// main menu and pick another section, instead of waiting for a new
+// digest. The button is the last row of both submenu keyboards, and
+// menu_{lang} re-opens the main keyboard. Gated like comp_/papers_.
+const MENU_TEXTS = {
+  fa: {
+    btn: "🏠 منوی اصلی",
+    msg: "🏠 <b>منوی اصلی</b>\nچی می‌خوای ببینی؟",
+  },
+  en: {
+    btn: "🏠 Main menu",
+    msg: "🏠 <b>Main menu</b>\nWhat do you want to see?",
+  },
+};
+
 function competitionsKeyboard(lang) {
   return { inline_keyboard: [
     [{ text: COMP_TEXTS[lang].btn, callback_data: `comp_${lang}` }],
     [{ text: PAPERS_TEXTS[lang].btn, callback_data: `papers_${lang}` }],
     [{ text: SUBMIT_TEXTS[lang].btn, callback_data: `submit_${lang}` }],
   ] };
+}
+
+async function sendMainMenu(env, chatId, lang) {
+  if (lang !== "en") lang = "fa";
+  await sendHtml(env, chatId, MENU_TEXTS[lang].msg, competitionsKeyboard(lang));
 }
 
 // ─────────────────────────────────────────────
@@ -726,6 +747,7 @@ function papersMenuKeyboard(lang) {
      { text: PAPERS_TEXTS[lang].journalBtn, callback_data: `papercat_${lang}_journal` }],
     [{ text: PAPERS_TEXTS[lang].allBtn, callback_data: `papercat_${lang}_all` }],
     [{ text: SUBMIT_TEXTS[lang].btn, callback_data: `submit_${lang}` }],
+    [{ text: MENU_TEXTS[lang].btn, callback_data: `menu_${lang}` }],
   ] };
 }
 
@@ -806,6 +828,7 @@ function competitionsMenuKeyboard(lang) {
     [btn(COMP_BRANDS[2]), btn(COMP_BRANDS[3])],          // iF | Red Dot
     [{ text: COMP_TEXTS[lang].otherBtn, callback_data: `compcat_${lang}_other` }],
     [{ text: SUBMIT_TEXTS[lang].btn, callback_data: `submit_${lang}` }],
+    [{ text: MENU_TEXTS[lang].btn, callback_data: `menu_${lang}` }],
   ] };
 }
 
@@ -1401,6 +1424,17 @@ async function handleCallback(env, cq) {
     if (!isAdminUser(env, cq.from) &&
         !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
     await sendCompetitionsMenu(env, chatId, lang);
+    return;
+  }
+
+  // 🏠 منوی اصلی: one tap back to the main menu from any submenu or
+  // list. Membership-gated exactly like comp_/papers_ (admin exempt,
+  // fail-open on API error via ensureChannelMember).
+  if (data.startsWith("menu_")) {
+    const lang = data.split("_")[1] === "en" ? "en" : "fa";
+    if (!isAdminUser(env, cq.from) &&
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+    await sendMainMenu(env, chatId, lang);
     return;
   }
 
