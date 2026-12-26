@@ -69,6 +69,19 @@ or 30 days from first seen when no deadline can be parsed. The Worker
 reads that file first and merges in today's cache, sorted by soonest
 deadline.
 
+**Call for Papers section = open CFPs only.** The 📝 فراخوان مقالات
+button (and `/papers`) works the same way, for conferences and journals /
+special issues: only actionable calls for papers with an open submission
+window, in `data/cfp.json` (per language, deduped by URL, capped at 50,
+30-day TTL, soonest deadline first), with a کنفرانس‌ها / مجلات و
+ویژه‌نامه‌ها / همه submenu. Seeded 2026-12-27 with reputable calls only
+(DRS Learn X Design 2027, Cumulus Glasgow 2027 PhD Network, ICED27
+workshops, ICSMIDIP 2027, ASME IDETC/CIE 2027, The Design Journal
+special issue "Design Leadership"); low-credibility commercial
+conferences are deliberately excluded. The MDPI Designs special-issues
+page lists many calls with different deadlines, so it is not seeded as
+a single item — check it directly for current special issues.
+
 ### What it can handle now (estimate)
 
 | | v1 (measured) | v2 (estimated) |

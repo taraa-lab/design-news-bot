@@ -105,7 +105,8 @@ function answerCallback(env, callback_id, text, alert) {
 // 📢 Required channel membership (@WIDD_Iran)
 // To start/use the bot, the user must be a member of the channel.
 // Gated entry points: /start, /lang, /news, /competitions,
-// comp_/compcat_ callbacks, submit_ callback and /submit.
+// comp_/compcat_ callbacks, /papers, papers_/papercat_ callbacks,
+// submit_ callback and /submit.
 // NOT gated: admin approve/reject (sub_ok/sub_no), mid-onboarding
 // steps (lang_/int_/int_done — the user just passed the gate at
 // /start, re-checking could strand them), a Reply to an already
@@ -365,10 +366,10 @@ function brandName(lang, brand) {
   return (COMP_BRANDS.find((b) => b.key === brand) || {}).name || brand;
 }
 
-TEXTS.fa.saved2 = "از فردا هر روز ساعت ۸ صبح اخبار مرتبط با علاقه‌مندی‌هات می‌رسه.\n\n🏆 مسابقات طراحی — دکمه‌ی زیر یا /competitions\n/news — اخبار همین الان\n/start — تغییر تنظیمات\n/help — راهنما";
-TEXTS.en.saved2 = "From tomorrow you'll get relevant news every morning at 8AM Tehran time.\n\n🏆 Design Competitions — the button below or /competitions\n/news — Get news now\n/start — Change settings\n/help — Help";
-TEXTS.fa.help = "📚 راهنما\n/competitions — فراخوان‌های فعال مسابقات و جوایز طراحی (ثبت‌نام و مهلت)\n/news — اخبار همین الان\n/start — تغییر زبان یا علاقه‌مندی\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
-TEXTS.en.help = "📚 Help\n/competitions — Open design competition & award calls (registration & deadlines)\n/news — Get news now\n/start — Change language/interests\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
+TEXTS.fa.saved2 = "از فردا هر روز ساعت ۸ صبح اخبار مرتبط با علاقه‌مندی‌هات می‌رسه.\n\n🏆 مسابقات طراحی — دکمه‌ی زیر یا /competitions\n📝 فراخوان مقالات — دکمه‌ی زیر یا /papers\n/news — اخبار همین الان\n/start — تغییر تنظیمات\n/help — راهنما";
+TEXTS.en.saved2 = "From tomorrow you'll get relevant news every morning at 8AM Tehran time.\n\n🏆 Design Competitions — the button below or /competitions\n📝 Call for Papers — the button below or /papers\n/news — Get news now\n/start — Change settings\n/help — Help";
+TEXTS.fa.help = "📚 راهنما\n/competitions — فراخوان‌های فعال مسابقات و جوایز طراحی (ثبت‌نام و مهلت)\n/papers — فراخوان‌های فعال مقالات کنفرانس‌ها و مجلات دیزاین\n/news — اخبار همین الان\n/start — تغییر زبان یا علاقه‌مندی\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
+TEXTS.en.help = "📚 Help\n/competitions — Open design competition & award calls (registration & deadlines)\n/papers — Open design calls for papers (conferences & journals)\n/news — Get news now\n/start — Change language/interests\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
 
 // ─────────────────────────────────────────────
 // 📨 Audience submissions → admin review (@widd_iran_admin)
@@ -395,8 +396,8 @@ const SUBMIT_TEXTS = {
   },
 };
 
-TEXTS.fa.help = "📚 راهنما\n/competitions — فراخوان‌های فعال مسابقات و جوایز طراحی (ثبت‌نام و مهلت)\n/submit — ارسال خبر به تیم WIDD\n/news — اخبار همین الان\n/start — تغییر زبان یا علاقه‌مندی\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
-TEXTS.en.help = "📚 Help\n/competitions — Open design competition & award calls (registration & deadlines)\n/submit — Send news to the WIDD team\n/news — Get news now\n/start — Change language/interests\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
+TEXTS.fa.help = "📚 راهنما\n/competitions — فراخوان‌های فعال مسابقات و جوایز طراحی (ثبت‌نام و مهلت)\n/papers — فراخوان‌های فعال مقالات کنفرانس‌ها و مجلات دیزاین\n/submit — ارسال خبر به تیم WIDD\n/news — اخبار همین الان\n/start — تغییر زبان یا علاقه‌مندی\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
+TEXTS.en.help = "📚 Help\n/competitions — Open design competition & award calls (registration & deadlines)\n/papers — Open design calls for papers (conferences & journals)\n/submit — Send news to the WIDD team\n/news — Get news now\n/start — Change language/interests\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
 
 function isAdminUser(env, from) {
   const admin = String(env.ADMIN_USERNAME || "widd_iran_admin").toLowerCase();
@@ -555,8 +556,244 @@ async function handleSubmission(env, msg, inlineText) {
 function competitionsKeyboard(lang) {
   return { inline_keyboard: [
     [{ text: COMP_TEXTS[lang].btn, callback_data: `comp_${lang}` }],
+    [{ text: PAPERS_TEXTS[lang].btn, callback_data: `papers_${lang}` }],
     [{ text: SUBMIT_TEXTS[lang].btn, callback_data: `submit_${lang}` }],
   ] };
+}
+
+// ─────────────────────────────────────────────
+// 📝 Call for Papers tab (Tara, 2026-12-27): like the competitions
+// section, but for conferences + journals / special issues. Only
+// actionable CFPs — فراخوان مقاله / call for papers / submission
+// deadline — never winners, results or closed calls. Mirror of
+// src/cfp.py — KEEP THE PATTERN LISTS IN SYNC.
+// ─────────────────────────────────────────────
+const PAPERS_TEXTS = {
+  fa: {
+    btn: "📝 فراخوان مقالات",
+    head: "📝 <b>فراخوان‌های فعال مقالات دیزاین</b>",
+    items: "فراخوان فعال",
+    updated: "آخرین به‌روزرسانی",
+    cat: "🏷 دسته‌بندی",
+    deadline: "⏰ مهلت",
+    link: "لینک خبر و ارسال مقاله",
+    none: "فعلاً فراخوان مقاله‌ی فعالی برای کنفرانس‌ها و مجلات دیزاین نیست. هر روز سر بزن؛ به‌محض انتشار فراخوان جدید همین‌جا می‌بینی‌اش.",
+    unavailable: "اخبار هنوز آماده نیست. چند دقیقه‌ی دیگر دوباره امتحان کن.",
+    menu: "📝 <b>فراخوان‌های فعال مقالات دیزاین</b>\nکدوم رو می‌خوای ببینی؟",
+    confBtn: "کنفرانس‌ها",
+    confName: "کنفرانس‌ها",
+    journalBtn: "مجلات و ویژه‌نامه‌ها",
+    journalName: "مجلات و ویژه‌نامه‌ها",
+    allBtn: "همه",
+    allName: "همه فراخوان‌ها",
+    headCat: "📝 <b>فراخوان‌های فعال {kind}</b>",
+    noneCat: "فعلاً فراخوان مقاله‌ی فعالی برای {kind} نیست. هر روز سر بزن؛ به‌محض انتشار فراخوان جدید همین‌جا می‌بینی‌اش.",
+  },
+  en: {
+    btn: "📝 Call for Papers",
+    head: "📝 <b>Open design calls for papers</b>",
+    items: "open calls",
+    updated: "Last updated",
+    cat: "🏷 Category",
+    deadline: "⏰ Deadline",
+    link: "Details &amp; submission",
+    none: "No open design calls for papers right now. Check back daily — new calls will appear here as soon as they are announced.",
+    unavailable: "The news is not ready yet. Please try again in a few minutes.",
+    menu: "📝 <b>Open design calls for papers</b>\nWhich one do you want to see?",
+    confBtn: "Conferences",
+    confName: "conferences",
+    journalBtn: "Journals &amp; special issues",
+    journalName: "journals &amp; special issues",
+    allBtn: "All",
+    allName: "all calls",
+    headCat: "📝 <b>Open {kind} calls for papers</b>",
+    noneCat: "No open calls for papers for {kind} right now. Check back daily — new calls will appear here as soon as they are announced.",
+  },
+};
+
+const CFP_POSITIVE = [
+  [/فراخوان مقاله/, 3],
+  [/فراخوان (مقالات|پژوهش|پایان نامه)/, 3],
+  [/مهلت\s*(ارسال|ثبت)?\s*(مقاله|پایان نامه)/, 3],
+  [/ارسال مقاله|پذیرش مقاله|ثبت مقاله/, 3],
+  [/دعوت به ارسال مقاله|ارسال چکیده/, 3],
+  [/call for papers/i, 3],
+  [/call for (paper )?submissions/i, 3],
+  [/call for contributions/i, 3],
+  [/paper submission deadline|submission deadline/i, 3],
+  [/special issue[^.]{0,60}(call for|submission|open for)/i, 3],
+  [/abstract submission deadline/i, 3],
+  [/submit (your )?(paper|abstract|manuscript)/i, 3],
+  [/فراخوان/, 2],
+  [/ویژه نامه[^.]{0,40}(فراخوان|ارسال|پذیرش)/, 2],
+  [/special issue/i, 2],
+  [/call for (abstracts|manuscripts|proposals)/i, 2],
+  [/submissions? (are |is )?(now )?open/i, 2],
+  [/now accepting (papers|submissions|abstracts)/i, 2],
+  [/مقاله/, 1],
+  [/\bpaper\b|\bpapers\b/i, 1],
+];
+const CFP_NEGATIVE = [
+  [/(مهلت|ارسال مقاله|پذیرش مقاله|ثبت نام)[^.]{0,40}(به پایان|تمام شد|گذشت|پایان یافت|بسته شد)/, 3],
+  [/به پایان رسید|تمام شد|پایان یافت/, 3],
+  [/برندگان|اعلام (نتایج|برندگان)/, 3],
+  [/مراسم (اهدای|اعلام)|اهدای جوایز/, 3],
+  [/(call for papers|submissions?|registration) (is |has )?(now )?closed/i, 3],
+  [/submissions? closed/i, 3],
+  [/deadline (has )?passed/i, 3],
+  [/no longer accepting/i, 3],
+  [/winners? (announced|revealed|named)/i, 3],
+  [/results announced/i, 3],
+  [/finalists announced/i, 3],
+  [/award ceremony|\bceremony\b/i, 3],
+  [/برنده|برگزیده|نتایج/, 2],
+  [/\bwinner|\bwinners|\bresults\b|shortlist|finalists/i, 2],
+  [/گذشته|تمام شده/, 1],
+  [/\bclosed\b|\bpast\b/i, 1],
+];
+
+const CFP_CLOSED = [
+  [/(مهلت|ارسال مقاله|پذیرش مقاله|ثبت نام)[^.]{0,40}(به پایان|تمام شد|گذشت|پایان یافت|بسته شد)/, 3],
+  [/به پایان رسید|تمام شد|پایان یافت/, 3],
+  [/(call for papers|submissions?|registration) (is |has )?(now )?closed/i, 3],
+  [/submissions? closed/i, 3],
+  [/deadline (has )?passed/i, 3],
+  [/no longer accepting/i, 3],
+];
+
+function cfpScores(title, summary) {
+  let pos = 0, neg = 0;
+  for (const [text, mult] of [[normalizeFa(title), 2], [normalizeFa(summary), 1]]) {
+    if (!text) continue;
+    for (const [rx, w] of CFP_POSITIVE) if (rx.test(text)) pos += mult * w;
+    for (const [rx, w] of CFP_NEGATIVE) if (rx.test(text)) neg += mult * w;
+  }
+  return [pos, neg];
+}
+
+function isCfpItem(a) {
+  const [pos, neg] = cfpScores(a.title, a.summary);
+  // Closed signals are decisive: a "deadline passed" / "submissions
+  // closed" notice is closed no matter how strong the CFP wording is.
+  let closed = 0;
+  for (const [text, mult] of [[normalizeFa(a.title), 2], [normalizeFa(a.summary), 1]]) {
+    if (!text) continue;
+    for (const [rx, w] of CFP_CLOSED) if (rx.test(text)) closed += mult * w;
+  }
+  if (closed >= 3) return false;
+  if (neg >= 6 && neg > pos) return false;   // clear winners/results: veto
+  if (a.is_cfp === true) return true;        // explicit flag
+  return pos >= 2 && pos > neg;              // keyword fallback
+}
+
+// Journal signals win over conference signals (a special issue
+// announced at a conference is still a journal call). Mirror of
+// src/cfp.py classify_cfp_kind — KEEP IN SYNC.
+function classifyCfpKind(a) {
+  const kind = String(a.kind || "").trim().toLowerCase();
+  if (kind === "conf" || kind === "journal") return kind;
+  const text = normalizeFa(`${a.title || ""} ${a.summary || ""} ${a.url || ""} ${a.source || ""}`);
+  if (/special issue|ویژه.?نامه|\bjournal\b|مجله|guest editor|ویراستار مهمان/.test(text)) return "journal";
+  if (/\bconference\b|کنفرانس|\bworkshop\b|کارگاه|\bsymposium\b|سمپوزیوم|نشست|\bcongress\b|کنگره/.test(text)) return "conf";
+  return null;
+}
+
+const CFP_TTL_MS = 30 * 24 * 3600e3;
+const CFP_MAX_SHOWN = 25;
+
+async function loadCfp() {
+  try {
+    const r = await fetch(`https://raw.githubusercontent.com/${GITHUB_REPO}/main/data/cfp.json`,
+      { headers: { "User-Agent": "design-news-bot-worker" } });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (e) {
+    console.error("cfp load error:", e);
+    return null;
+  }
+}
+
+function cfpExpired(a, nowMs) {
+  const deadline = parseDeadlineMs(a.deadline);
+  if (deadline !== null) return deadline < nowMs - (nowMs % 86400e3); // deadline day counts
+  const firstSeen = Date.parse(a.first_seen || "");
+  return !isNaN(firstSeen) && nowMs - firstSeen > CFP_TTL_MS;
+}
+
+function papersMenuKeyboard(lang) {
+  return { inline_keyboard: [
+    [{ text: PAPERS_TEXTS[lang].confBtn, callback_data: `papercat_${lang}_conf` },
+     { text: PAPERS_TEXTS[lang].journalBtn, callback_data: `papercat_${lang}_journal` }],
+    [{ text: PAPERS_TEXTS[lang].allBtn, callback_data: `papercat_${lang}_all` }],
+    [{ text: SUBMIT_TEXTS[lang].btn, callback_data: `submit_${lang}` }],
+  ] };
+}
+
+async function sendPapersMenu(env, chatId, lang) {
+  if (lang !== "en") lang = "fa";
+  await sendHtml(env, chatId, PAPERS_TEXTS[lang].menu, papersMenuKeyboard(lang));
+}
+
+// kind: "conf" | "journal" | "all". Only that kind's actionable CFPs.
+async function sendPapers(env, chatId, lang, kind) {
+  if (lang !== "en") lang = "fa";
+  if (!["conf", "journal", "all"].includes(kind)) kind = "all";
+  const T = PAPERS_TEXTS[lang];
+  const name = kind === "all" ? T.allName : kind === "conf" ? T.confName : T.journalName;
+  const [stored, cache] = await Promise.all([loadCfp(), loadCache(lang)]);
+  const storedItems = stored && Array.isArray(stored[lang]) ? stored[lang] : null;
+  const cacheItems = cache && Array.isArray(cache.articles) ? cache.articles : null;
+  if (!storedItems && !cacheItems) {
+    await sendHtml(env, chatId, T.unavailable, papersMenuKeyboard(lang));
+    return;
+  }
+
+  const nowMs = Date.now();
+  const byUrl = new Map();
+  for (const a of storedItems || []) {
+    if (!a.url || byUrl.has(a.url) || cfpExpired(a, nowMs)) continue;
+    // Stored items were vetted on entry; re-check so a closed call can
+    // never slip into this section.
+    if (isCfpItem(a) && classifyCfpKind(a)) byUrl.set(a.url, a);
+  }
+  for (const a of cacheItems || []) {
+    if (!a.url) continue;
+    // Only actionable CFPs (فراخوان مقاله / call for papers / deadline);
+    // closed calls and misc conference news stay in the daily digest.
+    if (!isCfpItem(a) || !classifyCfpKind(a) || cfpExpired(a, nowMs)) continue;
+    const prev = byUrl.get(a.url);
+    byUrl.set(a.url, prev ? { ...a, kind: classifyCfpKind(a), first_seen: prev.first_seen, deadline: a.deadline || prev.deadline } : { ...a, kind: classifyCfpKind(a) });
+  }
+  const items = [...byUrl.values()].filter((a) => kind === "all" || classifyCfpKind(a) === kind);
+  if (!items.length) {
+    await sendHtml(env, chatId, T.noneCat.replace("{kind}", name), papersMenuKeyboard(lang));
+    return;
+  }
+
+  const ts = (a) => Date.parse(a.last_seen || a.published || "") || 0;
+  items.sort((x, y) => {
+    const dx = parseDeadlineMs(x.deadline), dy = parseDeadlineMs(y.deadline);
+    if ((dx === null) !== (dy === null)) return dx === null ? 1 : -1; // dated first
+    if (dx !== null && dx !== dy) return dx - dy;                     // soonest deadline
+    return ((IMP_ORDER[x.importance] ?? 2) - (IMP_ORDER[y.importance] ?? 2)) || (ts(y) - ts(x));
+  });
+  const shown = items.slice(0, CFP_MAX_SHOWN);
+
+  const updated = [stored?.updated_at, cache?.generated_at].filter(Boolean).sort().pop() || "";
+  const date = String(updated).slice(0, 10);
+  const header = `${T.headCat.replace("{kind}", name)}\n<i>${shown.length} ${T.items}${date ? ` · ${T.updated}: ${date}` : ""}</i>`;
+  const blocks = [header, ...shown.map((a) => compItemBlock(a, T))];
+  // Channel link exactly once, as the last line of the last chunk
+  // (above the buttons), same as the competitions section.
+  const footer = `\n${CHANNEL_URL}`;
+  let chunks = packBlocks(blocks);
+  if (chunks.length && chunks[chunks.length - 1].length + footer.length > 3800)
+    chunks = packBlocks(blocks, 3800 - footer.length);
+  if (chunks.length) chunks[chunks.length - 1] += footer;
+  for (let i = 0; i < chunks.length; i++) {
+    // Submenu on the last chunk: pick another kind without starting over.
+    await sendHtml(env, chatId, chunks[i], i === chunks.length - 1 ? papersMenuKeyboard(lang) : undefined);
+  }
 }
 
 // Competitions submenu: one button per award brand + سایر مسابقات
@@ -1087,6 +1324,13 @@ async function handleMessage(env, msg) {
     return;
   }
 
+  if (cmd === "/papers") {
+    if (!isAdminUser(env, msg.from) &&
+        !(await ensureChannelMember(env, chatId, msg.from?.id, lang))) return;
+    await sendPapersMenu(env, chatId, lang);
+    return;
+  }
+
   if (cmd === "/help") {
     await sendMessage(env, chatId, TEXTS[lang].help, competitionsKeyboard(lang));
     return;
@@ -1120,6 +1364,25 @@ async function handleCallback(env, cq) {
 
   await answerCallback(env, cq.id);
   if (data === "noop") return;
+
+  // Call for Papers tab: papers_{lang} opens the kind submenu;
+  // papercat_{lang}_{conf|journal|all} lists only that kind's open
+  // CFPs. Both are membership-gated, like /papers.
+  if (data.startsWith("papercat_")) {
+    const [, langPart, kind] = data.split("_");
+    const lang = langPart === "en" ? "en" : "fa";
+    if (!isAdminUser(env, cq.from) &&
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+    await sendPapers(env, chatId, lang, kind);
+    return;
+  }
+  if (data.startsWith("papers_")) {
+    const lang = data.split("_")[1] === "en" ? "en" : "fa";
+    if (!isAdminUser(env, cq.from) &&
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+    await sendPapersMenu(env, chatId, lang);
+    return;
+  }
 
   // Competitions tab: language is encoded in the button, so no Sheets lookup is needed.
   // comp_{lang} opens the brand submenu; compcat_{lang}_{brand} lists

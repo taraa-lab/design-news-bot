@@ -50,6 +50,7 @@ from sheets import SheetsDB
 from cache import save_cache, load_cache
 from manual import load_manual_articles
 from open_calls import update_open_calls
+from cfp import update_cfp
 
 
 def _env_shard():
@@ -118,6 +119,19 @@ def collect() -> dict:
         summary["open_calls_en"] = len(accumulated["en"])
     except Exception as e:  # never fail the daily run over this list
         logger.error("Open-calls update failed (continuing): %s", e)
+
+    # Same for the 📝 فراخوان مقالات section (see cfp.py): accumulate
+    # actionable calls for papers across days; the collect job commits
+    # data/cfp.json with the cache.
+    try:
+        new_cfp = {"fa": articles_fa}
+        if articles_en:
+            new_cfp["en"] = articles_en
+        accumulated_cfp = update_cfp(new_cfp)
+        summary["cfp_fa"] = len(accumulated_cfp["fa"])
+        summary["cfp_en"] = len(accumulated_cfp["en"])
+    except Exception as e:  # never fail the daily run over this list
+        logger.error("CFP update failed (continuing): %s", e)
 
     markdown = build_markdown(articles_fa)
     save_report(markdown, output_dir=REPORTS_DIR)

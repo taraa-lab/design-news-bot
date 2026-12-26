@@ -208,8 +208,10 @@ def build_personal_digest(articles: list, interests: list, lang: str) -> str:
 def main_keyboard(lang: str) -> dict:
     """Inline ('glass') buttons under digests; callbacks are handled by the Cloudflare Worker."""
     comp = "🏆 مسابقات طراحی" if lang == "fa" else "🏆 Design Competitions"
+    papers = "📝 فراخوان مقالات" if lang == "fa" else "📝 Call for Papers"
     sub = "📨 ارسال خبر" if lang == "fa" else "📨 Submit news"
     return {"inline_keyboard": [[{"text": comp, "callback_data": f"comp_{lang}"}],
+                                [{"text": papers, "callback_data": f"papers_{lang}"}],
                                 [{"text": sub, "callback_data": f"submit_{lang}"}]]}
 
 

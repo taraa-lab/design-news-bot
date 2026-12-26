@@ -121,6 +121,13 @@ GOOGLE_NEWS_QUERIES = [
     "\"A' Design Award\" \"call for entries\" when:7d",
     '"iF DESIGN AWARD" registration when:7d',
     '"Red Dot Design Award" registration deadline when:7d',
+    # Call-for-papers queries (2026-12-27, 📝 فراخوان مقالات section):
+    # conferences + journals/special issues; when:7d because CFPs
+    # announce rarely and stay open for weeks.
+    '"call for papers" design conference when:7d',
+    '"call for papers" design journal when:7d',
+    '"special issue" design journal "call for papers" when:7d',
+    '"call for papers" industrial design when:7d',
     '"jewelry design" when:2d',
     '"automotive design" concept when:2d',
     '"furniture design" award when:2d',

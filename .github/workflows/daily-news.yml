@@ -72,7 +72,7 @@ jobs:
         run: |
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/cache_fa.json data/cache_en.json data/open_calls.json
+          git add data/cache_fa.json data/cache_en.json data/open_calls.json data/cfp.json
           git commit -m "chore: refresh news cache [skip ci]" || echo "nothing to commit"
           git push
       - name: Upload cache artifact for send shards
