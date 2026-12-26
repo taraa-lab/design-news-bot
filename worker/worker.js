@@ -95,6 +95,36 @@ function editMessageReplyMarkup(env, chat_id, message_id, keyboard) {
   return tg(env, "editMessageReplyMarkup", { chat_id, message_id, reply_markup: keyboard });
 }
 
+// Edit a message's text in place (HTML parse mode, like sendHtml).
+// Returns true if the message now shows the new text — or already
+// did: Telegram's "message is not modified" is swallowed, not an
+// error (tapping the same menu twice must not crash or spam).
+// Returns false if the edit failed outright (e.g. the message is too
+// old to edit) — the caller then falls back to sending a new message.
+// Never throws: network errors also mean "fall back".
+async function editHtml(env, chat_id, message_id, text, keyboard) {
+  const plain = (t) => t
+    .replace(/<a href="([^"]+)">([^<]*)<\/a>/g, "$2: $1")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+  const tryEdit = async (t) => {
+    const payload = { chat_id, message_id, text: t, parse_mode: "HTML", disable_web_page_preview: true };
+    if (keyboard) payload.reply_markup = keyboard;
+    const res = await tg(env, "editMessageText", payload);
+    if (res.ok) return true;
+    if (/message is not modified/i.test(String(res.description || ""))) return true;
+    return false;
+  };
+  try {
+    if (await tryEdit(text)) return true;
+    console.error("editMessageText failed, retrying plain text");
+    return await tryEdit(plain(text));
+  } catch (e) {
+    console.error("editMessageText error:", e);
+    return false;
+  }
+}
+
 function answerCallback(env, callback_id, text, alert) {
   const payload = { callback_query_id: callback_id };
   if (text) { payload.text = text; payload.show_alert = !!alert; }
@@ -756,13 +786,13 @@ function papersMenuKeyboard(lang) {
   ] };
 }
 
-async function sendPapersMenu(env, chatId, lang) {
+async function sendPapersMenu(env, chatId, lang, messageId) {
   if (lang !== "en") lang = "fa";
-  await sendHtml(env, chatId, PAPERS_TEXTS[lang].menu, papersMenuKeyboard(lang));
+  await showSingle(env, chatId, messageId, PAPERS_TEXTS[lang].menu, papersMenuKeyboard(lang));
 }
 
 // kind: "conf" | "journal" | "all". Only that kind's actionable CFPs.
-async function sendPapers(env, chatId, lang, kind) {
+async function sendPapers(env, chatId, lang, kind, messageId) {
   if (lang !== "en") lang = "fa";
   if (!["conf", "journal", "all"].includes(kind)) kind = "all";
   const T = PAPERS_TEXTS[lang];
@@ -771,7 +801,7 @@ async function sendPapers(env, chatId, lang, kind) {
   const storedItems = stored && Array.isArray(stored[lang]) ? stored[lang] : null;
   const cacheItems = cache && Array.isArray(cache.articles) ? cache.articles : null;
   if (!storedItems && !cacheItems) {
-    await sendHtml(env, chatId, T.unavailable, papersMenuKeyboard(lang));
+    await showSingle(env, chatId, messageId, T.unavailable, papersMenuKeyboard(lang));
     return;
   }
 
@@ -793,7 +823,7 @@ async function sendPapers(env, chatId, lang, kind) {
   }
   const items = [...byUrl.values()].filter((a) => kind === "all" || classifyCfpKind(a) === kind);
   if (!items.length) {
-    await sendHtml(env, chatId, T.noneCat.replace("{kind}", name), papersMenuKeyboard(lang));
+    await showSingle(env, chatId, messageId, T.noneCat.replace("{kind}", name), papersMenuKeyboard(lang));
     return;
   }
 
@@ -817,10 +847,9 @@ async function sendPapers(env, chatId, lang, kind) {
   if (chunks.length && chunks[chunks.length - 1].length + footer.length > 3800)
     chunks = packBlocks(blocks, 3800 - footer.length);
   if (chunks.length) chunks[chunks.length - 1] += footer;
-  for (let i = 0; i < chunks.length; i++) {
-    // Submenu on the last chunk: pick another kind without starting over.
-    await sendHtml(env, chatId, chunks[i], i === chunks.length - 1 ? papersMenuKeyboard(lang) : undefined);
-  }
+  // First chunk edits the tapped message in place; the rest (if any)
+  // arrive as new messages. Submenu on the last chunk.
+  await deliverChunks(env, chatId, messageId, chunks, papersMenuKeyboard(lang));
 }
 
 // Competitions submenu: one button per award brand + سایر مسابقات
@@ -987,14 +1016,42 @@ async function sendHtml(env, chat_id, text, keyboard) {
   }
 }
 
-async function sendCompetitionsMenu(env, chatId, lang) {
+// Single-screen navigation (menus, empty/unavailable states): edit the
+// tapped message in place when messageId is given; send a new message
+// only when there is no message to edit (commands) or the edit failed
+// outright (message too old). This is what makes menu navigation feel
+// like navigation instead of a growing pile of messages (Tara, 2026-12-27).
+async function showSingle(env, chatId, messageId, text, keyboard) {
+  if (messageId && await editHtml(env, chatId, messageId, text, keyboard)) return;
+  await sendHtml(env, chatId, text, keyboard);
+}
+
+// Multi-chunk lists: the first chunk edits the tapped message in
+// place; only the remaining chunks arrive as new messages. The
+// submenu keyboard (with 🏠 منوی اصلی) stays on the last chunk, and
+// the channel link — already appended to the last chunk by the
+// caller — still appears exactly once, on the last line of the last
+// chunk, whether that chunk was edited or sent.
+async function deliverChunks(env, chatId, messageId, chunks, lastKeyboard) {
+  let start = 0;
+  if (messageId && chunks.length) {
+    const kb = chunks.length === 1 ? lastKeyboard : undefined;
+    if (await editHtml(env, chatId, messageId, chunks[0], kb)) start = 1;
+    // Edit failed (message too old): send every chunk as new messages.
+  }
+  for (let i = start; i < chunks.length; i++) {
+    await sendHtml(env, chatId, chunks[i], i === chunks.length - 1 ? lastKeyboard : undefined);
+  }
+}
+
+async function sendCompetitionsMenu(env, chatId, lang, messageId) {
   if (lang !== "en") lang = "fa";
-  await sendHtml(env, chatId, COMP_TEXTS[lang].menu, competitionsMenuKeyboard(lang));
+  await showSingle(env, chatId, messageId, COMP_TEXTS[lang].menu, competitionsMenuKeyboard(lang));
 }
 
 // brand: "ida" | "aaward" | "if" | "reddot" | "other" (none of the four).
 // Only that brand's actionable open calls are sent.
-async function sendCompetitions(env, chatId, lang, brand) {
+async function sendCompetitions(env, chatId, lang, brand, messageId) {
   if (lang !== "en") lang = "fa";
   if (![...COMP_BRANDS.map((b) => b.key), "other"].includes(brand)) brand = "other";
   const T = COMP_TEXTS[lang];
@@ -1007,7 +1064,7 @@ async function sendCompetitions(env, chatId, lang, brand) {
   const storedItems = stored && Array.isArray(stored[lang]) ? stored[lang] : null;
   const cacheItems = cache && Array.isArray(cache.articles) ? cache.articles : null;
   if (!storedItems && !cacheItems) {
-    await sendHtml(env, chatId, T.unavailable, competitionsMenuKeyboard(lang));
+    await showSingle(env, chatId, messageId, T.unavailable, competitionsMenuKeyboard(lang));
     return;
   }
 
@@ -1033,7 +1090,7 @@ async function sendCompetitions(env, chatId, lang, brand) {
     return brand === "other" ? b === null : b === brand;
   });
   if (!items.length) {
-    await sendHtml(env, chatId, T.noneBrand.replace("{brand}", name), competitionsMenuKeyboard(lang));
+    await showSingle(env, chatId, messageId, T.noneBrand.replace("{brand}", name), competitionsMenuKeyboard(lang));
     return;
   }
 
@@ -1058,10 +1115,9 @@ async function sendCompetitions(env, chatId, lang, brand) {
   if (chunks.length && chunks[chunks.length - 1].length + footer.length > 3800)
     chunks = packBlocks(blocks, 3800 - footer.length);
   if (chunks.length) chunks[chunks.length - 1] += footer;
-  for (let i = 0; i < chunks.length; i++) {
-    // Submenu on the last chunk: pick another brand without starting over.
-    await sendHtml(env, chatId, chunks[i], i === chunks.length - 1 ? competitionsMenuKeyboard(lang) : undefined);
-  }
+  // First chunk edits the tapped message in place; the rest (if any)
+  // arrive as new messages. Submenu on the last chunk.
+  await deliverChunks(env, chatId, messageId, chunks, competitionsMenuKeyboard(lang));
 }
 
 function langKeyboard() {
@@ -1395,40 +1451,43 @@ async function handleCallback(env, cq) {
 
   // Call for Papers tab: papers_{lang} opens the kind submenu;
   // papercat_{lang}_{conf|journal|all} lists only that kind's open
-  // CFPs. Both are membership-gated, like /papers.
+  // CFPs. Both are membership-gated, like /papers. Both edit the
+  // tapped message in place (no new message) — see showSingle /
+  // deliverChunks.
   if (data.startsWith("papercat_")) {
     const [, langPart, kind] = data.split("_");
     const lang = langPart === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&
         !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
-    await sendPapers(env, chatId, lang, kind);
+    await sendPapers(env, chatId, lang, kind, messageId);
     return;
   }
   if (data.startsWith("papers_")) {
     const lang = data.split("_")[1] === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&
         !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
-    await sendPapersMenu(env, chatId, lang);
+    await sendPapersMenu(env, chatId, lang, messageId);
     return;
   }
 
   // Competitions tab: language is encoded in the button, so no Sheets lookup is needed.
   // comp_{lang} opens the brand submenu; compcat_{lang}_{brand} lists
   // only that brand's open calls (other = none of the four brands).
-  // Both are membership-gated, like /competitions.
+  // Both are membership-gated, like /competitions. Both edit the
+  // tapped message in place (no new message).
   if (data.startsWith("compcat_")) {
     const [, langPart, brand] = data.split("_");
     const lang = langPart === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&
         !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
-    await sendCompetitions(env, chatId, lang, brand);
+    await sendCompetitions(env, chatId, lang, brand, messageId);
     return;
   }
   if (data.startsWith("comp_")) {
     const lang = data.split("_")[1] === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&
         !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
-    await sendCompetitionsMenu(env, chatId, lang);
+    await sendCompetitionsMenu(env, chatId, lang, messageId);
     return;
   }
 
