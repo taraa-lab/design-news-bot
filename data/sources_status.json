@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T00:03:21.163497+00:00",
+  "generated_at": "2026-12-26T21:33:49.460529+00:00",
   "results": [
     {
       "name": "Core77",
@@ -9,7 +9,7 @@
       "http": 200,
       "entries": 15,
       "last_24h": 0,
-      "last_7d": 8,
+      "last_7d": 6,
       "newest": "2026-12-23T15:00:00+00:00",
       "error": "",
       "sample_titles": [
@@ -18,7 +18,7 @@
         "Standout Lighting Designs Spotted in 2026",
         "Standout Interior Designs &amp; Details Spotted in 2026"
       ],
-      "seconds": 0.6,
+      "seconds": 0.8,
       "enabled": true
     },
     {
@@ -29,14 +29,14 @@
       "http": 200,
       "entries": 50,
       "last_24h": 4,
-      "last_7d": 41,
-      "newest": "2026-12-24T18:00:00+00:00",
+      "last_7d": 32,
+      "newest": "2026-12-26T18:00:00+00:00",
       "error": "",
       "sample_titles": [
-        "Dado Castello Branco creates \"shared center for everyday life\" in São Paulo house",
-        "MVRDV \"pushes the boundaries of what we see as normal\" with photovoltaic-covered building ",
-        "The top 10 holiday homes and cabins of 2026",
-        "NoMad Singapore targets lifestyle travellers with art-filled interiors"
+        "5 Sólidos creates \"dynamic experience\" for house high in the hills above Medellín",
+        "Edward McCann Architects transforms 1980s garage into light-filled artist's studio",
+        "The best hotels of 2026",
+        "Scott Brownrigg transforms Singapore cinema into \"library-plex\""
       ],
       "seconds": 0.5,
       "enabled": true
@@ -48,17 +48,17 @@
       "ok": true,
       "http": 200,
       "entries": 10,
-      "last_24h": 4,
+      "last_24h": 3,
       "last_7d": 10,
-      "newest": "2026-12-24T21:35:27+00:00",
+      "newest": "2026-12-26T11:50:46+00:00",
       "error": "",
       "sample_titles": [
-        "TOP 10 public spaces of 2026",
-        "lee jimin stitches memories of food, family and hospitality into delicate sculptures",
-        "cyril lancelin reimagines christmas tree as immersive inflatable hexflake in perth",
-        "TOP 10 personal gadgets of 2026: from retro tech to playful inventions"
+        "a closer look inside james turrell’s as seen below through the lens of david altrath",
+        "students adapt bangladeshi floodplain house into timber pavilion for delft’s botanical gar",
+        "TOP 10 chairs of 2026",
+        "inside a french chapel, wooden automata set silk in motion to reveal the invisible languag"
       ],
-      "seconds": 0.7,
+      "seconds": 0.9,
       "enabled": true
     },
     {
@@ -68,17 +68,17 @@
       "ok": true,
       "http": 200,
       "entries": 16,
-      "last_24h": 8,
+      "last_24h": 6,
       "last_7d": 16,
-      "newest": "2026-12-24T23:30:59+00:00",
+      "newest": "2026-12-26T18:20:25+00:00",
       "error": "",
       "sample_titles": [
-        "This Wide iPhone 20 Pro Concept Imagines a MacBook-Style Glowing Logo",
-        "A 560-Square-Foot Tiny House Fits Two Bedrooms Without a Loft",
-        "This Phone Lets You Create Your Own Apps With AI Instead of Waiting for Updates",
-        "This Pixel Clock Keeps Useful Updates in View Without Opening Your Phone"
+        "This Leather Tray Folds Into a Pouch So Your Desk Essentials Can Travel With It",
+        "5 Best Foldable Product Designs That Make More Room in Your Life",
+        "5 Best Everyday Carry Upgrades for 2027",
+        "JFK Airport’s Art Canopy Brings the Sky Inside Without a Window Seat"
       ],
-      "seconds": 0.3,
+      "seconds": 0.4,
       "enabled": true
     },
     {
@@ -101,17 +101,17 @@
       "ok": true,
       "http": 200,
       "entries": 12,
-      "last_24h": 2,
-      "last_7d": 12,
-      "newest": "2026-12-24T14:00:29+00:00",
+      "last_24h": 0,
+      "last_7d": 9,
+      "newest": "2026-12-25T13:00:26+00:00",
       "error": "",
       "sample_titles": [
+        "Friday Five With Sofia Xanthakou: Rethinking the Gossip Chair",
         "Our Top 5 Tech Stories of 2026",
         "How Buick Uses Color and Stitching to Shape the Enclave Avenir’s Cabin",
-        "Our Top 5 Retail Spaces of 2026",
-        "How Matthew Auerbach Lets the Stone Lead at Teyo"
+        "Our Top 5 Retail Spaces of 2026"
       ],
-      "seconds": 0.8,
+      "seconds": 0.6,
       "enabled": true
     },
     {
@@ -122,7 +122,7 @@
       "http": 200,
       "entries": 15,
       "last_24h": 0,
-      "last_7d": 2,
+      "last_7d": 1,
       "newest": "2026-12-21T13:00:00+00:00",
       "error": "",
       "sample_titles": [
@@ -141,17 +141,17 @@
       "ok": true,
       "http": 200,
       "entries": 24,
-      "last_24h": 11,
+      "last_24h": 7,
       "last_7d": 24,
-      "newest": "2026-12-24T15:00:00+00:00",
+      "newest": "2026-12-26T16:00:00+00:00",
       "error": "",
       "sample_titles": [
-        "IBSP II House / Ignacio Rojas Hirigoyen Arquitectos + Leonardo Guzmán Valencia",
-        "Earth House / Gávea Arquitetos",
-        "King’s Gate Caernarfon Castle / Buttress",
-        "Why Architects Keep Returning to Lime"
+        "Calasanz Apartment / Iterare arquitectos",
+        "Maree House / Circle Studio Architects",
+        "Casamirador Catarina Building / Gisele Borges Arquitetura",
+        "Casa Roca / PPAA"
       ],
-      "seconds": 0.3,
+      "seconds": 0.2,
       "enabled": true
     },
     {
@@ -171,7 +171,7 @@
         "How Valeria Duque turns photographs into embroidered works of art",
         "Say hello to the founding partners backing independent journalism"
       ],
-      "seconds": 0.4,
+      "seconds": 0.5,
       "enabled": true
     },
     {
@@ -194,17 +194,17 @@
       "ok": true,
       "http": 200,
       "entries": 50,
-      "last_24h": 5,
-      "last_7d": 50,
-      "newest": "2026-12-24T15:00:00+00:00",
+      "last_24h": 4,
+      "last_7d": 44,
+      "newest": "2026-12-26T16:00:00+00:00",
       "error": "",
       "sample_titles": [
-        "How Florence Knoll changed the way we work",
-        "Why Taos is the perfect destination for culturally-curious skiers",
-        "The beauty trends that will define 2027, from alternative caffeine to AI facials",
-        "How designer Shaha Raphael's foraging instinct informs everything from delicate cutlery to"
+        "Conceptual art: Transport Editor Jonathan Bell rounds up ten impressive show cars from 202",
+        "Unmissable fashion exhibitions to add to your calendar in 2027",
+        "Atelier Igor Zigor brings an instinctive quality to furniture design",
+        "Explore a new wave of Vietnamese architecture, which looks back to build forward"
       ],
-      "seconds": 0.6,
+      "seconds": 0.7,
       "enabled": true
     },
     {
@@ -215,7 +215,7 @@
       "http": 200,
       "entries": 10,
       "last_24h": 0,
-      "last_7d": 10,
+      "last_7d": 8,
       "newest": "2026-12-23T14:00:00+00:00",
       "error": "",
       "sample_titles": [
@@ -234,15 +234,15 @@
       "ok": true,
       "http": 200,
       "entries": 10,
-      "last_24h": 2,
-      "last_7d": 5,
-      "newest": "2026-12-24T09:39:54+00:00",
+      "last_24h": 1,
+      "last_7d": 3,
+      "newest": "2026-12-26T20:22:44+00:00",
       "error": "",
       "sample_titles": [
+        "Fienile nel Chianti by BLEND Studio",
         "Aldo Bakker: Strangely Familiar",
         "Tucker Warehouse by SSdH",
-        "House in Yatsugatake",
-        "X.C Studio x ARKVEIL Editions: Urban Unfold"
+        "House in Yatsugatake"
       ],
       "seconds": 0.1,
       "enabled": true
@@ -264,7 +264,7 @@
         "Designing Delicious: Or’esh",
         "Fondazione Prada Will Open a Career Survey of Cindy Sherman, and Other News"
       ],
-      "seconds": 0.9,
+      "seconds": 1.1,
       "enabled": true
     },
     {
@@ -284,7 +284,27 @@
         "Creative Colour Awards",
         "Urban Air Mobility Terminal of New York"
       ],
-      "seconds": 0.3,
+      "seconds": 0.7,
+      "enabled": true
+    },
+    {
+      "name": "Festivart",
+      "type": "rss",
+      "url": "https://www.festivart.ir/tag/%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C-%D8%B5%D9%86%D8%B9%D8%AA%DB%8C/feed/",
+      "ok": true,
+      "http": 200,
+      "entries": 79,
+      "last_24h": 0,
+      "last_7d": 1,
+      "newest": "2026-12-23T15:18:06+00:00",
+      "error": "",
+      "sample_titles": [
+        "فراخوان طراحی محصول Red Dot Award: Product Design ۲۰۲۷",
+        "فراخوان طراحی صنعتی ۲۰۲۶ InnovMetal Award",
+        "فراخوان طراحی تجربه فیجیتال در حوزه قهوه برای هُرکا (هتل، رستوران و کافه)",
+        "فراخوان طراحی صنعتی و طراحی مبلمان Andreu World International Design Contest ۲۰۲۶"
+      ],
+      "seconds": 3.1,
       "enabled": true
     },
     {
@@ -335,16 +355,16 @@
       "url": "https://news.google.com/rss/search?q=industrial%20design%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
       "http": 200,
-      "entries": 58,
-      "last_24h": 32,
-      "last_7d": 58,
-      "newest": "2026-12-24T18:21:17+00:00",
+      "entries": 52,
+      "last_24h": 25,
+      "last_7d": 52,
+      "newest": "2026-12-26T20:40:12+00:00",
       "error": "",
       "sample_titles": [
-        "Deanne Beckwith Obituary (2026) - Murrells Inlet, SC - Burroughs Funeral Home & Cremation ",
-        "Eye-Catching Product Designs Spotted in 2026 - Core77",
-        "FF961 Adventure Modular Motorcycle Helmet Wins Silver at the 2026 London Design Awards - F",
-        "From Design to Production SANXIA Develops Custom Uniform Manufacturing Solutions - EIN New"
+        "Which world’s fairs featured projects by Donald Deskey Associates? - Britannica",
+        "Our Pick of the 10 Best Pokémon 30th Anniversary Collaborations of 2026 - Hypebeast",
+        "Apple finally made a touchscreen MacBook: Here’s when the rest of the lineup may follow - ",
+        "Apple’s touchscreen MacBook Pro is here: when touch may reach the Air and Neo - Arageek"
       ],
       "seconds": 0.4
     },
@@ -354,16 +374,16 @@
       "url": "https://news.google.com/rss/search?q=product%20design%20award%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
       "http": 200,
-      "entries": 20,
-      "last_24h": 9,
-      "last_7d": 20,
-      "newest": "2026-12-24T18:11:30+00:00",
+      "entries": 14,
+      "last_24h": 8,
+      "last_7d": 14,
+      "newest": "2026-12-26T21:09:54+00:00",
       "error": "",
       "sample_titles": [
-        "Wizstar AI Wins Three International Design Awards for Its Digital Human Creation Experienc",
-        "FF961 Adventure Modular Motorcycle Helmet Wins Silver at the 2026 London Design Awards - F",
-        "A. O. Smith Water Heaters Earn Seven Product Awards in 2026 - Contractor Magazine",
-        "Wizstar AI Wins Three International Design Awards for Its Digital Human Creation Experienc"
+        "These two professors say the unlikely solutions to America’s affordability crisis may come",
+        "The 5 best parenting product innovations of 2026 - Popular Science",
+        "The Best Home Products That'll Make Your Life Easier: HuffPost Shopping Awards 2026 - Huff",
+        "Meta’s 100 g VR Glasses Win Popular Science Grand Award - shattered.io"
       ],
       "seconds": 0.3
     },
@@ -373,37 +393,139 @@
       "url": "https://news.google.com/rss/search?q=design%20competition%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
       "http": 200,
-      "entries": 57,
-      "last_24h": 24,
-      "last_7d": 57,
-      "newest": "2026-12-24T23:41:00+00:00",
+      "entries": 54,
+      "last_24h": 30,
+      "last_7d": 54,
+      "newest": "2026-12-26T21:00:00+00:00",
       "error": "",
       "sample_titles": [
-        "Photos: Raiders surprise Día de Muertos Design winner - Raiders.com",
-        "Snøhetta and Batlleiroig Win Liceu Mar Competition - World-Architects",
-        "You could design the governor of Alaska’s next holiday card - Alaska Public Media",
-        "Harwich schoolgirl, 10, wins coat of arms design competition - Harwich and Manningtree Sta"
+        "Platform BLUE honours mobile toilet design winners - New Age BD",
+        "New esports team builds friendships at Kenora school - NWONewsWatch.com",
+        "Rīga Central Station square to be redeveloped / Article - Latvian Public Service Media",
+        "FCIT Celebrates the 150th Birth Anniversary of Quaid-e-Azam through Technology, Innovation"
       ],
-      "seconds": 0.4
+      "seconds": 0.3
     },
     {
-      "name": "Google News: design award winners when:2d",
+      "name": "Google News: \"call for entries\" design award when:2d",
       "type": "google_news",
-      "url": "https://news.google.com/rss/search?q=design%20award%20winners%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
+      "url": "https://news.google.com/rss/search?q=%22call%20for%20entries%22%20design%20award%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
       "http": 200,
-      "entries": 44,
-      "last_24h": 20,
-      "last_7d": 44,
-      "newest": "2026-12-24T20:17:49+00:00",
+      "entries": 2,
+      "last_24h": 1,
+      "last_7d": 2,
+      "newest": "2026-12-26T14:51:15+00:00",
       "error": "",
       "sample_titles": [
-        "R&R Build and Design wins Master Design Award Presented by Qualified Remodeler magazine - ",
-        "2026 EDGE Awards: Grand Theft Auto 6 and Nintendo Win - destroy all fanboys!",
-        "Meet the 2026 Brick in Architecture Award winners - Bustler.net",
-        "One Helluva Ride - Shepherd Express"
+        "Student Tackles Access as a Design Problem - Newhouse School at Syracuse University",
+        "Google’s Subtle 2026 Logo Refresh Slims Letterforms Without Changing Its Four Colors - fre"
       ],
-      "seconds": 0.4
+      "seconds": 0.2
+    },
+    {
+      "name": "Google News: \"call for submissions\" industrial design when:2d",
+      "type": "google_news",
+      "url": "https://news.google.com/rss/search?q=%22call%20for%20submissions%22%20industrial%20design%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
+      "ok": true,
+      "http": 200,
+      "entries": 1,
+      "last_24h": 0,
+      "last_7d": 1,
+      "newest": "2026-12-25T16:41:50+00:00",
+      "error": "",
+      "sample_titles": [
+        "The \"Chengmai Coffee · New Life for Local Treasures\" Cultural - openPR.com"
+      ],
+      "seconds": 0.2
+    },
+    {
+      "name": "Google News: \"entries open\" design competition when:2d",
+      "type": "google_news",
+      "url": "https://news.google.com/rss/search?q=%22entries%20open%22%20design%20competition%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
+      "ok": false,
+      "http": 200,
+      "entries": 0,
+      "last_24h": 0,
+      "last_7d": 0,
+      "newest": null,
+      "error": "no entries parsed",
+      "sample_titles": [],
+      "seconds": 0.2
+    },
+    {
+      "name": "Google News: design award registration deadline when:2d",
+      "type": "google_news",
+      "url": "https://news.google.com/rss/search?q=design%20award%20registration%20deadline%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
+      "ok": true,
+      "http": 200,
+      "entries": 1,
+      "last_24h": 1,
+      "last_7d": 1,
+      "newest": "2026-12-25T23:43:04+00:00",
+      "error": "",
+      "sample_titles": [
+        "Registration Open for TBC’s 10th Anniversary Business Awards - Georgia Today"
+      ],
+      "seconds": 0.2
+    },
+    {
+      "name": "Google News: \"International Design Awards\" \"call for entries\" when:7d",
+      "type": "google_news",
+      "url": "https://news.google.com/rss/search?q=%22International%20Design%20Awards%22%20%22call%20for%20entries%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+      "ok": false,
+      "http": 200,
+      "entries": 0,
+      "last_24h": 0,
+      "last_7d": 0,
+      "newest": null,
+      "error": "no entries parsed",
+      "sample_titles": [],
+      "seconds": 0.2
+    },
+    {
+      "name": "Google News: \"A' Design Award\" \"call for entries\" when:7d",
+      "type": "google_news",
+      "url": "https://news.google.com/rss/search?q=%22A%27%20Design%20Award%22%20%22call%20for%20entries%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+      "ok": false,
+      "http": 200,
+      "entries": 0,
+      "last_24h": 0,
+      "last_7d": 0,
+      "newest": null,
+      "error": "no entries parsed",
+      "sample_titles": [],
+      "seconds": 0.2
+    },
+    {
+      "name": "Google News: \"iF DESIGN AWARD\" registration when:7d",
+      "type": "google_news",
+      "url": "https://news.google.com/rss/search?q=%22iF%20DESIGN%20AWARD%22%20registration%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+      "ok": false,
+      "http": 200,
+      "entries": 0,
+      "last_24h": 0,
+      "last_7d": 0,
+      "newest": null,
+      "error": "no entries parsed",
+      "sample_titles": [],
+      "seconds": 0.2
+    },
+    {
+      "name": "Google News: \"Red Dot Design Award\" registration deadline when:7d",
+      "type": "google_news",
+      "url": "https://news.google.com/rss/search?q=%22Red%20Dot%20Design%20Award%22%20registration%20deadline%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+      "ok": true,
+      "http": 200,
+      "entries": 1,
+      "last_24h": 0,
+      "last_7d": 1,
+      "newest": "2026-12-24T05:12:28+00:00",
+      "error": "",
+      "sample_titles": [
+        "Doosan Engineering & Construction's 'We've' Turns 25 ... Gets a Youthful Makeover With Pat"
+      ],
+      "seconds": 0.2
     },
     {
       "name": "Google News: \"jewelry design\" when:2d",
@@ -411,16 +533,16 @@
       "url": "https://news.google.com/rss/search?q=%22jewelry%20design%22%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
       "http": 200,
-      "entries": 7,
+      "entries": 4,
       "last_24h": 2,
-      "last_7d": 7,
-      "newest": "2026-12-24T17:00:00+00:00",
+      "last_7d": 4,
+      "newest": "2026-12-26T19:26:34+00:00",
       "error": "",
       "sample_titles": [
-        "Jewelry designer in Boise creates eco-friendly ceramic pieces - Idaho Press",
-        "NEW ART HOLDINGS Presents Winning Designs of EXELCO DIAMOND’s World Jewelry Design Award 2",
-        "“Big Sky Figure to Remember” – Alex Singleton, Montana State - Skyline Sports",
-        "Global Debut of Leysen \"Iris · Artistic Realm\" Exhibition Launches in Florence - Showcasin"
+        "Record-setting Griz receiver Brooks Davis to enter transfer portal - Skyline Sports",
+        "19 future Cats and Griz named to Montana East-West Shrine Game rosters - Skyline Sports",
+        "MK Pick | Korean Committee for UNICEF Launches ‘UNICEF Excellence’ Campaign With Ha Ji-won",
+        "“Big Sky Figure to Remember” – Daniel Hardy, Montana State - Skyline Sports"
       ],
       "seconds": 0.2
     },
@@ -430,16 +552,15 @@
       "url": "https://news.google.com/rss/search?q=%22automotive%20design%22%20concept%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
       "http": 200,
-      "entries": 6,
-      "last_24h": 4,
-      "last_7d": 6,
-      "newest": "2026-12-24T11:12:45+00:00",
+      "entries": 3,
+      "last_24h": 2,
+      "last_7d": 3,
+      "newest": "2026-12-26T18:10:11+00:00",
       "error": "",
       "sample_titles": [
-        "These Are The Most Beautiful Cars Of 2026 - Motor1.com",
-        "Small electric cars with almost 1000km of range? Radical British EV design turns the back ",
-        "Backup Cameras Aren't A New Technology. They're Much Older Than You Think - Motor1.com",
-        "\"Exterior is love at first sight, interior is the rationalization of whether you should ge"
+        "Hyundai Explains Its New Design Philosophy: 'Stronger, Not Louder' - Motor1.com",
+        "How Great Designers End Up with an Aztek - Hagerty",
+        "These Are The Most Beautiful Cars Of 2026 - Motor1.com"
       ],
       "seconds": 0.2
     },
@@ -447,17 +568,14 @@
       "name": "Google News: \"furniture design\" award when:2d",
       "type": "google_news",
       "url": "https://news.google.com/rss/search?q=%22furniture%20design%22%20award%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
-      "ok": true,
+      "ok": false,
       "http": 200,
-      "entries": 2,
-      "last_24h": 1,
-      "last_7d": 2,
-      "newest": "2026-12-24T04:54:36+00:00",
-      "error": "",
-      "sample_titles": [
-        "Award for the Greatest: 4 Designs Where Beauty and Utility Converge - Hashtag Legend",
-        "Nicael Designs Introduces Furniture Collection Inspired by Automotive Design - The Tribune"
-      ],
+      "entries": 0,
+      "last_24h": 0,
+      "last_7d": 0,
+      "newest": null,
+      "error": "no entries parsed",
+      "sample_titles": [],
       "seconds": 0.2
     }
   ],
