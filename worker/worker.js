@@ -557,15 +557,17 @@ async function handleSubmission(env, msg, inlineText) {
 // (competitions / papers) the user should be able to return to the
 // main menu and pick another section, instead of waiting for a new
 // digest. The button is the last row of both submenu keyboards, and
-// menu_{lang} re-opens the main keyboard. Gated like comp_/papers_.
+// menu_{lang} transforms the SAME message's buttons back into the
+// three main buttons (editMessageText in place — no new message).
+// Gated like comp_/papers_.
 const MENU_TEXTS = {
   fa: {
     btn: "🏠 منوی اصلی",
-    msg: "🏠 <b>منوی اصلی</b>\nچی می‌خوای ببینی؟",
+    msg: "🏠 منوی اصلی — چی می‌خوای ببینی؟",
   },
   en: {
     btn: "🏠 Main menu",
-    msg: "🏠 <b>Main menu</b>\nWhat do you want to see?",
+    msg: "🏠 Main menu — What do you want to see?",
   },
 };
 
@@ -577,9 +579,12 @@ function competitionsKeyboard(lang) {
   ] };
 }
 
-async function sendMainMenu(env, chatId, lang) {
+async function editMainMenu(env, chatId, messageId, lang) {
   if (lang !== "en") lang = "fa";
-  await sendHtml(env, chatId, MENU_TEXTS[lang].msg, competitionsKeyboard(lang));
+  // Edit the tapped message in place: its buttons become the three
+  // main buttons. No new message is sent. The loading spinner was
+  // already dismissed by the answerCallback() call in handleCallback.
+  await editMessageText(env, chatId, messageId, MENU_TEXTS[lang].msg, competitionsKeyboard(lang));
 }
 
 // ─────────────────────────────────────────────
@@ -1428,13 +1433,15 @@ async function handleCallback(env, cq) {
   }
 
   // 🏠 منوی اصلی: one tap back to the main menu from any submenu or
-  // list. Membership-gated exactly like comp_/papers_ (admin exempt,
-  // fail-open on API error via ensureChannelMember).
+  // list. The SAME message is edited in place (its buttons become
+  // the three main buttons) — no new message. Membership-gated
+  // exactly like comp_/papers_ (admin exempt, fail-open on API
+  // error via ensureChannelMember).
   if (data.startsWith("menu_")) {
     const lang = data.split("_")[1] === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&
         !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
-    await sendMainMenu(env, chatId, lang);
+    await editMainMenu(env, chatId, messageId, lang);
     return;
   }
 
