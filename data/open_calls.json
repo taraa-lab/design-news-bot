@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-26T22:11:30.934633+00:00",
+  "updated_at": "2026-12-26T22:30:51.914552+00:00",
   "fa": [
+    {
+      "title": "فراخوان مسابقه طراحی LOTTE Design Challenge 2027 (ژاپن و کره)",
+      "url": "https://www.jidp.or.jp/en/2026/12/22/LOTTEdesign27",
+      "source": "Japan Institute of Design Promotion (JDP)",
+      "published": "2026-12-22T00:00:00+00:00",
+      "summary": "مسابقه طراحی LOTTE Design Challenge 2027 با موضوع «Imagine the Unimagined» فراخوان داد؛ در پنج دسته برندینگ، طراحی فضا، بسته‌بندی، طراحی کاراکتر و کمپین. شرکت فقط برای دانشجویان کارشناسی و کارشناسی ارشد و فارغ‌التحصیلان سه سال اخیر ساکن ژاپن یا کره، به‌صورت فردی یا تیمی تا دو نفر، ممکن است. آثار از ۱۸ ژانویه تا ۳ فوریه ۲۰۲۷ پذیرفته می‌شوند و مجموع جوایز ۵۷ میلیون وون کره به ۱۹ تیم می‌رسد. سایت رسمی: https://www.lottedesignchallenge.com/",
+      "keywords": [
+        "مسابقه طراحی",
+        "طراحی صنعتی",
+        "فراخوان"
+      ],
+      "category": "مسابقات طراحی",
+      "importance": "متوسط",
+      "is_open_call": true,
+      "deadline": "3 February 2027",
+      "first_seen": "2026-12-27T00:00:00+00:00",
+      "last_seen": "2026-12-26T22:30:51.914552+00:00"
+    },
     {
       "title": "آغاز دریافت آثار برای مسابقه Ohio Wetlands Habitat Stamp",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOalQxY2lUNEFsc0djdVQ3Z0hjR0JXeEZ3aFNlcFgxZy1IUEd4R3p4NmcyLTRWMmNTblUwcGRTTm1pYWZ3TjVoM29HR0FHVHJYTm9LX2UwMDdWM0FSR2ppRFBZSF9NV1pLdlJ1VlFQYXRwYk1BQUp4cVpmN3dkT0xXUTFpT0EzZHFoYnotX0hKTElSVkotcG1scUVRa0lEMzl1NjdKSkFJaHc?oc=5",
@@ -92,5 +110,24 @@
       "last_seen": "2026-12-25T00:46:45.773076+00:00"
     }
   ],
-  "en": []
+  "en": [
+    {
+      "title": "LOTTE Design Challenge 2027 — A Design Competition for Emerging Designers in Japan and Korea",
+      "url": "https://www.jidp.or.jp/en/2026/12/22/LOTTEdesign27",
+      "source": "Japan Institute of Design Promotion (JDP)",
+      "published": "2026-12-22T00:00:00+00:00",
+      "summary": "The LOTTE Design Challenge 2027, themed \"Imagine the Unimagined\", is open for entries in Branding, Spatial Design, Packaging, Character Design and Campaign Design. Eligibility is limited to undergraduate/graduate students and graduates within the past 3 years residing in Japan or Korea only, as individuals or teams of up to 2. Entries are accepted 18 January – 3 February 2027, with total prizes of KRW 57 million to 19 teams. Official site: https://www.lottedesignchallenge.com/",
+      "keywords": [
+        "design competition",
+        "industrial design",
+        "call for entries"
+      ],
+      "category": "Design Competitions",
+      "importance": "Medium",
+      "is_open_call": true,
+      "deadline": "3 February 2027",
+      "first_seen": "2026-12-27T00:00:00+00:00",
+      "last_seen": "2026-12-26T22:30:51.914552+00:00"
+    }
+  ]
 }
