@@ -54,6 +54,11 @@ RSS_SOURCES = [
         "url": "https://www.dezeen.com/jobs/feed/",
         "enabled": False,  # optional — set True to enable
     },
+    {
+        "name": "Festivart",
+        "url": "https://www.festivart.ir/tag/%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C-%D8%B5%D9%86%D8%B9%D8%AA%DB%8C/feed/",
+        "enabled": True,  # industrial design tag feed; Persian call-for-entries aggregator
+    },
 ]
 
 # Sources without RSS — scraped with requests + BeautifulSoup

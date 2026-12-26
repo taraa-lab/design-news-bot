@@ -82,6 +82,12 @@
       "url": "https://www.dezeen.com/competitions/feed/",
       "enabled": true,
       "note": "competitions"
+    },
+    {
+      "name": "Festivart",
+      "url": "https://www.festivart.ir/tag/%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C-%D8%B5%D9%86%D8%B9%D8%AA%DB%8C/feed/",
+      "enabled": true,
+      "note": "industrial design tag feed; Persian call-for-entries aggregator"
     }
   ],
   "scrape": [
