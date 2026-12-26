@@ -1,133 +1,385 @@
 {
-  "updated_at": "2026-12-26T22:30:51.914552+00:00",
-  "fa": [
-    {
-      "title": "فراخوان مسابقه طراحی LOTTE Design Challenge 2027 (ژاپن و کره)",
-      "url": "https://www.jidp.or.jp/en/2026/12/22/LOTTEdesign27",
-      "source": "Japan Institute of Design Promotion (JDP)",
-      "published": "2026-12-22T00:00:00+00:00",
-      "summary": "مسابقه طراحی LOTTE Design Challenge 2027 با موضوع «Imagine the Unimagined» فراخوان داد؛ در پنج دسته برندینگ، طراحی فضا، بسته‌بندی، طراحی کاراکتر و کمپین. شرکت فقط برای دانشجویان کارشناسی و کارشناسی ارشد و فارغ‌التحصیلان سه سال اخیر ساکن ژاپن یا کره، به‌صورت فردی یا تیمی تا دو نفر، ممکن است. آثار از ۱۸ ژانویه تا ۳ فوریه ۲۰۲۷ پذیرفته می‌شوند و مجموع جوایز ۵۷ میلیون وون کره به ۱۹ تیم می‌رسد. سایت رسمی: https://www.lottedesignchallenge.com/",
-      "keywords": [
-        "مسابقه طراحی",
-        "طراحی صنعتی",
-        "فراخوان"
-      ],
-      "category": "مسابقات طراحی",
-      "importance": "متوسط",
-      "is_open_call": true,
-      "deadline": "3 February 2027",
-      "first_seen": "2026-12-27T00:00:00+00:00",
-      "last_seen": "2026-12-26T22:30:51.914552+00:00"
-    },
-    {
-      "title": "آغاز دریافت آثار برای مسابقه Ohio Wetlands Habitat Stamp",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOalQxY2lUNEFsc0djdVQ3Z0hjR0JXeEZ3aFNlcFgxZy1IUEd4R3p4NmcyLTRWMmNTblUwcGRTTm1pYWZ3TjVoM29HR0FHVHJYTm9LX2UwMDdWM0FSR2ppRFBZSF9NV1pLdlJ1VlFQYXRwYk1BQUp4cVpmN3dkT0xXUTFpT0EzZHFoYnotX0hKTElSVkotcG1scUVRa0lEMzl1NjdKSkFJaHc?oc=5",
-      "source": "Delaware Gazette",
-      "published": "2026-12-26T21:00:00+00:00",
-      "summary": "ثبت‌نام و پذیرش آثار برای مسابقه طراحی Ohio Wetlands Habitat Stamp آغاز شد و طراحان می‌توانند آثار خود را ارسال کنند. این رقابت به طراحی تمبرهای مرتبط با زیستگاه‌های طبیعی می‌پردازد. آثار برتر برای چاپ تمبر رسمی استفاده خواهند شد.",
-      "keywords": [
-        "مسابقه طراحی",
-        "طراحی تمبر",
-        "محیط زیست"
-      ],
-      "category": "مسابقات طراحی",
-      "importance": "متوسط",
-      "is_open_call": true,
-      "deadline": "",
-      "first_seen": "2026-12-26T22:11:30.934633+00:00",
-      "last_seen": "2026-12-26T22:11:30.934633+00:00"
-    },
-    {
-      "title": "آغاز مسابقه طراحی کیت Werder Bremen در FIFA Kit Creator",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUE9GYUxLR3Q3MW8taDc0N2FUWjBvZTRzSmVfQmowb0p1dE16c1VhZEtVRHJHbzFvYm1WOUZ6RXNCVk5zempncEZJOG5nZWdnbnFzc2ZabXZzenBKUW5nOFM3MnFWRHF0UHVyeDNXN2JNb2FMSGY1bDJyLUtudW1yTVEwUi1ub2l2WGp0bFZqUzZESTE3V1ZlMFdFRWxJa003LUFONVdpZUdLUm9YZUNkY3lNUzBXZw?oc=5",
-      "source": "Footy Headlines",
-      "published": "2026-12-24T23:41:00+00:00",
-      "summary": "علاقه‌مندان می‌توانند با ثبت‌نام در FIFA Kit Creator در رقابت طراحی کیت Werder Bremen شرکت کنند. این مسابقه فرصتی برای ارائه طرح‌های پیشنهادی لباس کریسمس باشگاه ورزشی است. برترین طرح‌ها با رأی کاربران و داوران گزینش خواهند شد.",
-      "keywords": [
-        "طراحی کیت",
-        "طراحی لباس",
-        "مسابقه طراحی"
-      ],
-      "category": "مسابقات طراحی",
-      "importance": "متوسط",
-      "is_open_call": true,
-      "deadline": "",
-      "first_seen": "2026-12-25T00:46:45.773076+00:00",
-      "last_seen": "2026-12-25T10:24:19.809669+00:00"
-    },
-    {
-      "title": "آغاز ثبت‌نام در جوایز خلاقیت Storyboard18 برای سال ۲۰۲۶",
-      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQVXkycFk1a09EdmltZXR6ZHlDZHhKWjYxRHJER1RpWmF0R3NlSmRvVnJ3djExeF9fajR6OTZYbmZWZ09zZzd4RjBPY3p1THNfMGlNcHhuOGFyR3RFbm44QTRucmo4Vnl6UW1nbC1xd0FYZkpiYU9LY2paZ0F4ZWlvZ0ZId2lESXJNdjUzYm1ObWR6d1RpcmM4X19nRF9KTlRNNzIxVEVlODJVT2VhWlNYazBJWE4zRDNIZkhlVXEwWndvSEVJMWRPazdKdUdHdEl3YkJfZlFFQ1dSUF93aG5Ud0JZOXRCSUY4UUdYOUhaMmQzQdIB9wFBVV95cUxQVk1OOGdHTDFBZVAwSzNld2NRdS00OXRUVERBU0pyWDBRc2ZJel9YUFpFU1NkMlBOd3pWQ3hCemV5Z3dVUGtBMGtvYzh4ak9vSWdfRnA1dDl0SmRfc1VyZGtXS0oxS0pYZ2d4ZGNVU19wR01wMmJieVBINy1JcEhuQ1Bxem1IbWZZNDRJaEJ2WWtPWUh0Vzhjb1NNQVRISTBCc3E2bDVXelBMSDFiVFAxaXVGQU5QLVNGWWZiREY0WFlqQUp4dDZOVFF2UXhLMjFpV2JfZWc4NFNyeVZHMnFUTU5oU0FEbEVfOWdNTDgzRF9qY0JMZjc0?oc=5",
-      "source": "Storyboard18",
-      "published": "2026-12-24T09:59:15+00:00",
-      "summary": "ثبت‌نام در بخش‌های مختلف Storyboard18 Awards for Creativity 2026 آغاز شد و مهلت تخفیف ثبت‌نام زودهنگام تا ۱۰ ژانویه است. علاقه مندان می‌توانند آثار خلاقانه خود را ارسال کنند. این رویداد از پروژه‌های برتر تجلیل می‌کند.",
-      "keywords": [
-        "خلاقیت",
-        "جایزه طراحی",
-        "ثبت‌نام"
-      ],
-      "category": "جوایز طراحی",
-      "importance": "متوسط",
-      "is_open_call": true,
-      "deadline": "January 10",
-      "first_seen": "2026-12-25T00:46:45.773076+00:00",
-      "last_seen": "2026-12-25T01:34:08.275806+00:00"
-    },
-    {
-      "title": "فراخوان کارگاه Teens Meet Cinema در رویداد TIFF 2027",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBHWTVzZGg1RWI1bkdOMjNSQ01WMko1VkxaTW1sbW9lbU9VRmVNU1ZWcURfWHlHd3JGN3RXanhqUWpuWDBEZjBkaUdVOGRqMDFtM01v?oc=5",
-      "source": "39th Tokyo International Film Festival",
-      "published": "2026-12-25T00:07:37+00:00",
-      "summary": "فراخوان ثبت‌نام در کارگاه آموزشی Teens Meet Cinema برای جشنواره TIFF 2027 اعلام شد. در این برنامه Fujimoto Akio به عنوان منتور اصلی حضور خواهد داشت. این رویداد فرصتی برای آموزش فیلم‌سازی به نوجوانان است.",
-      "keywords": [
-        "کارگاه آموزشی",
-        "سینما",
-        "آموزش"
-      ],
-      "category": "آموزش طراحی",
-      "importance": "متوسط",
-      "is_open_call": true,
-      "deadline": "",
-      "first_seen": "2026-12-25T01:34:08.275806+00:00",
-      "last_seen": "2026-12-25T01:34:08.275806+00:00"
-    },
-    {
-      "title": "فراخوان طراحی کارت تبریک تعطیلات فرماندار Alaska",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTGxFcG9vTmpMbTJjNzFDakdLYnlzdUlUTzZyRWt4TDRxcDZYU2VlY0hXTGV1dGd4OTRlcVBOS0hIUW1yZ2F0U2FTWlc4eW5DaHhiaVN1eXhwb1djWGpYNkFtRnhWRkJpcmptc01tajNoZVd1MXZFQU5ZQzhzeFMyR2w2OEF4MFVoTFNJRW5QZDJhUHp4aWZfYlRqRXJjYVND?oc=5",
-      "source": "Alaska Public Media",
-      "published": "2026-12-24T19:41:00+00:00",
-      "summary": "فرماندار Alaska از علاقه مندان دعوت کرده است تا کارت تبریک تعطیلات بعدی او را طراحی کنند. طراحان می‌توانند آثار خود را طبق دستورالعمل منتشرشده ارسال کنند. اطلاعات ثبت‌نام در فراخوان رسمی اعلام شده است.",
-      "keywords": [
-        "فراخوان",
-        "مسابقه طراحی",
-        "کارت تبریک"
-      ],
-      "category": "مسابقات طراحی",
-      "importance": "متوسط",
-      "is_open_call": true,
-      "deadline": "",
-      "first_seen": "2026-12-24T23:34:37.376343+00:00",
-      "last_seen": "2026-12-25T00:46:45.773076+00:00"
-    }
-  ],
-  "en": [
-    {
-      "title": "LOTTE Design Challenge 2027 — A Design Competition for Emerging Designers in Japan and Korea",
-      "url": "https://www.jidp.or.jp/en/2026/12/22/LOTTEdesign27",
-      "source": "Japan Institute of Design Promotion (JDP)",
-      "published": "2026-12-22T00:00:00+00:00",
-      "summary": "The LOTTE Design Challenge 2027, themed \"Imagine the Unimagined\", is open for entries in Branding, Spatial Design, Packaging, Character Design and Campaign Design. Eligibility is limited to undergraduate/graduate students and graduates within the past 3 years residing in Japan or Korea only, as individuals or teams of up to 2. Entries are accepted 18 January – 3 February 2027, with total prizes of KRW 57 million to 19 teams. Official site: https://www.lottedesignchallenge.com/",
-      "keywords": [
-        "design competition",
-        "industrial design",
-        "call for entries"
-      ],
-      "category": "Design Competitions",
-      "importance": "Medium",
-      "is_open_call": true,
-      "deadline": "3 February 2027",
-      "first_seen": "2026-12-27T00:00:00+00:00",
-      "last_seen": "2026-12-26T22:30:51.914552+00:00"
-    }
-  ]
+ "updated_at": "2026-12-27T00:00:00+00:00",
+ "fa": [
+  {
+   "title": "فراخوان جایزه طراحی محصول رد دات ۲۰۲۷ (Red Dot Award: Product Design 2027)",
+   "url": "https://www.red-dot.org/pd/dates-fees",
+   "source": "Red Dot",
+   "published": "2026-12-27T00:00:00+00:00",
+   "summary": "ثبت‌نام جایزه طراحی محصول رد دات ۲۰۲۷ در مرحله پایانی (Latecomer) تا ۱۵ ژانویه ۲۰۲۷ باز است؛ هزینه ثبت‌نام در این مرحله ۹۳۵ یورو است. داوری در مارس ۲۰۲۷، اعلام نتایج ابتدای آوریل و مراسم اهدای جوایز ۱۳ ژوئیه ۲۰۲۷ در اسن برگزار می‌شود.",
+   "keywords": [
+    "مسابقه طراحی",
+    "طراحی صنعتی",
+    "فراخوان"
+   ],
+   "category": "مسابقات طراحی",
+   "importance": "متوسط",
+   "is_open_call": true,
+   "deadline": "15 January 2027",
+   "first_seen": "2026-12-26T22:41:03.521383+00:00",
+   "last_seen": "2026-12-26T22:41:03.521383+00:00"
+  },
+  {
+   "title": "فراخوان جایزه طراحی سی‌آیدیا ۲۰۲۷ (C-IDEA Design Award 2027)",
+   "url": "https://wdo.org/organizer/c-idea-design-award/",
+   "source": "C-IDEA Design Union",
+   "published": "2026-12-27T00:00:00+00:00",
+   "summary": "جایزه طراحی سی‌آیدیا ۲۰۲۷، مسابقه بین‌المللی داوری‌شده در رشته‌های طراحی صنعتی، ارتباطات، معماری، داخلی، مد و رسانه نو، تا ۳۱ ژانویه ۲۰۲۷ برای ارسال اثر باز است. اولین اثر دانشجویی رایگان است؛ هزینه حرفه‌ای در مرحله عادی ۵۰ یورو. نامزدها فوریه ۲۰۲۷ و برندگان مارس ۲۰۲۷ اعلام می‌شوند.",
+   "keywords": [
+    "مسابقه طراحی",
+    "طراحی صنعتی",
+    "فراخوان"
+   ],
+   "category": "مسابقات طراحی",
+   "importance": "متوسط",
+   "is_open_call": true,
+   "deadline": "31 January 2027",
+   "first_seen": "2026-12-26T22:41:03.521383+00:00",
+   "last_seen": "2026-12-26T22:41:03.521383+00:00"
+  },
+  {
+   "title": "فراخوان جایزه دانشجویی طراحی آی‌اف ۲۰۲۷ (iF DESIGN STUDENT AWARD 2027)",
+   "url": "https://ifdesign.com/en/if-design-student-award",
+   "source": "iF Design",
+   "published": "2026-12-27T00:00:00+00:00",
+   "summary": "جایزه دانشجویی طراحی آی‌اف ۲۰۲۷ برای دانشجویان سراسر جهان باز است و ثبت‌نام رایگان است؛ مهلت ارسال تا ۳ فوریه ۲۰۲۷. هر سال بیش از ۷٬۰۰۰ اثر دریافت می‌شود و برندگان در مجموع ۵۰٬۰۰۰ یورو جایزه می‌گیرند. داوری آنلاین ۱۰ تا ۱۹ مارس، داوری نهایی ۲۳ آوریل در برلین و مراسم اهدای جوایز ژوئن ۲۰۲۷ در نیویورک برگزار می‌شود. (جایزه اصلی iF DESIGN AWARD 2027 بسته شده و در این فهرست نیست.)",
+   "keywords": [
+    "مسابقه طراحی",
+    "طراحی صنعتی",
+    "فراخوان"
+   ],
+   "category": "مسابقات طراحی",
+   "importance": "متوسط",
+   "is_open_call": true,
+   "deadline": "3 February 2027",
+   "first_seen": "2026-12-26T22:41:03.521383+00:00",
+   "last_seen": "2026-12-26T22:41:03.521383+00:00"
+  },
+  {
+   "title": "فراخوان مسابقه طراحی LOTTE Design Challenge 2027 (ژاپن و کره)",
+   "url": "https://www.jidp.or.jp/en/2026/12/22/LOTTEdesign27",
+   "source": "Japan Institute of Design Promotion (JDP)",
+   "published": "2026-12-22T00:00:00+00:00",
+   "summary": "مسابقه طراحی LOTTE Design Challenge 2027 با موضوع «Imagine the Unimagined» فراخوان داد؛ در پنج دسته برندینگ، طراحی فضا، بسته‌بندی، طراحی کاراکتر و کمپین. شرکت فقط برای دانشجویان کارشناسی و کارشناسی ارشد و فارغ‌التحصیلان سه سال اخیر ساکن ژاپن یا کره، به‌صورت فردی یا تیمی تا دو نفر، ممکن است. آثار از ۱۸ ژانویه تا ۳ فوریه ۲۰۲۷ پذیرفته می‌شوند و مجموع جوایز ۵۷ میلیون وون کره به ۱۹ تیم می‌رسد. سایت رسمی: https://www.lottedesignchallenge.com/",
+   "keywords": [
+    "مسابقه طراحی",
+    "طراحی صنعتی",
+    "فراخوان"
+   ],
+   "category": "مسابقات طراحی",
+   "importance": "متوسط",
+   "is_open_call": true,
+   "deadline": "3 February 2027",
+   "first_seen": "2026-12-27T00:00:00+00:00",
+   "last_seen": "2026-12-26T22:30:51.914552+00:00"
+  },
+  {
+   "title": "فراخوان جایزه طراحی ای‌ دیزاین ۲۰۲۶–۲۰۲۷ (A' Design Award 2026–2027)",
+   "url": "https://competition.adesignaward.com/design-award-dates.html",
+   "source": "A' Design Award",
+   "published": "2026-12-27T00:00:00+00:00",
+   "summary": "ثبت‌نام و ارسال اثر به جایزه طراحی ای‌ (A' Design Award) برای دوره ۲۰۲۶–۲۰۲۷ باز است؛ ثبت‌نام، آپلود و دریافت امتیاز اولیه رایگان است و هزینه نامزدی فقط پس از قبولی در ارزیابی اولیه پرداخت می‌شود. مهلت پایانی (Late) ۲۸ فوریه ۲۰۲۷ است و پس از آن دوره‌های تمدید Last Entry تا ۳۰ مارس و Omega تا ۷ آوریل ۲۰۲۷ ادامه دارد. نتایج ۱۵ آوریل ۲۰۲۷ اعلام می‌شود.",
+   "keywords": [
+    "مسابقه طراحی",
+    "طراحی صنعتی",
+    "فراخوان"
+   ],
+   "category": "مسابقات طراحی",
+   "importance": "متوسط",
+   "is_open_call": true,
+   "deadline": "28 February 2027",
+   "first_seen": "2026-12-26T22:41:03.521383+00:00",
+   "last_seen": "2026-12-26T22:41:03.521383+00:00"
+  },
+  {
+   "title": "فراخوان جوایز طراحی کور۷۷ ۲۰۲۷ (Core77 Design Awards 2027)",
+   "url": "https://designawards.core77.com/",
+   "source": "Core77",
+   "published": "2026-12-27T00:00:00+00:00",
+   "summary": "جوایز طراحی کور۷۷ ۲۰۲۷ از ۲۲ دسامبر ۲۰۲۶ برای ارسال اثر باز است؛ پایان قیمت زودهنگام ۲۹ ژانویه، پایان مرحله عادی ۵ مارس و مهلت نهایی ۲ آوریل ۲۰۲۷. برای حرفه‌ای‌ها و دانشجویان سراسر جهان، در ۲۰ رشته طراحی؛ آثار باید بین ۱ ژانویه ۲۰۲۶ تا ۲ آوریل ۲۰۲۷ تکمیل شده باشند.",
+   "keywords": [
+    "مسابقه طراحی",
+    "طراحی صنعتی",
+    "فراخوان"
+   ],
+   "category": "مسابقات طراحی",
+   "importance": "متوسط",
+   "is_open_call": true,
+   "deadline": "2 April 2027",
+   "first_seen": "2026-12-26T22:41:03.521383+00:00",
+   "last_seen": "2026-12-26T22:41:03.521383+00:00"
+  },
+  {
+   "title": "فراخوان جایزه رد دات برای کانسپت طراحی ۲۰۲۷ (Red Dot Award: Design Concept 2027)",
+   "url": "https://www.red-dot.org/design-concept/dates-fees",
+   "source": "Red Dot",
+   "published": "2026-12-27T00:00:00+00:00",
+   "summary": "ثبت‌نام جایزه رد دات برای کانسپت طراحی ۲۰۲۷ از ۱ دسامبر ۲۰۲۶ باز است؛ مرحله زودهنگام تا ۲۰ ژانویه، مرحله عادی تا ۱۷ مارس و مرحله پایانی تا ۲۸ آوریل ۲۰۲۷. داوری در مه، اعلام نتایج در ژوئن و مراسم اهدای جوایز ۳۰ سپتامبر ۲۰۲۷ در سنگاپور برگزار می‌شود.",
+   "keywords": [
+    "مسابقه طراحی",
+    "طراحی صنعتی",
+    "فراخوان"
+   ],
+   "category": "مسابقات طراحی",
+   "importance": "متوسط",
+   "is_open_call": true,
+   "deadline": "28 April 2027",
+   "first_seen": "2026-12-26T22:41:03.521383+00:00",
+   "last_seen": "2026-12-26T22:41:03.521383+00:00"
+  },
+  {
+   "title": "فراخوان جایزه رد دات برای برند و طراحی ارتباطات ۲۰۲۷ (Red Dot Award: Brands & Communication Design 2027)",
+   "url": "https://www.red-dot.org/bcd/dates-fees",
+   "source": "Red Dot",
+   "published": "2026-12-27T00:00:00+00:00",
+   "summary": "ثبت‌نام جایزه رد دات برای برند و طراحی ارتباطات ۲۰۲۷ از ۲۵ ژانویه ۲۰۲۷ آغاز می‌شود؛ مرحله زودهنگام ۲۵ ژانویه تا ۱۹ فوریه (۲۵۰ یورو)، مرحله عادی تا ۲۳ آوریل و مرحله پایانی تا ۱۴ مه ۲۰۲۷. داوری در ژوئن و مراسم اهدای جوایز ۲۳ نوامبر ۲۰۲۷ در اسن برگزار می‌شود.",
+   "keywords": [
+    "مسابقه طراحی",
+    "طراحی صنعتی",
+    "فراخوان"
+   ],
+   "category": "مسابقات طراحی",
+   "importance": "متوسط",
+   "is_open_call": true,
+   "deadline": "14 May 2027",
+   "first_seen": "2026-12-26T22:41:03.521383+00:00",
+   "last_seen": "2026-12-26T22:41:03.521383+00:00"
+  },
+  {
+   "title": "آغاز دریافت آثار برای مسابقه Ohio Wetlands Habitat Stamp",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOalQxY2lUNEFsc0djdVQ3Z0hjR0JXeEZ3aFNlcFgxZy1IUEd4R3p4NmcyLTRWMmNTblUwcGRTTm1pYWZ3TjVoM29HR0FHVHJYTm9LX2UwMDdWM0FSR2ppRFBZSF9NV1pLdlJ1VlFQYXRwYk1BQUp4cVpmN3dkT0xXUTFpT0EzZHFoYnotX0hKTElSVkotcG1scUVRa0lEMzl1NjdKSkFJaHc?oc=5",
+   "source": "Delaware Gazette",
+   "published": "2026-12-26T21:00:00+00:00",
+   "summary": "ثبت‌نام و پذیرش آثار برای مسابقه طراحی Ohio Wetlands Habitat Stamp آغاز شد و طراحان می‌توانند آثار خود را ارسال کنند. این رقابت به طراحی تمبرهای مرتبط با زیستگاه‌های طبیعی می‌پردازد. آثار برتر برای چاپ تمبر رسمی استفاده خواهند شد.",
+   "keywords": [
+    "مسابقه طراحی",
+    "طراحی تمبر",
+    "محیط زیست"
+   ],
+   "category": "مسابقات طراحی",
+   "importance": "متوسط",
+   "is_open_call": true,
+   "deadline": "",
+   "first_seen": "2026-12-26T22:11:30.934633+00:00",
+   "last_seen": "2026-12-26T22:11:30.934633+00:00"
+  },
+  {
+   "title": "آغاز مسابقه طراحی کیت Werder Bremen در FIFA Kit Creator",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUE9GYUxLR3Q3MW8taDc0N2FUWjBvZTRzSmVfQmowb0p1dE16c1VhZEtVRHJHbzFvYm1WOUZ6RXNCVk5zempncEZJOG5nZWdnbnFzc2ZabXZzenBKUW5nOFM3MnFWRHF0UHVyeDNXN2JNb2FMSGY1bDJyLUtudW1yTVEwUi1ub2l2WGp0bFZqUzZESTE3V1ZlMFdFRWxJa003LUFONVdpZUdLUm9YZUNkY3lNUzBXZw?oc=5",
+   "source": "Footy Headlines",
+   "published": "2026-12-24T23:41:00+00:00",
+   "summary": "علاقه‌مندان می‌توانند با ثبت‌نام در FIFA Kit Creator در رقابت طراحی کیت Werder Bremen شرکت کنند. این مسابقه فرصتی برای ارائه طرح‌های پیشنهادی لباس کریسمس باشگاه ورزشی است. برترین طرح‌ها با رأی کاربران و داوران گزینش خواهند شد.",
+   "keywords": [
+    "طراحی کیت",
+    "طراحی لباس",
+    "مسابقه طراحی"
+   ],
+   "category": "مسابقات طراحی",
+   "importance": "متوسط",
+   "is_open_call": true,
+   "deadline": "",
+   "first_seen": "2026-12-25T00:46:45.773076+00:00",
+   "last_seen": "2026-12-25T10:24:19.809669+00:00"
+  },
+  {
+   "title": "آغاز ثبت‌نام در جوایز خلاقیت Storyboard18 برای سال ۲۰۲۶",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQVXkycFk1a09EdmltZXR6ZHlDZHhKWjYxRHJER1RpWmF0R3NlSmRvVnJ3djExeF9fajR6OTZYbmZWZ09zZzd4RjBPY3p1THNfMGlNcHhuOGFyR3RFbm44QTRucmo4Vnl6UW1nbC1xd0FYZkpiYU9LY2paZ0F4ZWlvZ0ZId2lESXJNdjUzYm1ObWR6d1RpcmM4X19nRF9KTlRNNzIxVEVlODJVT2VhWlNYazBJWE4zRDNIZkhlVXEwWndvSEVJMWRPazdKdUdHdEl3YkJfZlFFQ1dSUF93aG5Ud0JZOXRCSUY4UUdYOUhaMmQzQdIB9wFBVV95cUxQVk1OOGdHTDFBZVAwSzNld2NRdS00OXRUVERBU0pyWDBRc2ZJel9YUFpFU1NkMlBOd3pWQ3hCemV5Z3dVUGtBMGtvYzh4ak9vSWdfRnA1dDl0SmRfc1VyZGtXS0oxS0pYZ2d4ZGNVU19wR01wMmJieVBINy1JcEhuQ1Bxem1IbWZZNDRJaEJ2WWtPWUh0Vzhjb1NNQVRISTBCc3E2bDVXelBMSDFiVFAxaXVGQU5QLVNGWWZiREY0WFlqQUp4dDZOVFF2UXhLMjFpV2JfZWc4NFNyeVZHMnFUTU5oU0FEbEVfOWdNTDgzRF9qY0JMZjc0?oc=5",
+   "source": "Storyboard18",
+   "published": "2026-12-24T09:59:15+00:00",
+   "summary": "ثبت‌نام در بخش‌های مختلف Storyboard18 Awards for Creativity 2026 آغاز شد و مهلت تخفیف ثبت‌نام زودهنگام تا ۱۰ ژانویه است. علاقه مندان می‌توانند آثار خلاقانه خود را ارسال کنند. این رویداد از پروژه‌های برتر تجلیل می‌کند.",
+   "keywords": [
+    "خلاقیت",
+    "جایزه طراحی",
+    "ثبت‌نام"
+   ],
+   "category": "جوایز طراحی",
+   "importance": "متوسط",
+   "is_open_call": true,
+   "deadline": "January 10",
+   "first_seen": "2026-12-25T00:46:45.773076+00:00",
+   "last_seen": "2026-12-25T01:34:08.275806+00:00"
+  },
+  {
+   "title": "فراخوان کارگاه Teens Meet Cinema در رویداد TIFF 2027",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBHWTVzZGg1RWI1bkdOMjNSQ01WMko1VkxaTW1sbW9lbU9VRmVNU1ZWcURfWHlHd3JGN3RXanhqUWpuWDBEZjBkaUdVOGRqMDFtM01v?oc=5",
+   "source": "39th Tokyo International Film Festival",
+   "published": "2026-12-25T00:07:37+00:00",
+   "summary": "فراخوان ثبت‌نام در کارگاه آموزشی Teens Meet Cinema برای جشنواره TIFF 2027 اعلام شد. در این برنامه Fujimoto Akio به عنوان منتور اصلی حضور خواهد داشت. این رویداد فرصتی برای آموزش فیلم‌سازی به نوجوانان است.",
+   "keywords": [
+    "کارگاه آموزشی",
+    "سینما",
+    "آموزش"
+   ],
+   "category": "آموزش طراحی",
+   "importance": "متوسط",
+   "is_open_call": true,
+   "deadline": "",
+   "first_seen": "2026-12-25T01:34:08.275806+00:00",
+   "last_seen": "2026-12-25T01:34:08.275806+00:00"
+  },
+  {
+   "title": "فراخوان طراحی کارت تبریک تعطیلات فرماندار Alaska",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTGxFcG9vTmpMbTJjNzFDakdLYnlzdUlUTzZyRWt4TDRxcDZYU2VlY0hXTGV1dGd4OTRlcVBOS0hIUW1yZ2F0U2FTWlc4eW5DaHhiaVN1eXhwb1djWGpYNkFtRnhWRkJpcmptc01tajNoZVd1MXZFQU5ZQzhzeFMyR2w2OEF4MFVoTFNJRW5QZDJhUHp4aWZfYlRqRXJjYVND?oc=5",
+   "source": "Alaska Public Media",
+   "published": "2026-12-24T19:41:00+00:00",
+   "summary": "فرماندار Alaska از علاقه مندان دعوت کرده است تا کارت تبریک تعطیلات بعدی او را طراحی کنند. طراحان می‌توانند آثار خود را طبق دستورالعمل منتشرشده ارسال کنند. اطلاعات ثبت‌نام در فراخوان رسمی اعلام شده است.",
+   "keywords": [
+    "فراخوان",
+    "مسابقه طراحی",
+    "کارت تبریک"
+   ],
+   "category": "مسابقات طراحی",
+   "importance": "متوسط",
+   "is_open_call": true,
+   "deadline": "",
+   "first_seen": "2026-12-24T23:34:37.376343+00:00",
+   "last_seen": "2026-12-25T00:46:45.773076+00:00"
+  }
+ ],
+ "en": [
+  {
+   "title": "Red Dot Award: Product Design 2027 — Call for Entries",
+   "url": "https://www.red-dot.org/pd/dates-fees",
+   "source": "Red Dot",
+   "published": "2026-12-27T00:00:00+00:00",
+   "summary": "Registration for the Red Dot Award: Product Design 2027 is open in the latecomer phase until 15 January 2027 (latecomer fee €935). Jury session in March 2027, results early April, awards ceremony 13 July 2027 in Essen.",
+   "keywords": [
+    "design competition",
+    "industrial design",
+    "call for entries"
+   ],
+   "category": "Design Competitions",
+   "importance": "Medium",
+   "is_open_call": true,
+   "deadline": "15 January 2027",
+   "first_seen": "2026-12-26T22:41:03.521383+00:00",
+   "last_seen": "2026-12-26T22:41:03.521383+00:00"
+  },
+  {
+   "title": "C-IDEA Design Award 2027 — Call for Entries",
+   "url": "https://wdo.org/organizer/c-idea-design-award/",
+   "source": "C-IDEA Design Union",
+   "published": "2026-12-27T00:00:00+00:00",
+   "summary": "The C-IDEA Design Award 2027, an international juried competition in industrial, communication, architecture, interior, fashion and new-media design, is open for entries until 31 January 2027. A student's first entry is free; the regular professional fee is €50. Nominees are announced in February 2027 and winners in March 2027.",
+   "keywords": [
+    "design competition",
+    "industrial design",
+    "call for entries"
+   ],
+   "category": "Design Competitions",
+   "importance": "Medium",
+   "is_open_call": true,
+   "deadline": "31 January 2027",
+   "first_seen": "2026-12-26T22:41:03.521383+00:00",
+   "last_seen": "2026-12-26T22:41:03.521383+00:00"
+  },
+  {
+   "title": "iF DESIGN STUDENT AWARD 2027 — Call for Entries",
+   "url": "https://ifdesign.com/en/if-design-student-award",
+   "source": "iF Design",
+   "published": "2026-12-27T00:00:00+00:00",
+   "summary": "The iF DESIGN STUDENT AWARD 2027 is open to students worldwide and entry is free; submission deadline 3 February 2027. Over 7,000 entries a year; winners share EUR 50,000 in prize money. Online jury 10–19 March 2027, final jury 23 April in Berlin, awards ceremony June 2027 in New York. (The main iF DESIGN AWARD 2027 is closed and is not listed.)",
+   "keywords": [
+    "design competition",
+    "industrial design",
+    "call for entries"
+   ],
+   "category": "Design Competitions",
+   "importance": "Medium",
+   "is_open_call": true,
+   "deadline": "3 February 2027",
+   "first_seen": "2026-12-26T22:41:03.521383+00:00",
+   "last_seen": "2026-12-26T22:41:03.521383+00:00"
+  },
+  {
+   "title": "LOTTE Design Challenge 2027 — A Design Competition for Emerging Designers in Japan and Korea",
+   "url": "https://www.jidp.or.jp/en/2026/12/22/LOTTEdesign27",
+   "source": "Japan Institute of Design Promotion (JDP)",
+   "published": "2026-12-22T00:00:00+00:00",
+   "summary": "The LOTTE Design Challenge 2027, themed \"Imagine the Unimagined\", is open for entries in Branding, Spatial Design, Packaging, Character Design and Campaign Design. Eligibility is limited to undergraduate/graduate students and graduates within the past 3 years residing in Japan or Korea only, as individuals or teams of up to 2. Entries are accepted 18 January – 3 February 2027, with total prizes of KRW 57 million to 19 teams. Official site: https://www.lottedesignchallenge.com/",
+   "keywords": [
+    "design competition",
+    "industrial design",
+    "call for entries"
+   ],
+   "category": "Design Competitions",
+   "importance": "Medium",
+   "is_open_call": true,
+   "deadline": "3 February 2027",
+   "first_seen": "2026-12-27T00:00:00+00:00",
+   "last_seen": "2026-12-26T22:30:51.914552+00:00"
+  },
+  {
+   "title": "A' Design Award 2026–2027 — Call for Entries",
+   "url": "https://competition.adesignaward.com/design-award-dates.html",
+   "source": "A' Design Award",
+   "published": "2026-12-27T00:00:00+00:00",
+   "summary": "Registration for the A' Design Award 2026–2027 is open; registration, upload and the preliminary score are free, and the nomination fee is only paid after passing the preliminary score. Late deadline 28 February 2027, with extension periods (Last Entry until 30 March, Omega until 7 April 2027). Results announced 15 April 2027.",
+   "keywords": [
+    "design competition",
+    "industrial design",
+    "call for entries"
+   ],
+   "category": "Design Competitions",
+   "importance": "Medium",
+   "is_open_call": true,
+   "deadline": "28 February 2027",
+   "first_seen": "2026-12-26T22:41:03.521383+00:00",
+   "last_seen": "2026-12-26T22:41:03.521383+00:00"
+  },
+  {
+   "title": "Core77 Design Awards 2027 — Call for Entries",
+   "url": "https://designawards.core77.com/",
+   "source": "Core77",
+   "published": "2026-12-27T00:00:00+00:00",
+   "summary": "The Core77 Design Awards 2027 opened for entries on 22 December 2026; early bird pricing ends 29 January, regular ends 5 March, final deadline 2 April 2027. Open to professionals and students worldwide in 20 design disciplines; work must have been completed between 1 January 2026 and 2 April 2027.",
+   "keywords": [
+    "design competition",
+    "industrial design",
+    "call for entries"
+   ],
+   "category": "Design Competitions",
+   "importance": "Medium",
+   "is_open_call": true,
+   "deadline": "2 April 2027",
+   "first_seen": "2026-12-26T22:41:03.521383+00:00",
+   "last_seen": "2026-12-26T22:41:03.521383+00:00"
+  },
+  {
+   "title": "Red Dot Award: Design Concept 2027 — Call for Entries",
+   "url": "https://www.red-dot.org/design-concept/dates-fees",
+   "source": "Red Dot",
+   "published": "2026-12-27T00:00:00+00:00",
+   "summary": "Registration for the Red Dot Award: Design Concept 2027 has been open since 1 December 2026; early bird until 20 January, standard until 17 March, late entries until 28 April 2027. Judging in May 2027, results in June, awards ceremony 30 September 2027 in Singapore.",
+   "keywords": [
+    "design competition",
+    "industrial design",
+    "call for entries"
+   ],
+   "category": "Design Competitions",
+   "importance": "Medium",
+   "is_open_call": true,
+   "deadline": "28 April 2027",
+   "first_seen": "2026-12-26T22:41:03.521383+00:00",
+   "last_seen": "2026-12-26T22:41:03.521383+00:00"
+  },
+  {
+   "title": "Red Dot Award: Brands & Communication Design 2027 — Call for Entries",
+   "url": "https://www.red-dot.org/bcd/dates-fees",
+   "source": "Red Dot",
+   "published": "2026-12-27T00:00:00+00:00",
+   "summary": "Registration for the Red Dot Award: Brands & Communication Design 2027 opens 25 January 2027; early bird 25 January–19 February (€250), regular until 23 April, latecomer until 14 May 2027. Judging in June 2027, awards ceremony 23 November 2027 in Essen.",
+   "keywords": [
+    "design competition",
+    "industrial design",
+    "call for entries"
+   ],
+   "category": "Design Competitions",
+   "importance": "Medium",
+   "is_open_call": true,
+   "deadline": "14 May 2027",
+   "first_seen": "2026-12-26T22:41:03.521383+00:00",
+   "last_seen": "2026-12-26T22:41:03.521383+00:00"
+  }
+ ]
 }
