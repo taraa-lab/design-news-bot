@@ -35,6 +35,7 @@ import os
 import re
 from datetime import date, datetime, timedelta, timezone
 
+from jalali import jalali_to_gregorian as _jalali_to_gregorian
 from open_call import is_open_call_item
 
 logger = logging.getLogger(__name__)
@@ -48,6 +49,9 @@ COMP_CATS = {"جوایز طراحی", "مسابقات طراحی", "Design Award
 IMP_ORDER = {"بالا": 0, "High": 0, "متوسط": 1, "Medium": 1, "پایین": 2, "Low": 2}
 
 # ── deadline parsing (conservative: a year is always required) ──────
+# Jalali -> Gregorian conversion lives in jalali.py (shared with the
+# display formatting); _jalali_to_gregorian is kept as its local name
+# so parse_deadline below is unchanged.
 _FA_DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
 _EN_MONTHS = {m: i + 1 for i, m in enumerate(
     ["january", "february", "march", "april", "may", "june", "july",
@@ -60,34 +64,6 @@ _FA_GREG_MONTHS = {"ژانویه": 1, "فوریه": 2, "مارس": 3, "آوری�
 _JALALI_MONTHS = {"فروردین": 1, "اردیبهشت": 2, "خرداد": 3, "تیر": 4,
                   "مرداد": 5, "شهریور": 6, "مهر": 7, "آبان": 8, "آذر": 9,
                   "دی": 10, "بهمن": 11, "اسفند": 12}
-
-
-def _jalali_to_gregorian(jy, jm, jd):
-    """Jalali -> Gregorian date (standard arithmetic algorithm)."""
-    jy += 1595
-    days = -355668 + 365 * jy + (jy // 33) * 8 + ((jy % 33 + 3) // 4) + jd
-    days += (jm - 1) * 31 if jm < 7 else (jm - 7) * 30 + 186
-    gy = 400 * (days // 146097)
-    days %= 146097
-    if days > 36524:
-        gy += 100 * ((days - 1) // 36524)
-        days = (days - 1) % 36524
-        if days >= 365:
-            days += 1
-    gy += 4 * (days // 1461)
-    days %= 1461
-    if days > 365:
-        gy += (days - 1) // 365
-        days = (days - 1) % 365
-    gd = days + 1
-    leap = (gy % 4 == 0 and gy % 100 != 0) or gy % 400 == 0
-    month_days = [31, 29 if leap else 28, 31, 30, 31, 30,
-                  31, 31, 30, 31, 30, 31]
-    gm = 1
-    while gm <= 12 and gd > month_days[gm - 1]:
-        gd -= month_days[gm - 1]
-        gm += 1
-    return date(gy, gm, gd)
 
 
 def parse_deadline(text):

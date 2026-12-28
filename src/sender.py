@@ -15,9 +15,16 @@ after every item. A single-item broadcast keeps it once at the end
 Messages are split on item boundaries only (never inside a tag).
 """
 import os, re, html, time, logging, requests, json, threading
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from sheets import SheetsDB
+from jalali import (format_date, format_deadline, fa_digits as _fa_digits,
+                    gregorian_to_jalali, tehran_now)
+from open_calls import parse_deadline
+
+# Backward-compatible re-exports (these used to live in this module).
+__all__ = ["format_date", "format_deadline", "gregorian_to_jalali",
+           "tehran_now"]
 
 logger = logging.getLogger(__name__)
 
@@ -49,43 +56,6 @@ INTEREST_CATEGORIES = {
 }
 COMPETITION_CATS = ["جوایز طراحی", "مسابقات طراحی", "Design Awards", "Design Competitions"]
 IMPORTANCE_ORDER = {"بالا": 0, "High": 0, "متوسط": 1, "Medium": 1, "پایین": 2, "Low": 2}
-
-_JM = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"]
-_WD_FA = ["دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه", "یکشنبه"]   # datetime.weekday() order
-
-
-def gregorian_to_jalali(gy, gm, gd):
-    g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
-    gy2 = gy + 1 if gm > 2 else gy
-    days = 355666 + (365 * gy) + ((gy2 + 3) // 4) - ((gy2 + 99) // 100) + ((gy2 + 399) // 400) + gd + g_d_m[gm - 1]
-    jy = -1595 + 33 * (days // 12053)
-    days %= 12053
-    jy += 4 * (days // 1461)
-    days %= 1461
-    if days > 365:
-        jy += (days - 1) // 365
-        days = (days - 1) % 365
-    if days < 186:
-        jm, jd = 1 + days // 31, 1 + days % 31
-    else:
-        jm, jd = 7 + (days - 186) // 30, 1 + (days - 186) % 30
-    return jy, jm, jd
-
-
-def _fa_digits(s) -> str:
-    return str(s).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹"))
-
-
-def tehran_now() -> datetime:
-    return datetime.now(timezone.utc) + timedelta(hours=3, minutes=30)
-
-
-def format_date(lang: str, dt=None) -> str:
-    dt = dt or tehran_now()
-    if lang == "fa":
-        jy, jm, jd = gregorian_to_jalali(dt.year, dt.month, dt.day)
-        return f"{_WD_FA[dt.weekday()]} {_fa_digits(jd)} {_JM[jm - 1]} {_fa_digits(jy)}"
-    return dt.strftime("%a, %d %b %Y")
 
 
 def _esc(text) -> str:
@@ -132,7 +102,10 @@ def item_block(a, lang: str, channel_footer: bool = False) -> str:
     if summary:
         lines.append(f"<blockquote>{_esc(_shorten(summary, SUMMARY_MAX_CHARS))}</blockquote>")
     if getattr(a, "is_open_call", False) and getattr(a, "deadline", ""):
-        lines.append(f"⏰ {'مهلت' if lang == 'fa' else 'Deadline'}: {_esc(a.deadline)}")
+        # fa: Jalali date (original Gregorian in parentheses when the
+        # source gave one); en: original text unchanged. See jalali.py.
+        dl = format_deadline(a.deadline, lang, parse_deadline(a.deadline))
+        lines.append(f"⏰ {'مهلت' if lang == 'fa' else 'Deadline'}: {_esc(dl)}")
     meta = []
     if _hashtag(a.category):
         meta.append(f"🏷 {_hashtag(a.category)}")

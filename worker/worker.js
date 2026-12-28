@@ -837,9 +837,9 @@ async function sendPapers(env, chatId, lang, kind, messageId) {
   const shown = items.slice(0, CFP_MAX_SHOWN);
 
   const updated = [stored?.updated_at, cache?.generated_at].filter(Boolean).sort().pop() || "";
-  const date = String(updated).slice(0, 10);
+  const date = formatUpdated(String(updated).slice(0, 10), lang);
   const header = `${T.headCat.replace("{kind}", name)}\n<i>${shown.length} ${T.items}${date ? ` · ${T.updated}: ${date}` : ""}</i>`;
-  const blocks = [header, ...shown.map((a) => compItemBlock(a, T))];
+  const blocks = [header, ...shown.map((a) => compItemBlock(a, T, lang))];
   // Channel link exactly once, as the last line of the last chunk
   // (above the buttons), same as the competitions section.
   const footer = `\n${CHANNEL_URL}`;
@@ -878,14 +878,16 @@ function shorten(text, limit) {
   return (sp > 0 ? cut.slice(0, sp) : cut).replace(/[.,،؛ ]+$/, "") + "…";
 }
 
-function compItemBlock(a, T) {
+function compItemBlock(a, T, lang) {
   const title = (a.title || "").trim();
   let summary = (a.summary || "").trim();
   if (summary === title) summary = "";
   const lines = [];
   if (title) lines.push(`<b>${escHtml(title)}</b>`);
   if (summary) lines.push(escHtml(shorten(summary, 380)));
-  if (a.deadline) lines.push(`${T.deadline}: ${escHtml(a.deadline)}`);
+  // fa: Jalali deadline (original Gregorian in parentheses when the
+  // source gave one); en: original text unchanged. See formatDeadline.
+  if (a.deadline) lines.push(`${T.deadline}: ${escHtml(formatDeadline(a.deadline, lang))}`);
   lines.push(`${T.cat}: ${escHtml(a.category)}`);
   lines.push(`<a href="${escHtml(a.url).replace(/"/g, "&quot;")}">${T.link}</a>`);
   // No channel link per item: it appears once, as the last line of
@@ -1000,6 +1002,75 @@ function openCallExpired(a, nowMs) {
   return !isNaN(firstSeen) && nowMs - firstSeen > OPEN_CALLS_TTL_MS;
 }
 
+// ── Jalali (Hijri Shamsi) display — mirror of src/jalali.py ──────────
+// Persian (fa) output shows dates in Jalali with Persian digits;
+// English (en) output keeps Gregorian dates. Deadline parsing/expiry
+// above still works on the underlying Gregorian date; only the display
+// text changes here. Keep in sync with src/jalali.py; the mocked
+// harness uses the same fixed test vectors (verified against the ICU
+// Persian calendar).
+const FA_MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
+  "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+
+function faDigits(s) {
+  return String(s).replace(/[0-9]/g, (c) => "۰۱۲۳۴۵۶۷۸۹"[+c]);
+}
+
+function gregorianToJalali(gy, gm, gd) {
+  const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+  const gy2 = gm > 2 ? gy + 1 : gy;
+  let days = 355666 + 365 * gy + Math.floor((gy2 + 3) / 4)
+    - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400)
+    + gd + g_d_m[gm - 1];
+  let jy = -1595 + 33 * Math.floor(days / 12053);
+  days %= 12053;
+  jy += 4 * Math.floor(days / 1461);
+  days %= 1461;
+  if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+  if (days < 186) return [jy, 1 + Math.floor(days / 31), 1 + days % 31];
+  return [jy, 7 + Math.floor((days - 186) / 30), 1 + (days - 186) % 30];
+}
+
+function isJalaliText(text) {
+  return Object.keys(JALALI_MONTHS).some((n) => String(text).includes(n));
+}
+
+// Display text for an open-call / CFP deadline. fa: a parseable
+// Gregorian-source deadline becomes «۲۵ دی ۱۴۰۵ (15 January 2027)»;
+// already-Jalali text becomes just «۱۵ اسفند ۱۴۰۴»; unparseable text
+// is returned unchanged (a date is never invented). en: original text.
+function formatDeadline(text, lang) {
+  if (!text || lang !== "fa") return text || "";
+  const ms = parseDeadlineMs(text);
+  if (ms === null) return text;
+  const d = new Date(ms);
+  const [jy, jm, jd] = gregorianToJalali(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+  const jalali = `${faDigits(jd)} ${FA_MONTHS[jm - 1]} ${faDigits(jy)}`;
+  return isJalaliText(text) ? jalali : `${jalali} (${String(text).trim()})`;
+}
+
+// Display text for an ISO date (YYYY-MM-DD), e.g. the «last updated»
+// line in list headers. fa: «۷ دی ۱۴۰۵»; en: the ISO date, unchanged.
+function formatUpdated(isoDate, lang) {
+  if (!isoDate || lang !== "fa") return isoDate || "";
+  const m = String(isoDate).match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (!m) return isoDate;
+  const [jy, jm, jd] = gregorianToJalali(+m[1], +m[2], +m[3]);
+  return `${faDigits(jd)} ${FA_MONTHS[jm - 1]} ${faDigits(jy)}`;
+}
+
+// Current time in Asia/Tehran as "YYYY-MM-DD HH:MM" (Sheets timestamps).
+// Uses the IANA zone, not a fixed +3:30 offset.
+function tehranNowStr() {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran",
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+  const p = {};
+  for (const x of parts) p[x.type] = x.value;
+  const hour = p.hour === "24" ? "00" : p.hour;
+  return `${p.year}-${p.month}-${p.day} ${hour}:${p.minute}`;
+}
+
 async function sendHtml(env, chat_id, text, keyboard) {
   const payload = { chat_id, text, parse_mode: "HTML", disable_web_page_preview: true };
   if (keyboard) payload.reply_markup = keyboard;
@@ -1104,9 +1175,9 @@ async function sendCompetitions(env, chatId, lang, brand, messageId) {
   const shown = items.slice(0, OPEN_CALLS_MAX_SHOWN);
 
   const updated = [stored?.updated_at, cache?.generated_at].filter(Boolean).sort().pop() || "";
-  const date = String(updated).slice(0, 10);
+  const date = formatUpdated(String(updated).slice(0, 10), lang);
   const header = `${T.headBrand.replace("{brand}", name)}\n<i>${shown.length} ${T.items}${date ? ` · ${T.updated}: ${date}` : ""}</i>`;
-  const blocks = [header, ...shown.map((a) => compItemBlock(a, T))];
+  const blocks = [header, ...shown.map((a) => compItemBlock(a, T, lang))];
   // Channel link exactly once, as the last line of the last chunk
   // (above the buttons). Re-pack reserving its length if needed so
   // the chunk limit holds and it never becomes its own message.
@@ -1248,7 +1319,7 @@ async function getUser(env, token, chatId) {
 
 async function saveUser(env, token, chatId, name, lang, interests) {
   await sheetsEnsureHeader(env, token);
-  const nowStr = new Date(Date.now() + (3.5 * 3600 * 1000)).toISOString().slice(0, 16).replace("T", " ");
+  const nowStr = tehranNowStr();
   const existing = await getUser(env, token, chatId);
   if (existing) {
     await sheetsUpdateRow(env, token, existing._rowIndex,

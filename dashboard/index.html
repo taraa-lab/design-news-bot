@@ -292,7 +292,7 @@ async function loadBroadcastLog() {
   if (!App.state.connected) return;
   try { const { data } = await readJson("data/broadcast_log.json", { entries: [] }); const rows = (data.entries || []).slice(0, 10);
     $("#bc-log").innerHTML = rows.length ? "<table><tr><th>زمان</th><th>نوع</th><th>مخاطب</th><th>ارسال‌شده</th><th>ناموفق</th><th>متن</th></tr>" + rows.map((e) =>
-      `<tr><td>${esc(new Date(e.at).toLocaleString("fa-IR"))}</td><td>${esc(e.kind)}</td><td>${esc(e.audience)}/${esc(e.lang)}</td><td>${e.sent}</td><td>${e.failed}</td><td>${esc((e.preview || "").slice(0, 40))}</td></tr>`).join("") + "</table>" : "هنوز ارسالی ثبت نشده.";
+      `<tr><td>${esc(new Date(e.at).toLocaleString("fa-IR", { timeZone: "Asia/Tehran" }))}</td><td>${esc(e.kind)}</td><td>${esc(e.audience)}/${esc(e.lang)}</td><td>${e.sent}</td><td>${e.failed}</td><td>${esc((e.preview || "").slice(0, 40))}</td></tr>`).join("") + "</table>" : "هنوز ارسالی ثبت نشده.";
   } catch (e) { $("#bc-log").textContent = "خطا: " + explain(e); }
 }
 
@@ -375,7 +375,7 @@ async function runHealthCheck() {
 async function loadRuns() {
   if (needConnection()) return;
   try { const d = await gh("GET", repoPath("actions/runs?per_page=12"));
-    $("#runs").innerHTML = "<table>" + d.workflow_runs.map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(new Date(r.created_at).toLocaleString("fa-IR"))}</td><td><span class="chip ${r.conclusion === "success" ? "ok" : r.status !== "completed" ? "warn" : "bad"}">${esc(r.conclusion || r.status)}</span></td><td><a href="${esc(r.html_url)}" target="_blank" rel="noopener">باز کردن</a></td></tr>`).join("") + "</table>";
+    $("#runs").innerHTML = "<table>" + d.workflow_runs.map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(new Date(r.created_at).toLocaleString("fa-IR", { timeZone: "Asia/Tehran" }))}</td><td><span class="chip ${r.conclusion === "success" ? "ok" : r.status !== "completed" ? "warn" : "bad"}">${esc(r.conclusion || r.status)}</span></td><td><a href="${esc(r.html_url)}" target="_blank" rel="noopener">باز کردن</a></td></tr>`).join("") + "</table>";
   } catch (e) { $("#runs").textContent = "خطا: " + explain(e); }
 }
 
