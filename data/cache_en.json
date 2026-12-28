@@ -1,556 +1,711 @@
 {
-  "generated_at": "2026-10-31T10:47:40.021194+00:00",
-  "count": 44,
+  "generated_at": "2026-12-28T23:53:49.145047+00:00",
+  "count": 40,
   "articles": [
     {
-      "title": "Equestrian Complex Blends Horse Care and Contemplation in Jalisco",
-      "url": "https://www.archdaily.com/1187853/rancho-del-abuelo-mendiola-arregui",
+      "title": "Call for Entries: The 2nd Subtropical Sustainable Design Competition",
+      "url": "https://www.archdaily.com/1190996/luke-him-sau-educational-foundation-call-for-entries-green-journey-the-2nd-subtropical-sustainable-design-competition",
       "source": "ArchDaily",
-      "published": "2026-10-30T19:00:00+00:00",
-      "summary": "Rancho del Abuelo is an equestrian complex in Jalisco, Mexico, designed to shelter horses while providing spaces for rest and gathering. The project creates varied ways of living and engaging with the landscape. Mendiola Arregui designed the facility on Guadalajara's outskirts.",
+      "published": "2026-12-28T09:25:00+00:00",
+      "summary": "The 2nd Subtropical Sustainable Design Competition (SSDC), themed \"Green Journey,\" is officially open for entries. Jointly organized by SCUT's School of Architecture and the State Key Laboratory of Subtropical Building and Urban Science, the competition invites sustainable design proposals.",
       "keywords": [
-        "equestrian",
+        "SSDC",
+        "sustainable design",
         "architecture",
-        "Jalisco",
-        "horses",
-        "landscape"
+        "open call",
+        "subtropical design"
       ],
-      "category": "Industrial Design",
-      "importance": "Medium"
+      "category": "Design Competitions",
+      "importance": "Medium",
+      "is_open_call": true,
+      "deadline": ""
     },
     {
-      "title": "Residence Maximizes Indoor-Outdoor Connection on Flat Brazilian Terrain",
-      "url": "https://www.archdaily.com/1036541/house-in-vinhedo-apiacas-arquitetos",
+      "title": "AWN Event Roundup: 46 Submission Deadlines and 20 Updates",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPelc4Zm5oNFpqU2M4R1MyUzE2Mkd0OUxiTEIyejVjVzdvZVRSVUhYVW82bm1vS3dVWFZ0eFFfNVE5MVdvdnJwQlV5M3otTENvVFVUTHhkLS1RWjY2cVpJZjJHRE9FRExVeTNKa1BuMVpISzgtbVpqY0lRaUFlYzdYeFVUM3FORE01M050aXBQQnhzUHBkdjVvZFpHTQ?oc=5",
+      "source": "Animation World Network",
+      "published": "2026-12-28T21:52:55+00:00",
+      "summary": "Animation World Network has published its event roundup for December 28. The update highlights 46 upcoming submission deadlines and 20 event updates across the industry.",
+      "keywords": [
+        "AWN",
+        "animation",
+        "deadlines",
+        "industry events",
+        "roundup"
+      ],
+      "category": "Conferences & Events",
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "Call for Entries: The Missing Place Competition",
+      "url": "https://www.archdaily.com/1191004/call-for-entries-the-missing-place-competition",
       "source": "ArchDaily",
-      "published": "2026-10-30T17:00:00+00:00",
-      "summary": "Apiacás Arquitetos designed a 250 m² residence in Vinhedo, Brazil, positioned to maximize interaction between indoor and outdoor areas. The layout follows a tested residential logic suited to the flat, generous plot. It emphasizes connection with external spaces.",
+      "published": "2026-12-28T09:35:00+00:00",
+      "summary": "Haske Prize and Let's Talk Design invite entries for The Missing Place, an architectural ideas competition focused on African cities. Participants are asked to identify a missing everyday space in a real African community and design an architectural response.",
       "keywords": [
-        "residence",
-        "Brazil",
-        "indoor-outdoor",
-        "housing",
-        "Apiacás"
+        "Haske Prize",
+        "architecture",
+        "urban design",
+        "Africa",
+        "competition"
       ],
-      "category": "Industrial Design",
-      "importance": "Medium"
+      "category": "Design Competitions",
+      "importance": "Medium",
+      "is_open_call": true,
+      "deadline": ""
     },
     {
-      "title": "Beige Monolith House Emerges from Mexican Desert Mist",
-      "url": "https://www.archdaily.com/1187819/susana-lopez-gonzalez",
+      "title": "Clearmind Subsidiary Secures WIPO EV Charging Handle Design Registration",
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPTGs1YTF3OUZSeHhZNndkSExuQVBuVk0tSHlLWkZYYnNUVjJQV0plT09pTHBMcVFFcDNHUU83cWRNN1M3UFk4amo4cm5Fei1yY1pXU2NJV0w3bkJGQWp6UU5BdFVOUkVXbFo2RHczSFhQWDFVOHhIV0ZtNXVvbEVWMWhGNGRseF9GdG02TTF0TGpxaFdVbmw1R1VGMWppZ1Z5YV9QXy14ZWViNlpZMlZpVHA2ZzNKd1FBdDhJUHBaN2dNRG16TTY1QWJVV2tSRVZrUWFMTUNLX1JDREpRd3FRYTBNMkg0SUdQbkhaaXVOWDRBUQ?oc=5",
+      "source": "Business Upturn",
+      "published": "2026-12-28T12:50:00+00:00",
+      "summary": "A subsidiary of Clearmind Medicine has secured WIPO design registration for its wireless EV charging handle. The protection covers eight key international markets.",
+      "keywords": [
+        "Clearmind Medicine",
+        "WIPO",
+        "EV charging",
+        "wireless charging",
+        "design registration"
+      ],
+      "category": "Industrial Design",
+      "importance": "Medium",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "Entries Open for SME Bedfordshire Business Awards 2027",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPazBkWkJ2eTZfUE5OcmJTRFlTd29KNWJBV3BoQjdMWlNNR182SnFkMldQbzV5a1VHd1hsWVl0RWtGSTd3ODgzWFY4TVpQN0pXTTJVN1VQaExucmJ2SllINTFOQkxtaUFPcXVJMTR4THRxeThZQURhTGZYN3dZZUdTSGV2Ty1Yb2EyZ2NBU0l4MmdrS1Q0djdrLW0zZmlHUlVDNWRR?oc=5",
+      "source": "Business MK",
+      "published": "2026-12-28T16:34:04+00:00",
+      "summary": "Entries have officially opened for the SME Bedfordshire Business Awards 2027. The regional business awards celebrate commercial achievement and growth across local enterprises.",
+      "keywords": [
+        "SME Bedfordshire",
+        "Business Awards",
+        "regional business",
+        "awards"
+      ],
+      "category": "Business",
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "Nettle for Us: Call for Submissions",
+      "url": "https://www.archdaily.com/1191000/nettle-for-us-call-for-submissions",
       "source": "ArchDaily",
-      "published": "2026-10-30T15:00:00+00:00",
-      "summary": "Casa Neblina sits among orchards and palm groves in El Pescadero, Mexico, appearing as a beige monolith emerging from coastal mist. Red Arquitectos designed the desert home to blend with the landscape. The materiality echoes the surrounding natural environment.",
+      "published": "2026-12-28T09:30:00+00:00",
+      "summary": "Submissions are open for Nettle for Us, inviting designers to explore nettle as a regenerative material. The initiative seeks sustainable design concepts using forgotten natural fibers for textiles and everyday objects.",
       "keywords": [
-        "desert house",
-        "Mexico",
-        "monolith",
-        "landscape",
-        "Red Arquitectos"
+        "nettle fiber",
+        "materials",
+        "regenerative design",
+        "textiles",
+        "call for submissions"
       ],
-      "category": "Industrial Design",
-      "importance": "Medium"
+      "category": "Design Competitions",
+      "importance": "Medium",
+      "is_open_call": true,
+      "deadline": ""
     },
     {
-      "title": "Historic Monastery Transformed into Five-Star Hotel in Portugal",
-      "url": "https://www.archdaily.com/1187879/hotel-ms-collection-arouca-mimool-arquitectura-and-design-de-interiores",
-      "source": "ArchDaily",
-      "published": "2026-10-30T13:00:00+00:00",
-      "summary": "MiMool Arquitectura rehabilitated the former Monastery of Santa Maria de Arouca into a five-star hotel in Portugal. The project, part of the REVIVE program, transforms the National Monument beyond simple functional adaptation. It preserves heritage while adding contemporary hospitality functions.",
+      "title": "Aster Guardians Global Nursing Award Extends Deadline to January 31",
+      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPRDFFLU1JNW14MmRJdWxfM0JjODBjaGlPSWRUa0FSVmcwSGtLcnBiSkpEdndoY3N1Nl9wSlRfeFRhR2xGZlowZ01oWmNra3E3cUR4V1UwOUNqazJzRmhxRDEwdm5DbUxhR2RocjlDUDNjS3RqaEtKbHpEODJSWWNaTm9SdGFoUGpEZmlFX3AxTUhiODBWb0t1NHFfR2xNNnhxZ2dwWHJYaTd5cC1mMzlpVUtfMHk3RjNQcjFaYi1Fd2stWjNHSWplM1FPNFRRSTNqdlZyaFpuLUJiNVV1V2E5cEhTUjZHN2JzZDRtN0p1aWhKV243TjlUdlBNSEJzSGs?oc=5",
+      "source": "Zawya",
+      "published": "2026-12-28T09:19:00+00:00",
+      "summary": "The Aster Guardians Global Nursing Award 2027 has extended its application deadline for the $250,000 prize. Healthcare professionals now have until January 31, 2027 to apply.",
       "keywords": [
-        "hotel",
-        "monastery",
-        "rehabilitation",
-        "Portugal",
-        "heritage"
-      ],
-      "category": "Industrial Design",
-      "importance": "Medium"
-    },
-    {
-      "title": "Narrow Lot Home Balances Density, Light, and Privacy",
-      "url": "https://www.archdaily.com/1187611/the-turquoise-house-suprblk-studio",
-      "source": "ArchDaily",
-      "published": "2026-10-30T12:00:00+00:00",
-      "summary": "SUPRBLK Studio's Turquoise House fits a family home, architecture studio, and apartment on a narrow Halifax lot. Two gabled volumes and courtyards create density without sacrificing light, privacy, or outdoor connection. The design maximizes livability on a constrained urban site.",
-      "keywords": [
-        "Halifax",
-        "narrow lot",
-        "housing",
-        "studio",
-        "courtyards"
-      ],
-      "category": "Industrial Design",
-      "importance": "Medium"
-    },
-    {
-      "title": "AEME Building / Paz Arquitectura",
-      "url": "https://www.archdaily.com/994469/edificio-aeme-paz-arquitectura",
-      "source": "ArchDaily",
-      "published": "2026-10-30T11:00:00+00:00",
-      "summary": "AEME is a building located in Guatemala City . It has an open floor plan on the first floor dedicated to commercial use and restaurants, a second floor that combines commerce and offices, and three floors exclusively dedicated to offices. The first floor is connected to the street through a double-height entrance with the purpose of emphasizing the opening towards a friendly urban use, with an aim to allow the first floor to be interpreted as an extension of the public space.",
-      "keywords": [],
-      "category": "Other",
-      "importance": "Low"
-    },
-    {
-      "title": "Core77 Weekly Roundup (10-26-26 to 10-30-26)",
-      "url": "https://www.core77.com/posts/145726/Core77-Weekly-Roundup-10-26-26-to-10-30-26",
-      "source": "Core77",
-      "published": "2026-10-30T15:00:00+00:00",
-      "summary": "Here's what we looked at this week: A good idea for a lamp for Ferrari fanatics-- based on a 1970s East German design . Improvised tools: A creative \"juggad\" leak detector. Wowhaus' dichroic glass \" Inspire \" sculpture. Drawing with absurdly long pencils: How scenic artist Nikolay Laukhin draws massive backdrops Claire Lavabre's Posto , an industrial-minimalist lamp for Hay. Felix Scharstein's mesmerizing kinetic sculpture of ducks in flight . A cardboard-inspired wooden stacking box , by industrial designer Yusho Nishioka. France's Beauer X8 , a sideways-telescoping camper, can triple its foo",
-      "keywords": [],
-      "category": "Other",
-      "importance": "Low"
-    },
-    {
-      "title": "Unidome's Transparent Igloos",
-      "url": "https://www.core77.com/posts/145772/Unidomes-Transparent-Igloos",
-      "source": "Core77",
-      "published": "2026-10-30T14:00:00+00:00",
-      "summary": "Earlier we looked at the work of Dream Domes , a UK-based event structure company. They've worked out a way to erect large event tents with no central support. In the UK is another company called Unidome that also builds circular-footprint event structures, albeit smaller, and with transparent walls. Rather than being competitors, the two companies are collaborating. This year patrons of Glide , an ice skating rink located at the Battersea Power Station retail and dining complex, can rent these Unidome \"igloos\" for 90-minute periods. Dream Domes is doing the installation. Dream Domes says they",
-      "keywords": [],
-      "category": "Other",
-      "importance": "Low"
-    },
-    {
-      "title": "Industrial Design Student Work: A Hard Drive that Visually Indicates How Full It Is",
-      "url": "https://www.core77.com/posts/145770/Industrial-Design-Student-Work-A-Hard-Drive-that-Visually-Indicates-How-Full-It-Is",
-      "source": "Core77",
-      "published": "2026-10-30T13:00:00+00:00",
-      "summary": "This morphing hard drive enclosure is by Antonin Odin , done as an Industrial Design student at France's ENSCI . People increasingly want more visibility over their data, more taste in the objects they live with, and more function from both. ZO is a 12 TB personal server that gives storage a body. Empty, it's a plain aluminium tube. As it fills up, its fins slide out one by one, one millimetre for every 400 GB. Switched off, it keeps its shape: it shows what it holds. It's built to live on a shelf, rather than hide in a rack. An almost ritual object that makes what we entrust to the machine vi",
-      "keywords": [],
-      "category": "Other",
-      "importance": "Low"
-    },
-    {
-      "title": "2027 NYX Design Awards - Designboom",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1BcFNXbzA5NFFhdDcyZEU5aW9VaU8wajRnRHBDd2F6eWlLbVdYRWQ4OUhJMThSU0RFTXU3MHF3eHpfMjdrMFNzbVJvZW81ZER3UXZyR0F2WUZwUy1QeV85M0htSlA0RGpFSXRZSGxDOA?oc=5",
-      "source": "Google News: product design award",
-      "published": "2026-10-30T13:47:33+00:00",
-      "summary": "2027 NYX Design Awards Designboom",
-      "keywords": [],
-      "category": "Design Awards",
-      "importance": "Medium"
-    },
-    {
-      "title": "AULA’s Neos 75 keyboard has a tiny hi-fi deck bolted to the side",
-      "url": "https://www.yankodesign.com/2026/10/30/aulas-neos-75-keyboard-has-a-tiny-hi-fi-deck-bolted-to-the-side/?utm_source=rss&utm_medium=rss&utm_campaign=aulas-neos-75-keyboard-has-a-tiny-hi-fi-deck-bolted-to-the-side",
-      "source": "Yanko Design",
-      "published": "2026-10-31T00:30:32+00:00",
-      "summary": "AULA’s Neos 75 keyboard has a tiny hi-fi deck bolted to the side A company named after a tarantula just launched a keyboard with finishes named after gods, and I’m still processing it. AULA’s Chinese name translates to...",
-      "keywords": [],
-      "category": "Other",
-      "importance": "Low"
-    },
-    {
-      "title": "A rare Sony Walkman now powers this gorgeous wooden cassette tape wall",
-      "url": "https://www.yankodesign.com/2026/10/30/a-rare-sony-walkman-now-powers-this-gorgeous-wooden-cassette-tape-wall/?utm_source=rss&utm_medium=rss&utm_campaign=a-rare-sony-walkman-now-powers-this-gorgeous-wooden-cassette-tape-wall",
-      "source": "Yanko Design",
-      "published": "2026-10-30T23:30:21+00:00",
-      "summary": "A rare Sony Walkman now powers this gorgeous wooden cassette tape wall Cassettes are selling again, which means more people own tapes and have nowhere sensible to put them. US buyers picked up 436,400 cassettes in 2023...",
-      "keywords": [],
-      "category": "Other",
-      "importance": "Low"
-    },
-    {
-      "title": "Printer-Shaped Conceptual Chair",
-      "url": "https://www.yankodesign.com/2026/10/30/this-printer-shaped-chair-has-receipts-literally/?utm_source=rss&utm_medium=rss&utm_campaign=this-printer-shaped-chair-has-receipts-literally",
-      "source": "Yanko Design",
-      "published": "2026-10-30T22:30:38+00:00",
-      "summary": "A conceptual furniture piece designed to look like a printer. It plays on the double meaning of 'receipts' as both physical paper and proof.",
-      "keywords": [
-        "Conceptual Furniture",
-        "Satirical Design",
-        "Chair"
-      ],
-      "category": "Furniture",
-      "importance": "Low"
-    },
-    {
-      "title": "Porsche and La Marzocco Collaborative Espresso Machine",
-      "url": "https://www.yankodesign.com/2026/10/30/porsche-made-an-espresso-machine-with-la-marzocco-and-this-one-has-the-carreras-ducktail/?utm_source=rss&utm_medium=rss&utm_campaign=porsche-made-an-espresso-machine-with-la-marzocco-and-this-one-has-the-carreras-ducktail",
-      "source": "Yanko Design",
-      "published": "2026-10-30T21:30:04+00:00",
-      "summary": "A luxury espresso machine featuring design cues from the Porsche 911. The machine notably incorporates the iconic Carrera ducktail spoiler.",
-      "keywords": [
-        "Collaboration",
-        "Luxury Appliances",
-        "Porsche"
-      ],
-      "category": "Consumer Electronics",
-      "importance": "Medium"
-    },
-    {
-      "title": "EVOLIA Screenless Wellness Bracelet",
-      "url": "https://www.yankodesign.com/2026/10/30/evolias-sculptural-bracelet-tracks-wellness-without-a-screen/?utm_source=rss&utm_medium=rss&utm_campaign=evolias-sculptural-bracelet-tracks-wellness-without-a-screen",
-      "source": "Yanko Design",
-      "published": "2026-10-30T20:30:31+00:00",
-      "summary": "A sculptural health tracker that monitors wellness without using a screen. It focuses on aesthetic integration over digital displays.",
-      "keywords": [
-        "Wearables",
-        "Health Tech",
-        "Minimalism"
-      ],
-      "category": "Consumer Electronics",
-      "importance": "Medium"
-    },
-    {
-      "title": "DogTrot Magnetawan Cottage with Central Outdoor Room",
-      "url": "https://www.yankodesign.com/2026/10/30/this-ontario-cottage-puts-a-covered-outdoor-room-between-its-two-halves/?utm_source=rss&utm_medium=rss&utm_campaign=this-ontario-cottage-puts-a-covered-outdoor-room-between-its-two-halves",
-      "source": "Yanko Design",
-      "published": "2026-10-30T19:25:29+00:00",
-      "summary": "A lakeside cottage in Ontario featuring a covered outdoor breezeway. This design integrates nature directly into the center of the living space.",
-      "keywords": [
-        "Architecture",
-        "Residential Design",
-        "Outdoor Living"
-      ],
-      "category": "Other",
-      "importance": "Low"
-    },
-    {
-      "title": "Bespoke Copper Maserati GranTurismo",
-      "url": "https://www.yankodesign.com/2026/10/30/copper-clad-maserati-granturismo-brings-handcrafted-luxury-gullwing-doors-to-a-bespoke-grand-tourer/?utm_source=rss&utm_medium=rss&utm_campaign=copper-clad-maserati-granturismo-brings-handcrafted-luxury-gullwing-doors-to-a-bespoke-grand-tourer",
-      "source": "Yanko Design",
-      "published": "2026-10-30T18:20:32+00:00",
-      "summary": "A custom luxury grand tourer featuring a copper exterior and gullwing cockpit doors. The vehicle emphasizes handcrafted luxury and bespoke materials.",
-      "keywords": [
-        "Custom Cars",
-        "Luxury",
-        "Automotive Design"
-      ],
-      "category": "Automotive",
-      "importance": "Medium"
-    },
-    {
-      "title": "The Youth: Resin-Shelled Upcycled Chairs",
-      "url": "https://www.yankodesign.com/2026/10/30/old-chairs-get-a-resin-shell-without-hiding-their-scars/?utm_source=rss&utm_medium=rss&utm_campaign=old-chairs-get-a-resin-shell-without-hiding-their-scars",
-      "source": "Yanko Design",
-      "published": "2026-10-30T17:20:36+00:00",
-      "summary": "Younghyun Lee restores old chairs by applying a resin shell. The process preserves the original scars and aging of the wood.",
-      "keywords": [
-        "Upcycling",
-        "Resin",
-        "Furniture Restoration"
-      ],
-      "category": "Furniture",
-      "importance": "Low"
-    },
-    {
-      "title": "Remote-Controlled Adjustable Shade Desert Pavilion",
-      "url": "https://www.yankodesign.com/2026/10/30/this-desert-pavilion-concept-would-let-you-adjust-the-shade-by-remote/?utm_source=rss&utm_medium=rss&utm_campaign=this-desert-pavilion-concept-would-let-you-adjust-the-shade-by-remote",
-      "source": "Yanko Design",
-      "published": "2026-10-30T16:20:39+00:00",
-      "summary": "A conceptual pavilion designed for desert environments. It allows users to adjust the shade remotely to follow the sun's movement.",
-      "keywords": [
-        "Conceptual Design",
-        "Outdoor Architecture",
-        "Smart Shade"
-      ],
-      "category": "Industrial Design",
-      "importance": "Low"
-    },
-    {
-      "title": "MyGlamper SUV-Mounted Inflatable Tent",
-      "url": "https://www.yankodesign.com/2026/10/30/myglamper-mounts-on-your-suv-hitch-and-inflates-into-a-large-12-person-tent-at-the-campsite/?utm_source=rss&utm_medium=rss&utm_campaign=myglamper-mounts-on-your-suv-hitch-and-inflates-into-a-large-12-person-tent-at-the-campsite",
-      "source": "Yanko Design",
-      "published": "2026-10-30T15:20:30+00:00",
-      "summary": "An inflatable 12-person tent that mounts directly to an SUV hitch. It provides a higher capacity alternative to traditional rooftop tents.",
-      "keywords": [
-        "Camping Gear",
-        "Outdoor Equipment",
-        "Inflatable Design"
-      ],
-      "category": "Product Design",
-      "importance": "Medium"
-    },
-    {
-      "title": "Compath: Screenless Navigation for Dementia Patients",
-      "url": "https://www.yankodesign.com/2026/10/30/compath-imagines-dementia-navigation-without-a-touchscreen/?utm_source=rss&utm_medium=rss&utm_campaign=compath-imagines-dementia-navigation-without-a-touchscreen",
-      "source": "Yanko Design",
-      "published": "2026-10-30T14:20:02+00:00",
-      "summary": "A specialized navigation concept designed for people living with dementia. It aims to provide directions without the complexity of a touchscreen.",
-      "keywords": [
-        "Inclusive Design",
-        "Accessibility",
-        "Medical Design"
+        "Aster Guardians",
+        "nursing award",
+        "healthcare",
+        "deadline extension"
       ],
       "category": "Medical Design",
-      "importance": "High"
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
     },
     {
-      "title": "Wooden Designer Power Strip Case by Kord and Bark",
-      "url": "https://www.yankodesign.com/2026/10/30/kord-and-bark-give-a-power-strip-a-wooden-case-worth-leaving-on-display/?utm_source=rss&utm_medium=rss&utm_campaign=kord-and-bark-give-a-power-strip-a-wooden-case-worth-leaving-on-display",
-      "source": "Yanko Design",
-      "published": "2026-10-30T13:20:05+00:00",
-      "summary": "A decorative wooden enclosure designed to make power strips aesthetically pleasing. It transforms a utilitarian object into a display piece.",
+      "title": "Storyboard18 Awards for Creativity 2026: Entries Open",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPWm5ld2dRY0J4X2FGd21PTlduWUtOdzhCalhxdW1XOEFXc1pzRkwxcEhpdk1OWEpWekwyWTJNd3FhUWlsRjJieG9DM2RjcjA4WFMwd2RVdE5Wc1IwNzVZakN1VTFtT25ESjMzdnJYeVBJeUdQVFlkaTczZ3ZoanVDRWxVcTVXSTNsSF9IUVhZUm5QU1MwS3NFcDRCOW1OSWM4UG1pZERtY2RSRXhzQkYzSWp4TGJMNm1oT3JQZ1ZmN2g2c3lpdHFoNXhPc0ZsMUc1UHJMSXpjdTJaakdKbHNN0gHkAUFVX3lxTE1IMEVZbFBXWHFtX3NWOVNWTHlfcThDdEFZNzFJZWUxMDJROWdXTkRJdkRoQmxVZGNrZWRSd0NZUEFmSXU4Rld0MElDR0pnS1V4UzhIQVdZTjdTaGYxa2VRUWVBSEh3VEZVRXlKTXZWQlBVZFprUDdYWHlMbS10QmpmRlRzNkp5Y2xoa0dCS0pmQVNnTDBBRVJnY3NGLW5aanNLdEZJRTNFSk1GTFQ1NWdJeXBWSUhFLWVEZXl0d3U4dUV3RFRmSmFFUWYzUDVjcFNRa0FaMmY5TzgxU2FQRGtVZGZYbA?oc=5",
+      "source": "Storyboard18",
+      "published": "2026-12-28T03:56:13+00:00",
+      "summary": "Submit entries by January 15 to participate in the Storyboard18 Awards for Creativity 2026. The competition is open across 18 distinct categories celebrating creative industry work.",
       "keywords": [
-        "Interior Accessories",
-        "Woodworking",
-        "Product Design"
+        "Storyboard18",
+        "creativity awards",
+        "call for entries",
+        "design awards"
       ],
-      "category": "Product Design",
-      "importance": "Low"
+      "category": "Design Awards",
+      "importance": "Medium",
+      "is_open_call": true,
+      "deadline": "January 15"
     },
     {
-      "title": "Gift Guide for Digital Nomads",
-      "url": "https://www.yankodesign.com/2026/10/30/9-useful-gifts-under-100-for-digital-nomads-who-already-have-the-tech/?utm_source=rss&utm_medium=rss&utm_campaign=9-useful-gifts-under-100-for-digital-nomads-who-already-have-the-tech",
-      "source": "Yanko Design",
-      "published": "2026-10-30T11:40:19+00:00",
-      "summary": "A curated list of nine useful gifts under $100 for remote workers. The selection focuses on practical accessories rather than core technology.",
+      "title": "Final Deadline Approaching for Valli Wine Tasting Room Competition",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNcS0tdUpzZkhWSEE0VFB5RmNON2VVUjBjQXVwUEVadEhpT0xyUm5ZWGJudC1DNjlyUXNZSzdaZFdHSDNjZ2I3WXF2azd5VEpqYWVTMFZGeFJmREJrV1I0Z0lMZ25ZcE9Kak83UGVqdDdETFJaNld4aWdTaExIYzZ1dU4wTmVrX2FhVlZjU25GcGNsdzBnQWNmYnFrUjVWZw?oc=5",
+      "source": "Bustler.net",
+      "published": "2026-12-28T09:06:52+00:00",
+      "summary": "Register soon as the final registration deadline approaches for the Valli Wine Tasting Room design competition. The contest invites architects and designers to create a custom tasting room concept.",
       "keywords": [
-        "Remote Work",
-        "Accessories",
-        "Consumer Goods"
+        "Valli Wine Tasting Room",
+        "architecture competition",
+        "registration deadline",
+        "Bustler"
       ],
-      "category": "Other",
-      "importance": "Low"
+      "category": "Design Competitions",
+      "importance": "Medium",
+      "is_open_call": true,
+      "deadline": ""
     },
     {
-      "title": "Jeremiah Brent Architectural Rug Collection for Loloi",
-      "url": "https://design-milk.com/jeremiah-brent-loloi-collection/",
-      "source": "Design Milk",
-      "published": "2026-10-30T20:46:19+00:00",
-      "summary": "Interior designer Jeremiah Brent creates a new line of rugs and pillows. The collection is inspired by Gothic architecture and Mies van der Rohe.",
+      "title": "DOJO Wins International Awards for Product Innovations",
+      "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPT3NtWEtIVEpLR0t4bXpTSVVTWkFiNHRkUzNOZ25qbVNJbmNxYXdDcVRDYm9wV0QzTUl4VU45VFh6ZGlZb1NVUllYOG1BNXhmR1JUWldaeE1UUHhkUkZ2QnVXR1d6RExVR1gyM3d6Q0wxOEU1cE5faFAtRUUxOUNMNTdLTF9YVndneTJROTNKOTdEUGZuZ3hJV3BmRXhsMW5RTXN6VlBkUXFZcWxtRF90dUxsVU5RRlFySC1FUkkzdk00bkluSWxJQk5MbDg3cThkdkFzcHZ2UmdyUWlzUFhuRzNnMXZQMlpSTFZPZ3ZtZFl4OVBrdF93Zw?oc=5",
+      "source": "PR Newswire",
+      "published": "2026-12-28T12:00:00+00:00",
+      "summary": "DOJO has earned multiple international industry awards for its product lineup. Recognized innovations include PUREX 60K, BLAST10K FRESH, and INSTA-JUICED.",
       "keywords": [
-        "Textiles",
-        "Interior Design",
-        "Home Decor"
+        "DOJO",
+        "PUREX 60K",
+        "BLAST10K FRESH",
+        "INSTA-JUICED",
+        "product design"
       ],
-      "category": "Furniture",
-      "importance": "Low"
+      "category": "Consumer Electronics",
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
     },
     {
-      "title": "A 1910 Seattle Beach House Gets a Colorful Makeover",
-      "url": "https://design-milk.com/alki-lookout-seattle-beach-house/",
-      "source": "Design Milk",
-      "published": "2026-10-30T17:35:23+00:00",
-      "summary": "Shed reimagines a century-old home above Alki Beach with a surf-inspired palette, inventive storage, patterned tile, and a wildlife mural by artist Stevie Shao",
-      "keywords": [],
-      "category": "Other",
-      "importance": "Low"
+      "title": "Indian Embassy Announces India-UAE Logo Contest",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSVI3NU90WTZfM3ZrUm1rNmxlUVNSUFhka3RRaER0ZlV0QWhWWHhOd2hCeXlTMUJDa3pCRE1IazV6emJ2bHBnT2tESUxfeTRRcGR4ek9kbFJQQzhQZTExa1hfZHZPUWpqQ2hBVU9NLTJTZlAza21sNHRqLXJodkplS21mVW5Fdlp5QjVPcjZXU3gyYVVzZDBYR0JfVi1BcF9tZ0lTVWNkQWxkeG5DRVgxdHM2TkNzYnRXUV9N0gHLAUFVX3lxTE9sTjNwMGRkamowUXZYcXAwQzVHdmkwZmNxVThXMW5QT3VrUmYtTF90S0p5aWEtUEFQbWlBMm5ESVlZUWpBbmJNbTlOd3dLcm11UmU5bHk1SlVwekFoYUlmQ2FFOTNkd1JJYTJyYnZCa0ZfSGhVeWRDZEFkYkQ3eUMyZ2F6Vk5lZjJrbGl6d01pWW9hUmFYWVJyZEtoeXZVTW9COGhmbE5tSnVlOGRhd0s4RGlCLUhCNWNGd0hnWUZnVzZ4QVR6T0o0UW1n?oc=5",
+      "source": "Gulf News",
+      "published": "2026-12-28T11:07:54+00:00",
+      "summary": "The Indian Embassy in Abu Dhabi has announced the India-UAE logo contest featuring a top prize of Dh1,500. The competition invites creative logo submissions celebrating the relationship between the two nations.",
+      "keywords": [
+        "Indian Embassy",
+        "India-UAE",
+        "logo contest",
+        "design competition",
+        "Abu Dhabi"
+      ],
+      "category": "Design Competitions",
+      "importance": "Medium",
+      "is_open_call": true,
+      "deadline": ""
     },
     {
-      "title": "Friday Five with Bram Vanderbeke: Finding Inspiration in Ancient Ruins and Architecture",
-      "url": "https://design-milk.com/friday-five-bram-vanderbeke-anthology-side-table/",
-      "source": "Design Milk",
-      "published": "2026-10-30T16:47:41+00:00",
-      "summary": "The Belgian artist and designer shares what inspired the Anthology Side Table/Stool, created in collaboration with jeweler Lore Van Keer",
-      "keywords": [],
-      "category": "Other",
-      "importance": "Low"
+      "title": "Lehi High Senior Places Third in SLCC Fashion Competition",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTE1HQ2lMWFlSZGRUVFZONVlVQzFLeEN3cXg2R0M3VzhVaWVHbmJNZkZNVWFPazR2ZmJkbzhOLURNZTlVN1poNDRXQUNPQlQ4TWdCelBuMVVsMWoxd25NN252aXh0MEM3MVdfeUU2NEZkaDlaOEdyUnlOXzFoMVNwcXJJd1BRTmhkQWFublY3NkFId25ZeXNCWGlaYi1JS0FOWFFmX0FB?oc=5",
+      "source": "AF Citizen",
+      "published": "2026-12-28T20:03:12+00:00",
+      "summary": "A high school senior from Lehi High has taken third place in the SLCC fashion design competition. The recognition highlights emerging young talent in garment design.",
+      "keywords": [
+        "Lehi High",
+        "SLCC",
+        "fashion design",
+        "student design",
+        "design award"
+      ],
+      "category": "Design Competitions",
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
     },
     {
-      "title": "A Room-by-Room Layered Lighting Guide for Fall",
-      "url": "https://design-milk.com/govee-room-by-room-layered-lighting-guide-for-fall/",
-      "source": "Design Milk",
-      "published": "2026-10-30T14:00:35+00:00",
-      "summary": "Explore design inspo for cozy bedroom lighting, focused-office illumination, and more from Govee",
-      "keywords": [],
-      "category": "Other",
-      "importance": "Low"
+      "title": "EXEED X CONCEPT Wins 2026 International CMF Design Award",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQWDBnQWtiMnRPcFFxQUQtRGRlZGlSSFNNd3oxbG9YX1lVamF1SFhHTWxvbUF6T3YyZzhfdXVsWUFkTWx0VzhHNUd6WnI4SU56Vy1iSzU1ZjY4eE51Z3dkWW1vQWVicGh6bG9oeWMzSmlQc2hiVFpLanBHX3ctWTNtZXU2QTRLZ3FkbzF4ZGdIeFBaZkZHQzllSFFmOFphMUd1QmlkY2h4VGpkellibE90MjhFMFdiVGZfQkdxQmVHT2F3bWFNY3ZlakpucHpicmU5bVVsOHZrd2JyN0QwbUhGOQ?oc=5",
+      "source": "TMX Newsfile",
+      "published": "2026-12-28T16:10:00+00:00",
+      "summary": "The EXEED X CONCEPT has been awarded the 2026 International CMF Design Award. The accolade reinforces EXEED's vision for future luxury automotive design and material innovation.",
+      "keywords": [
+        "EXEED X CONCEPT",
+        "EXEED",
+        "International CMF Design Award",
+        "automotive design",
+        "concept car"
+      ],
+      "category": "Automotive",
+      "importance": "Medium",
+      "is_open_call": false,
+      "deadline": ""
     },
     {
-      "title": "in this video game, moths and wolves play out a nearby climate future",
-      "url": "https://www.designboom.com/art/in-this-video-game-moths-and-wolves-play-out-a-nearby-climate-future/",
-      "source": "Designboom",
-      "published": "2026-10-31T08:45:04+00:00",
-      "summary": "alice bucknell's, the alluvials, take players through burning forests and a sand-covered los angeles to explore a speculative future through non-human lenses. The post in this video game, moths and wolves play out a nearby climate future appeared first on designboom | architecture & design magazine .",
-      "keywords": [],
-      "category": "Other",
-      "importance": "Low"
+      "title": "How Award Wins Drive Business Growth and Client Trust",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNTXhEUnVIWjVWTVB1SUJwN3JrVGVXREx6ZlI1cXVJRjJYVEVQaDBIZlEtYjJaXzdQbXp0dzJLVVUxWUI5WW4xVVVIZUltemFOakxudFBUaXU2X3Z2eVRoQWxjR3hWcmt6b1ZZck1MQ0hsM24wMk9jRGtURkZlcTA4Y1l0NV9MUGtLQlZCcUdLcjZUSkxUTWoxOTRCdVVRUjJiUXE3RUt3RVU2QkhTTUNZNEZRU3NaOEs3ZE00MzVYMUtOUWdiUWRqS0U2YUNQVE1FTmpfOVg1S2JzQjgxc2V1aGVhVUnSAeQBQVVfeXFMTU14RFJ1SFo1Vk1QdUlCcDdya1RlV0RMemZSNXF1SUYyWFRFUGgwSGZRLWIyWl83UG16dHcyS1VVMVlCOVluMVVVSGVJbXphTmpMbnRQVGl1Nl92dnlUaEFsY0d4VnJrem9WWXJNTENIbDNuMDJPY0RrVEZGZXEwOGNZdDVfTFBrS0JWQnFHS3I2VEpMVE1qMTk0QnVVUVIyYlFxN0VLd0VVNkJIU01DWTRGUVNzWjhLN2RNNDM1WDFLTlFnYlFkaktFNmFDUFRNRU5qXzlYNUtic0I4MXNldWhlYVVJ?oc=5",
+      "source": "ET BrandEquity",
+      "published": "2026-12-28T13:40:47+00:00",
+      "summary": "An industry report examines how winning prestigious honors like the Shark Awards 2027 helps design agencies gain client confidence and top talent. The piece highlights the strategic business value of industry awards.",
+      "keywords": [
+        "Shark Awards 2027",
+        "business growth",
+        "design recognition",
+        "client trust",
+        "design management"
+      ],
+      "category": "Business",
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
     },
     {
-      "title": "woven bamboo armchair clad in UV-reactive crocheted blooms glows in the dark",
-      "url": "https://www.designboom.com/design/woven-bamboo-armchair-uv-reactive-crocheted-blooms-dark-peiyang-camille-li/",
-      "source": "Designboom",
-      "published": "2026-10-31T03:10:14+00:00",
-      "summary": "peiyang (camille) li designs she blooms in the dark, an intimate woven bamboo armchair clad in hand-crocheted blossoms made from uv-reactive yarn that absorb daylight and emit a soft nocturnal glow. The post woven bamboo armchair clad in UV-reactive crocheted blooms glows in the dark appeared first on designboom | architecture & design magazine .",
-      "keywords": [],
-      "category": "Other",
-      "importance": "Low"
+      "title": "Simpson Strong-Tie Wins 2027 German Design Award",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNc1Z4dGM1RGg0UHRhSVFuU01ydElXOTFQTktwNEhGelBCRUJaY2lDX1Q3V0lQQkllNHRhc01uUjI5bjRTSW81UWxXSjJrSXE4SDVOQkQyLWxDcEFwUk5MajdnYlFsUFpKWmhacmF0bWRtREFITjRvZzBZSUR6bjFmeDFlX244dllxMGpmVUJUQ0FIejlMaEJ2WEJCdmpUTnVybUc4V1J0ZUN1UjJ0SjBpZUhFU0xReUMwYlBzZmNtSTM2Zw?oc=5",
+      "source": "LBM Journal",
+      "published": "2026-12-28T16:04:07+00:00",
+      "summary": "Simpson Strong-Tie has secured a win at the 2027 German Design Award. The accolade recognizes the company's commitment to quality structural and industrial product design.",
+      "keywords": [
+        "Simpson Strong-Tie",
+        "German Design Award",
+        "industrial design",
+        "design award",
+        "product design"
+      ],
+      "category": "Design Awards",
+      "importance": "Medium",
+      "is_open_call": false,
+      "deadline": ""
     },
     {
-      "title": "we drove volvo’s electric EX60 to russel wright’s modernist woodland home at manitoga",
-      "url": "https://www.designboom.com/technology/volvo-electric-ex60-russel-wright-manitoga-car-suv/",
-      "source": "Designboom",
-      "published": "2026-10-30T21:35:59+00:00",
-      "summary": "from seasonal color studies to an interior that projects leaves onto its seats, volvo’s electric EX60 draws design inspiration from nature. The post we drove volvo’s electric EX60 to russel wright’s modernist woodland home at manitoga appeared first on designboom | architecture & design magazine .",
-      "keywords": [],
-      "category": "Other",
-      "importance": "Low"
+      "title": "OPPO Photography Awards 2026 Explores Mobile Photography Trends",
+      "url": "https://www.wallpaper.com/art/photography/oppo-photography-awards-2026",
+      "source": "Wallpaper",
+      "published": "2026-12-28T07:45:00+00:00",
+      "summary": "Wallpaper* reviews submissions from the OPPO Photography Awards 2026, highlighting shifts in mobile imagery from candid portraits to natural perspectives. The feature explores how smart device camera technology shapes modern visual storytelling.",
+      "keywords": [
+        "OPPO Photography Awards 2026",
+        "OPPO",
+        "Wallpaper*",
+        "mobile photography",
+        "consumer electronics"
+      ],
+      "category": "Consumer Electronics",
+      "importance": "Medium",
+      "is_open_call": false,
+      "deadline": ""
     },
     {
-      "title": "retro cocktail bar with multi-chrome lighting and curved steel hides behind barcelona focacceria",
-      "url": "https://www.designboom.com/architecture/retro-cocktail-bar-multi-chrome-lighting-curved-steel-barcelona-focacceria-isern-serra-focacha/",
-      "source": "Designboom",
-      "published": "2026-10-30T19:10:27+00:00",
-      "summary": "behind a neighborhood focacceria storefront on barcelona's carrer tuset, designer isern serra completes focacha, a speakeasy cocktail lounge inspired by space age and verner panton's visiona. The post retro cocktail bar with multi-chrome lighting and curved steel hides behind barcelona focacceria appeared first on designboom | architecture & design magazine .",
-      "keywords": [],
-      "category": "Other",
-      "importance": "Low"
-    },
-    {
-      "title": "foster + partners’ generali stadium references the intricate stonework of milan’s duomo",
-      "url": "https://www.designboom.com/architecture/foster-partners-generali-stadium-milan-duomo-manica-san-siro-italy/",
-      "source": "Designboom",
-      "published": "2026-10-30T16:45:26+00:00",
-      "summary": "two towering walls of 11,700 fans will rise behind the goals, all beneath a roof engineered to channel their roar back toward the pitch. The post foster + partners’ generali stadium references the intricate stonework of milan’s duomo appeared first on designboom | architecture & design magazine .",
-      "keywords": [],
-      "category": "Other",
-      "importance": "Low"
-    },
-    {
-      "title": "‘dismantling should be designed, not improvised’: THISS studio on radical reuse in architecture",
-      "url": "https://www.designboom.com/architecture/thiss-studio-tamsin-hanke-radical-reuse-exhibition-design-interview/",
-      "source": "Designboom",
-      "published": "2026-10-30T11:50:54+00:00",
-      "summary": "from salvaged barn beams to an upturned boat, the london practice lets available materials shape the design while embracing uncertainty as part of the process. The post ‘dismantling should be designed, not improvised’: THISS studio on radical reuse in architecture appeared first on designboom | architecture & design magazine .",
-      "keywords": [],
-      "category": "Other",
-      "importance": "Low"
-    },
-    {
-      "title": "podcast: architecture that listens through nature and site intelligence",
-      "url": "https://www.designboom.com/architecture/podcast-room-for-utopias-01-02/",
-      "source": "Designboom",
-      "published": "2026-10-30T11:00:47+00:00",
-      "summary": "the room for utopias podcast debuts with indian architects and designers examining an architecture that begins by listening rather than imposing. The post podcast: architecture that listens through nature and site intelligence appeared first on designboom | architecture & design magazine .",
-      "keywords": [],
-      "category": "Other",
-      "importance": "Low"
-    },
-    {
-      "title": "To the Red Dot Newsroom",
-      "url": "https://www.mynewsdesk.com/red-dot-design-award",
-      "source": "Red Dot",
-      "published": null,
-      "summary": "",
-      "keywords": [],
-      "category": "Other",
-      "importance": "Low"
-    },
-    {
-      "title": "General press information on the Red Dot Design Award",
+      "title": "General Press Information Released for Red Dot Design Award",
       "url": "https://www.red-dot.org/fileadmin/bilder/Presse_Archiv/2026_PI_About_Red_Dot_Design_Award.pdf",
       "source": "Red Dot",
       "published": null,
-      "summary": "",
-      "keywords": [],
+      "summary": "Red Dot has published general press information detailing its international design award program. The update provides media assets and overview data regarding the organization.",
+      "keywords": [
+        "Red Dot Design Award",
+        "Red Dot",
+        "press release",
+        "industrial design",
+        "design awards"
+      ],
       "category": "Design Awards",
-      "importance": "Medium"
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
     },
     {
-      "title": "Dezeen's Top Five Houses of October 2026",
-      "url": "https://www.dezeen.com/2026/10/31/top-houses-october-2026/",
-      "source": "Dezeen",
-      "published": "2026-10-31T10:00:00+00:00",
-      "summary": "Dezeen highlights five standout houses from October 2026, including a pink PoMo residence and a whimsical wooden wardrobe-inspired home for children. The selection showcases diverse architectural styles and creative approaches to residential design.",
+      "title": "Red Dot Design Award Directs Media to Newsroom",
+      "url": "https://www.mynewsdesk.com/red-dot-design-award",
+      "source": "Red Dot",
+      "published": null,
+      "summary": "Red Dot has provided a direct link to its official Newsroom hub for press coverage. The portal contains media releases, announcements, and news regarding Red Dot award programs.",
       "keywords": [
-        "residential architecture",
-        "pink house",
-        "PoMo design"
+        "Red Dot",
+        "newsroom",
+        "press release",
+        "design media",
+        "design awards"
       ],
-      "category": "Product Design",
-      "importance": "Low"
+      "category": "Design Awards",
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
     },
     {
-      "title": "Foster + Partners Unveils New Milan Stadium Design",
-      "url": "https://www.dezeen.com/2026/10/31/foster-partners-replacement-san-siro-stadium/",
-      "source": "Dezeen",
-      "published": "2026-10-31T06:00:00+00:00",
-      "summary": "Foster + Partners and Manica Architecture have revealed their design for the Generali Stadium in Milan, intended as the replacement for the iconic San Siro stadium. The new venue represents a major architectural undertaking in sports design.",
+      "title": "ACROBiosystems and bioSeedin Launch AI Protein Design Challenge",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQU1NmajlXT2l6SDZzU1hOR3F3NWN0ZDFFQmVoNHFKN01TRlFZR1NJYjY2LTduaktiUXktWFl3RTZWZ2JYRlhEOEp0azdkeE1sQUI1Y0R2U0FUYUFEMXc1NUxQdjVVbHdLbnQzQUZNWTIwZjFUY09reWpFRTBvOC1rUnhITWNiZnFpUTJ5dldDeEtQY05RQlk4ZzU1MDFLS2pCd0dzY3cwSWd6SmJqVURlWl9pSk5KZDBWYk50cGt6Y2dGQl9DUTJTYnlBdVBUQUZQ?oc=5",
+      "source": "TNGlobal",
+      "published": "2026-12-28T18:58:37+00:00",
+      "summary": "ACROBiosystems and bioSeedin have jointly launched the \"Design to Deal\" Global AI Protein Drug Design Challenge. The competition invites global innovators to develop advanced AI solutions for therapeutic protein design.",
       "keywords": [
-        "sports stadium",
-        "Milan",
-        "San Siro replacement"
+        "ACROBiosystems",
+        "bioSeedin",
+        "Design to Deal",
+        "AI in Design",
+        "competition"
       ],
-      "category": "Industrial Design",
-      "importance": "Medium"
+      "category": "Design Competitions",
+      "importance": "Medium",
+      "is_open_call": true,
+      "deadline": ""
     },
     {
-      "title": "Dubai Design Week Returns for 12th Edition",
-      "url": "https://www.dezeen.com/2026/10/30/dubai-design-week-downtown-design-12-edition/",
-      "source": "Dezeen",
-      "published": "2026-10-30T21:00:00+00:00",
-      "summary": "Dubai Design Week is hosting its 12th edition, celebrating bold Middle Eastern design through exhibitions and installations across Dubai Design District. The event spotlights geometric forms and works by prominent regional architects.",
+      "title": "DESLOC S150 Max DuoCam Smart Lock Unveiled for CES 2027",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1uc2Q5SjBaTnBLUUFiMW1LZDFlNU5fZElnSkRPSkZZbTdKQ2NoTThKa1BNbWF3bDJpX2xlSWZ6WDVXdjJxY1BlQUpHSEZIQkcwNGpCLVZuVTRRX0hhSnhFSll4TkdNMlpFTGNXVHRhSTNuclpuSUg0ZGd0QzdfWmM?oc=5",
+      "source": "stupidDOPE",
+      "published": "2026-12-28T21:00:00+00:00",
+      "summary": "Details surrounding the DESLOC S150 Max DuoCam Smart Lock have been revealed ahead of CES 2027. The device features dual cameras, Face ID technology, and an upcoming preorder window.",
       "keywords": [
-        "Middle Eastern design",
-        "Dubai Design Week",
-        "design district"
-      ],
-      "category": "Conferences & Events",
-      "importance": "Medium"
-    },
-    {
-      "title": "Ten Office Products Elevating Workplace Interiors",
-      "url": "https://www.dezeen.com/2026/10/30/nine-products-task-chairs-desks-tables-furniture-office-interiors-workplaces/",
-      "source": "Dezeen",
-      "published": "2026-10-30T19:00:00+00:00",
-      "summary": "Dezeen showcases ten innovative office products, including desks with integrated outlets, modular seating, and ergonomic chairs. These designs aim to streamline workspaces without sacrificing aesthetics.",
-      "keywords": [
-        "office furniture",
-        "workplace design",
-        "ergonomic seating"
-      ],
-      "category": "Furniture",
-      "importance": "Low"
-    },
-    {
-      "title": "Metabolist Influence Defines Montreal Bistro Design",
-      "url": "https://www.dezeen.com/2026/10/30/atelier-zebulon-perron-bistrot-franky-montreal/",
-      "source": "Dezeen",
-      "published": "2026-10-30T16:30:00+00:00",
-      "summary": "Atelier Zébulon Perron has designed Bistrot à Franky in Montreal with a monochrome palette inspired by Japanese Metabolism. The eatery blends minimalist aesthetics with structural references to the Metabolist movement.",
-      "keywords": [
-        "bistro design",
-        "Montreal",
-        "Japanese Metabolism"
-      ],
-      "category": "Product Design",
-      "importance": "Low"
-    },
-    {
-      "title": "Olaver Completes Lantern-Like Glass-Block Studio in Melbourne",
-      "url": "https://www.dezeen.com/2026/10/30/olaver-laneway-studio-glass-block-facade-melbourne/",
-      "source": "Dezeen",
-      "published": "2026-10-30T11:30:00+00:00",
-      "summary": "Australian firm Olaver has built a two-storey glass-block studio in Melbourne, featuring a lantern-like facade. The structure combines recycled materials with a minimalist concrete frame.",
-      "keywords": [
-        "glass-block facade",
-        "Melbourne studio",
-        "recycled materials"
-      ],
-      "category": "Other",
-      "importance": "Medium"
-    },
-    {
-      "title": "Tschabalala Appoints Bold Blue Sculpture in Trafalgar Square",
-      "url": "https://www.dezeen.com/2026/10/30/lady-in-blue-trafalgar-square-priya-khanchandani-opinion/",
-      "source": "Dezeen",
-      "published": "2026-10-30T11:00:00+00:00",
-      "summary": "Artist Tschabalala Self's new sculpture 'Lady in Blue' is installed in Trafalgar Square, sparking discourse on contemporary public monuments. The piece is described as a fitting tribute to the current era.",
-      "keywords": [
-        "public sculpture",
-        "Trafalgar Square",
-        "contemporary art"
-      ],
-      "category": "Other",
-      "importance": "Low"
-    },
-    {
-      "title": "Apple Introduces First Touchscreen MacBook Pro",
-      "url": "https://www.dezeen.com/2026/10/30/macbook-pro-touchscreen-apple/",
-      "source": "Dezeen",
-      "published": "2026-10-30T10:50:00+00:00",
-      "summary": "Apple has launched its first touchscreen MacBook Pro, featuring what it calls the world’s best laptop display. The release marks a significant shift in the company's approach to laptop interface design.",
-      "keywords": [
-        "touchscreen laptop",
-        "MacBook Pro",
-        "Apple design"
+        "DESLOC S150 Max DuoCam",
+        "CES 2027",
+        "smart lock",
+        "consumer electronics",
+        "product design"
       ],
       "category": "Consumer Electronics",
-      "importance": "High"
+      "importance": "Medium",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "GROHE Rewards Excellence at Fifth GROHE SPA Bath & Design Awards",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQYUthYXRmZFRuQVB2SnhIQm51WU1tWG9IWnlaUzlid08tRW1mVDBoalBYU0lXMld6aG9Cdm54NEo3TWtMblhQdW1hczJLUk1kMGdNTkpKcTlLUUI3M1k4UHRLYTZreThrQmt3V3IzM193QlRtTEdEVTNReUJPN1ZmX1RKeS1fQk9PZmxwMlJQbWZ1TDJJTFF2MXJGQnlGSHFOVnVDWjJLbUlXdURTMExSTWw0NWM1S3VKMDY2a0tleUp6YU1TVkVONWw1dzRzSlVhNjAtVnZQVlowaFlGX3VQLTFUb1ZfTGNW?oc=5",
+      "source": "ANI News",
+      "published": "2026-12-28T07:35:43+00:00",
+      "summary": "GROHE has recognized outstanding achievements in architecture and interior design through its Fifth GROHE SPA Bath & Design Awards. The awards highlight innovative bathroom designs and spatial concepts from industry professionals.",
+      "keywords": [
+        "GROHE",
+        "GROHE SPA Bath & Design Awards",
+        "bathroom design",
+        "architecture"
+      ],
+      "category": "Design Awards",
+      "importance": "Medium",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "Hanssem to Supply Kitchen for Culinary Class Wars Season 3",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE94YlFIU1pEV2JJdEt3eW5jeGlyVlhIVjJDdWRGVjc0bzJoRURKeDVMbFJhQ19WdWgzQXNvWnFrQjJDYXdYaG5GYlM5UklXVzVmOXJxNHF4bkswWVAzemNoZWNHdTNnWXVKaG8tX1NLRTBlNmVRZ05USmZhaWtiazTSAZMBQVVfeXFMTnZuLUlOcnFKNWt4V0xQcGZsMnRMTklnWVl0cmRBd285OERKUXdpWkljT0lySEpKVG1wOEJUVElBZHQtXzFpOE9tZzFQTzBEV2lwcHlFaks1T045WmphS2JyQ2JJU1BiYkRqVV92WGtnVkUxUXdRTVoyWjBjTG1MWXlPRzF4Sm9NYkhXYVc2azN1TThR?oc=5",
+      "source": "Chosunbiz",
+      "published": "2026-12-28T06:35:00+00:00",
+      "summary": "Hanssem will supply the competition kitchen setup for the third season of Culinary Class Wars. The collaboration aims to showcase modern kitchen design and furniture functionality.",
+      "keywords": [
+        "Hanssem",
+        "Culinary Class Wars",
+        "kitchen design",
+        "furniture"
+      ],
+      "category": "Furniture",
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "Award-Winning Packaging Elevates Maharashtra Tribal Goods",
+      "url": "https://news.google.com/rss/articles/CBMi_AJBVV95cUxOLS1IVFNaUnZuTi1DYlFzY01naTNpV0hucFBKeVBDMGE0MXpfTzJabkRsMEFqNVpMQlNYVGhIMzd1LWVJcWNnSklvbnVZODljX085Y0RtcjNvVncyODVQNmpxM1lXN2w4bnlkRkIydkdrNTdCSzZkYlhRTjNBX29idGl0cS1nYVhyaVBaUGtBZjVJYzlSNlJLck1XZ3h1UEE5ZFRRTkdHcUpGZV9BYk90SmJTREl0OUhQNkp3bGhrY2poY0NJVXRic09nUk5zWmZUMFZwM0QzdjN3ajNEdmszd3gzNHJwRG40b29IZ0Q3MWpERXQ1eDVGU1hxd3VnOU1EM1JxcV92WWVVR1VvZlpkRlJlVzFBOUh6ZXgyV0xmeFhEMmY3TEtJRmhITzdnSEVGUlB5YktuMzl1VWExdVBPWC1jRllhQTgydzhHYlZlbXdoeWpnY0FnZEtRVUkwSVdTU2laa3BULTNadndIOTAzSGR3N0s0ZDBaeEQwdNIBggNBVV95cUxOajVwWmdjaVREek9WYVlqRG5jSzZZTkQ5Y2l6VW5JUWtOUG5UaHNRTDZLdUxfS2NkRVBTSjFSZndxUk5Gd0hSMkY2LWl3TTlTMTZGcTJkSUlITFMzZUhPN2lBeXhYRjd5eVAzdEE0WFFqcVdzbk5vX2lOVVFVUHE5aVhUNnFiblNIUEVPU2VEYXV1WUNybjk2TFphNV9GZ0t3NWxud2xlWlZMdlhNX2ZCalhiaVhVUjYyVm94eGpJTFdaZzh0TmRiUUVzcjhUWW9Qb3ZPdWRRTll1TXVHUG9JZEJEalowR2tRMG5Lb0Z0OGE3VHhJV3hKeDU2Y1M3M210dDRYWUExbm1MUUE3b0JLdUh3Ui1ZVXVpenpkcGx2YU9CdkxnTS1PUjBwTXlrWW5lNzlzOEt3SVp2MjdRYnFiZjBBNUpfeWYxTC1jYXFnZUNJd3R4Vi01NGF6QjE3N3VPZ014Qk5IaVl1aU80X0pEZDdLX3RtQ3JkRXlrZ3F3T3JVQQ?oc=5",
+      "source": "The Times of India",
+      "published": "2026-12-28T09:01:00+00:00",
+      "summary": "Tribal products from Maharashtra are being rebranded with award-winning packaging to boost value. Formerly sold as cheap raw forest produce, the redesigned packaging opens new commercial markets.",
+      "keywords": [
+        "packaging",
+        "Maharashtra",
+        "tribal products",
+        "rebranding"
+      ],
+      "category": "Packaging",
+      "importance": "Medium",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "Saudi Arabia Enacts New Patent, Utility Model and Design Laws",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPN1JaWEdTN2xrdnJwTjdxU3FoVG1YWWJvbGgyMTM5Z1hZUWRXU0VWZ1ZqQjFUd0tjXzJ1VUVya3k1TUYyeXkwUzVnVzZYdHVrOE15bmFMSFhFQTVQdGJKODN3Nk1zbURVV3ozMHRzT3ZXU2dobjY0QndXZjNDX0pkSXZSanVRWnMwLS13WVJXZll6N0UwSHZuRXc1b2d6dkM5VXpkNFJGR3JkbGtIWGMzYUVTY1pCWnJaYTJ5ZTE5bGhxMDE1dUZCbHpPZVhyeEZ5b3dr?oc=5",
+      "source": "Legal 500",
+      "published": "2026-12-28T19:49:15+00:00",
+      "summary": "Saudi Arabia has introduced updated legal frameworks covering patents, utility models, and industrial designs. The regulations aim to enhance intellectual property rights and foster innovation.",
+      "keywords": [
+        "Saudi Arabia",
+        "patent law",
+        "industrial design",
+        "intellectual property"
+      ],
+      "category": "Business",
+      "importance": "Medium",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "UREVO to Showcase WalkFree Innovation at CES 2027",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOVGd5RG9hUDVBZHJJa3ctZkg5Z0ZuWnBlZnhNdXh6Y0tWSVFNbHZyR0pUWEdnZjFZUFVYaWFMSzZrQ241VjBqNWl1azRmU3lUNERsQ2FRS25kWTdSdndURkxJdmswTV9QMzVualcxRGJBM1RySFB0QXMwdTZuYk9FVy1JMjRDdlp4ZWkzbVVfTXhCcXNzMGFCN0JmUTNVYlNPbjNIbkh6UDYtRmZoYlp3Ym12MzZUa3dob09Lbkt2am1lNHZQTjJRVmZWdXBwd19tQnA3NlFDaW83V0laRVE?oc=5",
+      "source": "StreetInsider",
+      "published": "2026-12-28T17:43:29+00:00",
+      "summary": "UREVO plans to demonstrate its connected wellness ecosystem and WalkFree innovation at CES 2027. The presentation will highlight technology designed for home fitness and active lifestyles.",
+      "keywords": [
+        "UREVO",
+        "CES 2027",
+        "WalkFree",
+        "wellness technology"
+      ],
+      "category": "Conferences & Events",
+      "importance": "Medium",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "Inkless Pocket Photo Printer Creates Modular Wall Art",
+      "url": "https://www.yankodesign.com/2026/12/28/pocket-photo-printer-creates-wall-art-in-pieces-without-ink/?utm_source=rss&utm_medium=rss&utm_campaign=pocket-photo-printer-creates-wall-art-in-pieces-without-ink",
+      "source": "Yanko Design",
+      "published": "2026-12-28T15:20:51+00:00",
+      "summary": "A novel pocket photo printer creates large wall art by printing images in separate inkless pieces. The design helps users display smartphone photos physically without ink cartridges.",
+      "keywords": [
+        "photo printer",
+        "inkless printing",
+        "wall art",
+        "consumer electronics"
+      ],
+      "category": "Consumer Electronics",
+      "importance": "Medium",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "India Introduces Bills Amending Trademark and Design Laws",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPdkxRWGlzejFhemZIQ3RtN3Q3anFEazU5Yzg2Z1FzeW9FMUY2dzdDaDVUSHBCUVZjREQtWE1vcXJ5Vm1XSEs0clFGYkE2dEYxbU45ZVVZTmhjWmdBNzhZQnVBRlYxZzFmWV9Bb2lfVUpxSlV5SU9lSS1mMDd2ZktYLTNBOVJoOFQtZFRpOVBYQnV1bnFtX2syQmg3VVREWHBoYzBpQUxRODFNcHVNS0w3Rw?oc=5",
+      "source": "BW Businessworld",
+      "published": "2026-12-28T15:30:03+00:00",
+      "summary": "The Indian government has introduced three bills to amend existing trademark, geographical indications, and industrial design laws. The legislative changes aim to modernize IP protection.",
+      "keywords": [
+        "design laws",
+        "trademark",
+        "India",
+        "intellectual property"
+      ],
+      "category": "Business",
+      "importance": "Medium",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "Indian Government Moves Bills to Strengthen Design Protections",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPSnZHS2h6eWpyYzd0cXpVZEoycEpOUW9KNnRpWGU4MkVOQWxPeVEzVUdJckFQZVdvbzl1X3I3NGREaWJ3M2tBeHY1TUM4R0xFbHBVbnBVNzU1bGZkV1RnVXFkSGRyb0tMZTZlbjlocjV6RFloQ28yazhRNDY5LVlTa2dFeVZKMzhuWDdzT3JlN0RMTV9nOGp2cGJBQjZrbzBIX3Vpby1sMnJyaDM3dHAySXg3WjhkblZHbzliN1FSQmhBTnc0TDJLamlyMVdaOVRaeTR4SU4wd9IB3AFBVV95cUxQU01VY3owSF83LWNXemVLcnBUZ09ZSkNrakdMdWhkdFMwTy1USXEtYzg2d2dsNkh6THhsVmxoVDVCQkJuN29oS3RVQkNjbXgwa0JnOFdQb1RiQmdQS1c2dlF0b0lzeU9fRUhaWk1kc3F6TFJkeUdFU3YxRjhpdnIzeXJxdXNsNEZEZk1NcWVrd2VrYlRWYjZLZnFLNnlSa00xS1djMWZfdzl5SXR4ZlpkLVZUWHQyUkJkRDY4ejNqU1duT1RRX1BHZG05aXhZZjZEdjYwdnptdC1OeGRQ?oc=5",
+      "source": "Business Standard",
+      "published": "2026-12-28T14:27:23+00:00",
+      "summary": "New legislation introduced by the government seeks to strengthen protections for geographical indications, trademarks, and industrial designs. The updates aim to streamline IP enforcement across sectors.",
+      "keywords": [
+        "industrial design",
+        "trademarks",
+        "IP protection",
+        "legislation"
+      ],
+      "category": "Business",
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "HAVIT SPACE S1 Audio Products Debuting at CES 2027",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBGa2JzdGZvQTlvNm1JOUs5U0hXcHg5UU1Sdkd5WW1meFJEQVVJbjl4TDJHQUNKS0lKVGZtSU5DT3dGQWZZakJ3c016TE5EQ2FIeUhkRnJRY05qLXBIb21jb1c0MU9QMTRQNURFVVRYcGtqNFFQ?oc=5",
+      "source": "stupidDOPE",
+      "published": "2026-12-28T14:43:02+00:00",
+      "summary": "HAVIT will exhibit its SPACE S1 audio device featuring adaptive noise control technology at CES 2027. Attendees can experience the product's acoustic design at booth 30841.",
+      "keywords": [
+        "HAVIT SPACE S1",
+        "CES 2027",
+        "audio design",
+        "noise cancellation"
+      ],
+      "category": "Consumer Electronics",
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "Embedded Computing Design Discusses Robotic Automation Challenges",
+      "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxNWXhpVlVKc011U0hNUnBBcHlUZGQ2NWZMWllyMjR1WE1uUDNuTlEtOXBQMW1HZXNlQ3VNak9aOE1lRnQ5TE9HQUdKcnQzTlh5Mk5YZGYtd0dVM3V0aFZhSzVpN2hBLU1NY2dHeVh4WEZMT2JuSi0wdjNKR01HczB0U0M0ajRwSXRjc055dDAtVHkzcTVnX0RWUmdyV1lRdXhJb1hVUVJ5Z2hXY3ZTNzhlQ1NMZl96UmRvYmJKbjRVNXNnajllQjJuWTNha25SYklxOVpnd1dCQXhGNmxjZ0lRdnpCU2MwcHpULUpocUZBUDk2NGZJUWhaR3gwZng2UklvQVdJeFBQQjNCNlFUY2dZdWpkZ0FNdVdzTmtvUEhIUko1YlVYR3ZEMFdIaw?oc=5",
+      "source": "Embedded Computing Design",
+      "published": "2026-12-28T15:07:39+00:00",
+      "summary": "The second episode of the Industrial Perspectives series explores engineering challenges and platform considerations in robotic automation. It addresses how hardware and software platforms enable advanced industrial robotics.",
+      "keywords": [
+        "robotic automation",
+        "engineering",
+        "industrial robotics",
+        "embedded systems"
+      ],
+      "category": "Technology",
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "Shizen: Spaces Shaped by Nature in Japan",
+      "url": "https://www.archdaily.com/1190964/shizen-spaces-shaped-by-nature-in-japan",
+      "source": "ArchDaily",
+      "published": "2026-12-28T09:20:00+00:00",
+      "summary": "This exploration examines the connection between nature and modern Japanese architecture. It features work by Tadao Ando, Sou Fujimoto, Kengo Kuma, nendo, and others.",
+      "keywords": [
+        "Japanese architecture",
+        "nature",
+        "interiors",
+        "Tadao Ando",
+        "nendo"
+      ],
+      "category": "Other",
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "Heirloom Designs Ardan Workplace Robot",
+      "url": "https://www.dezeen.com/2026/12/28/heirloom-ardan-workplace-robot/",
+      "source": "Dezeen",
+      "published": "2026-12-28T06:00:00+00:00",
+      "summary": "Studio Heirloom and Verne Robotics created Ardan, a friendly AI workplace robot. The design aims to provide an approachable alternative to traditional humanoid machines.",
+      "keywords": [
+        "Heirloom",
+        "Verne Robotics",
+        "robotics",
+        "AI",
+        "workplace design"
+      ],
+      "category": "AI in Design",
+      "importance": "Medium",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "Pavillon Models Quebec Chalet on 1970s Cottage",
+      "url": "https://www.dezeen.com/2026/12/28/pavillon-models-metal-quebec-chalet-on-memory-of-destroyed-1970s-cottage/",
+      "source": "Dezeen",
+      "published": "2026-12-28T18:00:00+00:00",
+      "summary": "Pavillon has designed a metal trapezoidal chalet located in La Minerve, Quebec. The design draws inspiration from the childhood memories of the studio's founder.",
+      "keywords": [
+        "Pavillon",
+        "architecture",
+        "chalet",
+        "Quebec",
+        "metal structure"
+      ],
+      "category": "Other",
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "ThinkNode M8 E-Ink Smartwatch Features Off-Grid Mesh Radio",
+      "url": "https://www.yankodesign.com/2026/12/28/the-thinknode-m8-is-an-e-ink-smartwatch-with-its-own-off-grid-mesh-radio/?utm_source=rss&utm_medium=rss&utm_campaign=the-thinknode-m8-is-an-e-ink-smartwatch-with-its-own-off-grid-mesh-radio",
+      "source": "Yanko Design",
+      "published": "2026-12-28T20:20:51+00:00",
+      "summary": "Elecrow introduced the ThinkNode M8, an E-ink smartwatch equipped with an off-grid mesh radio. The device is designed to maintain communication capabilities when phone signals are unavailable.",
+      "keywords": [
+        "Elecrow",
+        "ThinkNode M8",
+        "smartwatch",
+        "E-ink",
+        "mesh radio"
+      ],
+      "category": "Consumer Electronics",
+      "importance": "Medium",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "Designboom Highlights Top 10 Stories of 2026",
+      "url": "https://www.designboom.com/design/top-10-chapter-stories-2026/",
+      "source": "Designboom",
+      "published": "2026-12-28T21:35:38+00:00",
+      "summary": "Designboom presents ten featured stories covering architecture, craft, and material innovation. The collection explores experimental homes and evolving ways of living.",
+      "keywords": [
+        "Designboom",
+        "architecture",
+        "craft",
+        "material innovation",
+        "design trends"
+      ],
+      "category": "Other",
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "Redmi Launches $390 Projector Offering 120-Inch Display",
+      "url": "https://www.yankodesign.com/2026/12/28/redmis-latest-projector-puts-a-120-inch-picture-on-your-wall-for-roughly-390/?utm_source=rss&utm_medium=rss&utm_campaign=redmis-latest-projector-puts-a-120-inch-picture-on-your-wall-for-roughly-390",
+      "source": "Yanko Design",
+      "published": "2026-12-28T23:30:58+00:00",
+      "summary": "Redmi has released a new home projector priced at approximately $390. The device is capable of projecting a 120-inch image onto a wall.",
+      "keywords": [
+        "Redmi",
+        "projector",
+        "consumer electronics",
+        "display technology",
+        "home entertainment"
+      ],
+      "category": "Consumer Electronics",
+      "importance": "Medium",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "Sculptural Guitars Let Wood Lead Without Fixed Shape",
+      "url": "https://www.yankodesign.com/2026/12/28/sculptural-electric-guitars-let-wood-lead-without-a-fixed-shape/?utm_source=rss&utm_medium=rss&utm_campaign=sculptural-electric-guitars-let-wood-lead-without-a-fixed-shape",
+      "source": "Yanko Design",
+      "published": "2026-12-28T19:20:40+00:00",
+      "summary": "A sculptural electric guitar design allows the natural form of wood to shape the instrument body. The design moves away from traditional, fixed guitar silhouettes.",
+      "keywords": [
+        "electric guitar",
+        "wood design",
+        "sculptural design",
+        "musical instruments",
+        "craft"
+      ],
+      "category": "Product Design",
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "Nursing Chair Concept Offers Privacy on Playgrounds",
+      "url": "https://www.yankodesign.com/2026/12/28/a-nursing-chair-makes-room-for-privacy-without-leaving-the-playground/?utm_source=rss&utm_medium=rss&utm_campaign=a-nursing-chair-makes-room-for-privacy-without-leaving-the-playground",
+      "source": "Yanko Design",
+      "published": "2026-12-28T22:30:42+00:00",
+      "summary": "A specialized nursing chair concept provides parents with privacy in public spaces. The design allows caregivers to nurse comfortably while staying close to playground areas.",
+      "keywords": [
+        "nursing chair",
+        "furniture design",
+        "public spaces",
+        "privacy design",
+        "playground furniture"
+      ],
+      "category": "Furniture",
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "Why 2027 Could Be Year of Pocket Computers",
+      "url": "https://www.yankodesign.com/2026/12/28/why-2027-could-be-the-year-of-the-pocket-computer/?utm_source=rss&utm_medium=rss&utm_campaign=why-2027-could-be-the-year-of-the-pocket-computer",
+      "source": "Yanko Design",
+      "published": "2026-12-28T21:30:13+00:00",
+      "summary": "An analysis explores the emerging niche for compact pocket computers. The concept aims to fill the functional gap between smartphones and laptops.",
+      "keywords": [
+        "pocket computer",
+        "mobile computing",
+        "consumer electronics",
+        "future technology",
+        "hardware design"
+      ],
+      "category": "Consumer Electronics",
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
+    },
+    {
+      "title": "2026 Year in Review",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFAya2dRdnBrZDlxalg2QlRYWWI5Wnp0eks2QjBNTC1yejBnVjBpYl92aVF0TTB2cS1fLXFBVXZCU2pwcUZlY21iOXpJeEZiODlyMTc1eVJOdEVMekg2bnZYeHU2blB6YkY2RVVlZjBsdzZYZw?oc=5",
+      "source": "Noosa Today",
+      "published": "2026-12-28T23:01:52+00:00",
+      "summary": "A year-end review article reflects on key events and developments from 2026.",
+      "keywords": [
+        "year in review",
+        "recap",
+        "2026",
+        "overview"
+      ],
+      "category": "Other",
+      "importance": "Low",
+      "is_open_call": false,
+      "deadline": ""
     }
   ]
 }
