@@ -51,6 +51,7 @@ from cache import save_cache, load_cache
 from manual import load_manual_articles
 from open_calls import update_open_calls
 from cfp import update_cfp
+from general import update_general
 
 
 def _env_shard():
@@ -132,6 +133,19 @@ def collect() -> dict:
         summary["cfp_en"] = len(accumulated_cfp["en"])
     except Exception as e:  # never fail the daily run over this list
         logger.error("CFP update failed (continuing): %s", e)
+
+    # Same for the 📰 اخبار عمومی tab (see general.py): accumulate
+    # general-category news (categories no interest maps to) across
+    # days so the tab has a week's worth to browse.
+    try:
+        new_general = {"fa": articles_fa}
+        if articles_en:
+            new_general["en"] = articles_en
+        accumulated_general = update_general(new_general)
+        summary["general_fa"] = len(accumulated_general["fa"])
+        summary["general_en"] = len(accumulated_general["en"])
+    except Exception as e:  # never fail the daily run over this list
+        logger.error("General-news update failed (continuing): %s", e)
 
     markdown = build_markdown(articles_fa)
     save_report(markdown, output_dir=REPORTS_DIR)

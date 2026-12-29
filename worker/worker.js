@@ -138,7 +138,8 @@ function answerCallback(env, callback_id, text, alert) {
 // To start/use the bot, the user must be a member of the channel.
 // Gated entry points: /start, /lang, /news, /competitions,
 // comp_/compcat_ callbacks, /papers, papers_/papercat_ callbacks,
-// submit_ callback and /submit, menu_ callback (back to main menu).
+// /general, general_ callback, submit_ callback and /submit, menu_
+// callback (back to main menu).
 // NOT gated: admin approve/reject (sub_ok/sub_no), mid-onboarding
 // steps (lang_/int_/int_done — the user just passed the gate at
 // /start, re-checking could strand them), a Reply to an already
@@ -398,10 +399,10 @@ function brandName(lang, brand) {
   return (COMP_BRANDS.find((b) => b.key === brand) || {}).name || brand;
 }
 
-TEXTS.fa.saved2 = "از فردا هر روز ساعت ۸ صبح اخبار مرتبط با علاقه‌مندی‌هات می‌رسه.\n\n🏆 مسابقات طراحی — دکمه‌ی زیر یا /competitions\n📝 فراخوان مقالات — دکمه‌ی زیر یا /papers\n/news — اخبار همین الان\n/start — تغییر تنظیمات\n/help — راهنما";
-TEXTS.en.saved2 = "From tomorrow you'll get relevant news every morning at 8AM Tehran time.\n\n🏆 Design Competitions — the button below or /competitions\n📝 Call for Papers — the button below or /papers\n/news — Get news now\n/start — Change settings\n/help — Help";
-TEXTS.fa.help = "📚 راهنما\n/competitions — فراخوان‌های فعال مسابقات و جوایز طراحی (ثبت‌نام و مهلت)\n/papers — فراخوان‌های فعال مقالات کنفرانس‌ها و مجلات دیزاین\n/news — اخبار همین الان\n/start — تغییر زبان یا علاقه‌مندی\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
-TEXTS.en.help = "📚 Help\n/competitions — Open design competition & award calls (registration & deadlines)\n/papers — Open design calls for papers (conferences & journals)\n/news — Get news now\n/start — Change language/interests\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
+TEXTS.fa.saved2 = "از فردا هر روز ساعت ۸ صبح اخبار مرتبط با علاقه‌مندی‌هات می‌رسه.\n\n🏆 مسابقات طراحی — دکمه‌ی زیر یا /competitions\n📝 فراخوان مقالات — دکمه‌ی زیر یا /papers\n📰 اخبار عمومی — دکمه‌ی زیر یا /general\n/news — اخبار همین الان\n/start — تغییر تنظیمات\n/help — راهنما";
+TEXTS.en.saved2 = "From tomorrow you'll get relevant news every morning at 8AM Tehran time.\n\n🏆 Design Competitions — the button below or /competitions\n📝 Call for Papers — the button below or /papers\n📰 General News — the button below or /general\n/news — Get news now\n/start — Change settings\n/help — Help";
+TEXTS.fa.help = "📚 راهنما\n/competitions — فراخوان‌های فعال مسابقات و جوایز طراحی (ثبت‌نام و مهلت)\n/papers — فراخوان‌های فعال مقالات کنفرانس‌ها و مجلات دیزاین\n/general — اخبار عمومی دیزاین (تکنولوژی، هوش مصنوعی، پایداری و…)\n/news — اخبار همین الان\n/start — تغییر زبان یا علاقه‌مندی\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
+TEXTS.en.help = "📚 Help\n/competitions — Open design competition & award calls (registration & deadlines)\n/papers — Open design calls for papers (conferences & journals)\n/general — General design news (technology, AI, sustainability & more)\n/news — Get news now\n/start — Change language/interests\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
 
 // ─────────────────────────────────────────────
 // 📨 Audience submissions → admin review (@widd_iran_admin)
@@ -428,8 +429,8 @@ const SUBMIT_TEXTS = {
   },
 };
 
-TEXTS.fa.help = "📚 راهنما\n/competitions — فراخوان‌های فعال مسابقات و جوایز طراحی (ثبت‌نام و مهلت)\n/papers — فراخوان‌های فعال مقالات کنفرانس‌ها و مجلات دیزاین\n/submit — ارسال خبر به تیم WIDD\n/news — اخبار همین الان\n/start — تغییر زبان یا علاقه‌مندی\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
-TEXTS.en.help = "📚 Help\n/competitions — Open design competition & award calls (registration & deadlines)\n/papers — Open design calls for papers (conferences & journals)\n/submit — Send news to the WIDD team\n/news — Get news now\n/start — Change language/interests\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
+TEXTS.fa.help = "📚 راهنما\n/competitions — فراخوان‌های فعال مسابقات و جوایز طراحی (ثبت‌نام و مهلت)\n/papers — فراخوان‌های فعال مقالات کنفرانس‌ها و مجلات دیزاین\n/general — اخبار عمومی دیزاین (تکنولوژی، هوش مصنوعی، پایداری و…)\n/submit — ارسال خبر به تیم WIDD\n/news — اخبار همین الان\n/start — تغییر زبان یا علاقه‌مندی\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
+TEXTS.en.help = "📚 Help\n/competitions — Open design competition & award calls (registration & deadlines)\n/papers — Open design calls for papers (conferences & journals)\n/general — General design news (technology, AI, sustainability & more)\n/submit — Send news to the WIDD team\n/news — Get news now\n/start — Change language/interests\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
 
 function isAdminUser(env, from) {
   const admin = String(env.ADMIN_USERNAME || "widd_iran_admin").toLowerCase();
@@ -586,12 +587,12 @@ async function handleSubmission(env, msg, inlineText) {
 }
 
 // 🏠 Back to main menu (Tara, 2026-12-27): after checking any section
-// (competitions / papers) the user should be able to return to the
-// main menu and pick another section, instead of waiting for a new
-// digest. The button is the last row of both submenu keyboards, and
-// menu_{lang} transforms the SAME message's buttons back into the
-// three main buttons (editMessageText in place — no new message).
-// Gated like comp_/papers_.
+// (competitions / papers / general) the user should be able to return
+// to the main menu and pick another section, instead of waiting for a
+// new digest. The button is the last row of both submenu keyboards,
+// and menu_{lang} transforms the SAME message's buttons back into the
+// four main buttons (editMessageText in place — no new message).
+// Gated like comp_/papers_/general_.
 const MENU_TEXTS = {
   fa: {
     btn: "🏠 منوی اصلی",
@@ -607,13 +608,14 @@ function competitionsKeyboard(lang) {
   return { inline_keyboard: [
     [{ text: COMP_TEXTS[lang].btn, callback_data: `comp_${lang}` }],
     [{ text: PAPERS_TEXTS[lang].btn, callback_data: `papers_${lang}` }],
+    [{ text: GENERAL_TEXTS[lang].btn, callback_data: `general_${lang}` }],
     [{ text: SUBMIT_TEXTS[lang].btn, callback_data: `submit_${lang}` }],
   ] };
 }
 
 async function editMainMenu(env, chatId, messageId, lang) {
   if (lang !== "en") lang = "fa";
-  // Edit the tapped message in place: its buttons become the three
+  // Edit the tapped message in place: its buttons become the four
   // main buttons. No new message is sent. The loading spinner was
   // already dismissed by the answerCallback() call in handleCallback.
   await editMessageText(env, chatId, messageId, MENU_TEXTS[lang].msg, competitionsKeyboard(lang));
@@ -666,6 +668,52 @@ const PAPERS_TEXTS = {
     allName: "all calls",
     headCat: "📝 <b>Open {kind} calls for papers</b>",
     noneCat: "No open calls for papers for {kind} right now. Check back daily — new calls will appear here as soon as they are announced.",
+  },
+};
+
+// ─────────────────────────────────────────────
+// 📰 General news tab (Tara, 2026-12-29): the digest only sends news
+// matching each user's interests, so the categories no interest maps
+// to reached nobody. They have their own tab, like 🏆 and 📝 — any
+// user can browse them regardless of interests. Mirror of
+// src/general.py GENERAL_CATEGORIES — KEEP IN SYNC. Comparison uses
+// normalizeFa on both sides, so ZWNJ differences in the fa category
+// names can never break the match.
+// ─────────────────────────────────────────────
+const GENERAL_CATS = [
+  // fa
+  "همایش‌ها و رویدادها", "آموزش طراحی", "پایداری و محیط زیست",
+  "تکنولوژی", "مواد و متریال", "هوش مصنوعی در طراحی", "کسب‌وکار",
+  "استارتاپ", "لوازم الکترونیکی", "طراحی پزشکی", "بسته‌بندی", "سایر",
+  // en
+  "Conferences & Events", "Design Education", "Sustainability",
+  "Technology", "Materials", "AI in Design", "Business", "Startups",
+  "Consumer Electronics", "Medical Design", "Packaging", "Other",
+];
+const GENERAL_CATS_NORM = new Set(GENERAL_CATS.map((c) => normalizeFa(c)));
+
+const GENERAL_TEXTS = {
+  fa: {
+    btn: "📰 اخبار عمومی",
+    head: "📰 <b>اخبار عمومی دیزاین</b>",
+    items: "خبر",
+    updated: "آخرین به‌روزرسانی",
+    date: "📅 تاریخ",
+    cat: "🏷 دسته‌بندی",
+    link: "لینک خبر",
+    none: "فعلاً خبر عمومی تازه‌ای نیست. هر روز سر بزن؛ خبرهای تکنولوژی، هوش مصنوعی، پایداری و بقیهٔ حوزه‌ها همین‌جا می‌رسن.",
+    unavailable: "اخبار هنوز آماده نیست. چند دقیقه‌ی دیگر دوباره امتحان کن.",
+  },
+  en: {
+    btn: "📰 General News",
+    head: "📰 <b>General design news</b>",
+    items: "stories",
+    updated: "Last updated",
+    date: "📅 Date",
+    cat: "🏷 Category",
+    link: "Read more",
+    none: "No fresh general news right now. Check back daily — technology, AI, sustainability and the rest show up here.",
+    unavailable: "The news is not ready yet. Please try again in a few minutes.",
   },
 };
 
@@ -852,6 +900,115 @@ async function sendPapers(env, chatId, lang, kind, messageId) {
   // First chunk edits the tapped message in place; the rest (if any)
   // arrive as new messages. Submenu on the last chunk.
   await deliverChunks(env, chatId, messageId, chunks, papersMenuKeyboard(lang));
+}
+
+// ─────────────────────────────────────────────
+// 📰 General news tab (Tara, 2026-12-29): like the competitions /
+// papers sections, but for the categories no interest maps to.
+// Mirror of src/general.py — KEEP THE CATEGORY LIST AND TTL IN SYNC.
+// ─────────────────────────────────────────────
+const GENERAL_TTL_MS = 7 * 24 * 3600e3;
+const GENERAL_MAX_SHOWN = 25;
+
+async function loadGeneral() {
+  try {
+    const r = await fetch(`https://raw.githubusercontent.com/${GITHUB_REPO}/main/data/general_news.json`,
+      { headers: { "User-Agent": "design-news-bot-worker" } });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (e) {
+    console.error("general load error:", e);
+    return null;
+  }
+}
+
+function isGeneralItem(a) {
+  return !!a.url && GENERAL_CATS_NORM.has(normalizeFa(a.category || ""));
+}
+
+function generalExpired(a, nowMs) {
+  const firstSeen = Date.parse(a.first_seen || "");
+  if (!isNaN(firstSeen) && nowMs - firstSeen > GENERAL_TTL_MS) return true;
+  const pub = Date.parse(a.published || "");
+  return !isNaN(pub) && nowMs - pub > GENERAL_TTL_MS;
+}
+
+function generalKeyboard(lang) {
+  return { inline_keyboard: [
+    [{ text: SUBMIT_TEXTS[lang].btn, callback_data: `submit_${lang}` }],
+    [{ text: MENU_TEXTS[lang].btn, callback_data: `menu_${lang}` }],
+  ] };
+}
+
+function generalItemBlock(a, T, lang) {
+  const title = (a.title || "").trim();
+  let summary = (a.summary || "").trim();
+  if (summary === title) summary = "";
+  const lines = [];
+  if (title) lines.push(`<b>${escHtml(title)}</b>`);
+  if (summary) lines.push(escHtml(shorten(summary, 380)));
+  // Publish date: fa shows Jalali (Gregorian ISO is converted by
+  // formatUpdated); en keeps the ISO date. Never invented.
+  const pub = String(a.published || "").slice(0, 10);
+  if (pub) lines.push(`${T.date}: ${escHtml(formatUpdated(pub, lang))}`);
+  lines.push(`${T.cat}: ${escHtml(a.category)}`);
+  lines.push(`<a href="${escHtml(a.url).replace(/"/g, "&quot;")}">${T.link}</a>`);
+  // No channel link per item: it appears once, as the last line of
+  // the last chunk (see sendGeneral).
+  return lines.join("\n");
+}
+
+async function sendGeneral(env, chatId, lang, messageId) {
+  if (lang !== "en") lang = "fa";
+  const T = GENERAL_TEXTS[lang];
+  // Accumulated general news first (last 7 days), merged with today's
+  // cache so news found today shows immediately, even before
+  // data/general_news.json is committed. Either source alone is
+  // enough; both missing means the news is not ready.
+  const [stored, cache] = await Promise.all([loadGeneral(), loadCache(lang)]);
+  const storedItems = stored && Array.isArray(stored[lang]) ? stored[lang] : null;
+  const cacheItems = cache && Array.isArray(cache.articles) ? cache.articles : null;
+  if (!storedItems && !cacheItems) {
+    await showSingle(env, chatId, messageId, T.unavailable, generalKeyboard(lang));
+    return;
+  }
+
+  const nowMs = Date.now();
+  const byUrl = new Map();
+  for (const a of storedItems || []) {
+    if (!a.url || byUrl.has(a.url) || generalExpired(a, nowMs)) continue;
+    if (isGeneralItem(a)) byUrl.set(a.url, a);
+  }
+  for (const a of cacheItems || []) {
+    if (!a.url || !isGeneralItem(a) || generalExpired(a, nowMs)) continue;
+    const prev = byUrl.get(a.url);
+    byUrl.set(a.url, prev ? { ...a, first_seen: prev.first_seen } : a);
+  }
+  const items = [...byUrl.values()];
+  if (!items.length) {
+    await showSingle(env, chatId, messageId, T.none, generalKeyboard(lang));
+    return;
+  }
+
+  const ts = (a) => Date.parse(a.published || a.last_seen || "") || 0;
+  items.sort((x, y) =>
+    ((IMP_ORDER[x.importance] ?? 2) - (IMP_ORDER[y.importance] ?? 2)) || (ts(y) - ts(x)));
+  const shown = items.slice(0, GENERAL_MAX_SHOWN);
+
+  const updated = [stored?.updated_at, cache?.generated_at].filter(Boolean).sort().pop() || "";
+  const date = formatUpdated(String(updated).slice(0, 10), lang);
+  const header = `${T.head}\n<i>${shown.length} ${T.items}${date ? ` · ${T.updated}: ${date}` : ""}</i>`;
+  const blocks = [header, ...shown.map((a) => generalItemBlock(a, T, lang))];
+  // Channel link exactly once, as the last line of the last chunk
+  // (above the buttons), same as the other sections.
+  const footer = `\n${CHANNEL_URL}`;
+  let chunks = packBlocks(blocks);
+  if (chunks.length && chunks[chunks.length - 1].length + footer.length > 3800)
+    chunks = packBlocks(blocks, 3800 - footer.length);
+  if (chunks.length) chunks[chunks.length - 1] += footer;
+  // First chunk edits the tapped message in place; the rest (if any)
+  // arrive as new messages. Submenu on the last chunk.
+  await deliverChunks(env, chatId, messageId, chunks, generalKeyboard(lang));
 }
 
 // Competitions submenu: one button per award brand + سایر مسابقات
@@ -1497,6 +1654,13 @@ async function handleMessage(env, msg) {
     return;
   }
 
+  if (cmd === "/general") {
+    if (!isAdminUser(env, msg.from) &&
+        !(await ensureChannelMember(env, chatId, msg.from?.id, lang))) return;
+    await sendGeneral(env, chatId, lang);
+    return;
+  }
+
   if (cmd === "/help") {
     await sendMessage(env, chatId, TEXTS[lang].help, competitionsKeyboard(lang));
     return;
@@ -1552,6 +1716,17 @@ async function handleCallback(env, cq) {
     return;
   }
 
+  // General news tab: general_{lang} lists the general-category news.
+  // Membership-gated, like /general. Edits the tapped message in
+  // place (no new message) — see showSingle / deliverChunks.
+  if (data.startsWith("general_")) {
+    const lang = data.split("_")[1] === "en" ? "en" : "fa";
+    if (!isAdminUser(env, cq.from) &&
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+    await sendGeneral(env, chatId, lang, messageId);
+    return;
+  }
+
   // Competitions tab: language is encoded in the button, so no Sheets lookup is needed.
   // comp_{lang} opens the brand submenu; compcat_{lang}_{brand} lists
   // only that brand's open calls (other = none of the four brands).
@@ -1575,9 +1750,9 @@ async function handleCallback(env, cq) {
 
   // 🏠 منوی اصلی: one tap back to the main menu from any submenu or
   // list. The SAME message is edited in place (its buttons become
-  // the three main buttons) — no new message. Membership-gated
-  // exactly like comp_/papers_ (admin exempt, fail-open on API
-  // error via ensureChannelMember).
+  // the four main buttons) — no new message. Membership-gated
+  // exactly like comp_/papers_/general_ (admin exempt, fail-open on
+  // API error via ensureChannelMember).
   if (data.startsWith("menu_")) {
     const lang = data.split("_")[1] === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&

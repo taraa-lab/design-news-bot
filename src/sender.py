@@ -54,6 +54,10 @@ INTEREST_CATEGORIES = {
     "accessory":  ["اکسسوری", "Accessory", "Accessory Design", "طراحی اکسسوری"],
     "service":    ["UX و طراحی خدمات", "UX / Service Design", "طراحی خدمات"],
 }
+# Competition/award categories. They no longer pass the digest filter
+# (see _filter_for_user): they live in the separate /competitions
+# open-calls section, and src/general.py excludes them from the
+# general-news tab for the same reason.
 COMPETITION_CATS = ["جوایز طراحی", "مسابقات طراحی", "Design Awards", "Design Competitions"]
 IMPORTANCE_ORDER = {"بالا": 0, "High": 0, "متوسط": 1, "Medium": 1, "پایین": 2, "Low": 2}
 
@@ -75,14 +79,32 @@ def _hashtag(category: str) -> str:
 
 
 def _filter_for_user(articles: list, interests: list) -> list:
+    """Keep only what this user asked for (Tara, 2026-12-29).
+
+    A news item reaches a user only if its category matches one of
+    their interests — competition-category news no longer passes for
+    everyone: it lives in the separate /competitions open-calls
+    section instead. Manual admin items carry `audiences` ("all" or a
+    list of interest keys, see manual.py): a targeted item passes only
+    for users whose interests intersect it; an "all"/missing audiences
+    item keeps the old behaviour (force_all, or its category match).
+    """
     allowed = set()
     for i in interests:
         allowed.update(INTEREST_CATEGORIES.get(i, []))
+    interest_set = set(interests)
     out, seen = [], set()
     for a in articles:
         if a.url in seen:
             continue
-        if getattr(a, "force_all", False) or a.category in COMPETITION_CATS or a.category in allowed:
+        aud = getattr(a, "audiences", None)
+        if isinstance(aud, list) and aud:
+            # Targeted manual item: audiences is the deciding rule.
+            if set(aud) & interest_set:
+                out.append(a)
+                seen.add(a.url)
+            continue
+        if getattr(a, "force_all", False) or a.category in allowed:
             out.append(a)
             seen.add(a.url)
     return out

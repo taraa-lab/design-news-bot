@@ -21,6 +21,9 @@ os.environ.setdefault("TELEGRAM_BOT_TOKEN", "dummy-token")
 from collector import Article  # noqa: E402
 import ranking  # noqa: E402
 import sender  # noqa: E402
+import broadcast  # noqa: E402
+import general  # noqa: E402
+import manual  # noqa: E402
 
 
 def make_article(title, source, hours_ago=2):
@@ -195,6 +198,151 @@ class TestSender(unittest.TestCase):
         single = sender.item_block(arts[0], "fa", channel_footer=True)
         self.assertEqual(single.count(sender.CHANNEL_URL), 1)
         self.assertEqual(single.splitlines()[-1], sender.CHANNEL_URL)
+
+
+class TestInterestFiltering(unittest.TestCase):
+    """Digest/on-demand news follows interests strictly (Tara, 2026-12-29):
+    competition-category news no longer reaches everyone via the digest,
+    and targeted manual items reach only their audiences."""
+
+    def _art(self, title, category):
+        a = make_article(title, "Dezeen")
+        a.category = category
+        return a
+
+    def test_competition_category_no_longer_passes_for_anyone(self):
+        for cat in ("مسابقات طراحی", "جوایز طراحی", "Design Competitions"):
+            a = self._art("Open call " + cat, cat)
+            self.assertEqual(sender._filter_for_user([a], ["product"]), [])
+            self.assertEqual(sender._filter_for_user([a], ["automotive"]), [])
+
+    def test_product_category_passes_only_for_product_users(self):
+        a = self._art("New chair", "طراحی محصول")
+        self.assertEqual(len(sender._filter_for_user([a], ["product"])), 1)
+        self.assertEqual(sender._filter_for_user([a], ["automotive"]), [])
+        self.assertEqual(len(sender._filter_for_user([a], ["product", "furniture"])), 1)
+
+    def _manual_art(self, audiences):
+        it = {"id": "m-test", "title_fa": "خبر دستی", "summary_fa": "خلاصه",
+              "url": "https://example.com/manual-1", "category": "سایر",
+              "importance": "medium", "source": "WIDD Iran",
+              "created_at": "2026-12-29T00:00:00Z"}
+        if audiences != "MISSING":
+            it["audiences"] = audiences
+        return manual.item_to_article(it, "fa")
+
+    def test_manual_targeted_to_automotive_only(self):
+        a = self._manual_art(["automotive"])
+        self.assertEqual(len(sender._filter_for_user([a], ["automotive"])), 1)
+        self.assertEqual(sender._filter_for_user([a], ["product"]), [])
+        self.assertEqual(len(sender._filter_for_user([a], ["automotive", "product"])), 1)
+
+    def test_manual_all_reaches_everyone(self):
+        a = self._manual_art("all")
+        self.assertEqual(len(sender._filter_for_user([a], ["product"])), 1)
+        self.assertEqual(len(sender._filter_for_user([a], ["automotive"])), 1)
+
+    def test_manual_without_audiences_is_backward_compatible(self):
+        a = self._manual_art("MISSING")
+        self.assertEqual(len(sender._filter_for_user([a], ["product"])), 1)
+
+
+class TestManualAudiences(unittest.TestCase):
+    def _item(self, audiences):
+        it = {"id": "m-test", "title_fa": "خبر دستی", "summary_fa": "خلاصه",
+              "url": "https://example.com/manual-2", "category": "سایر",
+              "importance": "medium", "source": "WIDD Iran",
+              "created_at": "2026-12-29T00:00:00Z"}
+        if audiences != "MISSING":
+            it["audiences"] = audiences
+        return it
+
+    def test_targeted_item_carries_audiences_and_no_force_all(self):
+        a = manual.item_to_article(self._item(["automotive", "product"]), "fa")
+        self.assertEqual(a.audiences, ["automotive", "product"])
+        self.assertFalse(a.force_all)
+
+    def test_all_item_forces_all(self):
+        a = manual.item_to_article(self._item("all"), "fa")
+        self.assertEqual(a.audiences, "all")
+        self.assertTrue(a.force_all)
+
+    def test_missing_audiences_defaults_to_all(self):
+        a = manual.item_to_article(self._item("MISSING"), "fa")
+        self.assertEqual(a.audiences, "all")
+        self.assertTrue(a.force_all)
+
+
+class TestBroadcastAudiences(unittest.TestCase):
+    def _users(self):
+        return [
+            {"chat_id": "1", "lang": "fa", "interests": "automotive"},
+            {"chat_id": "2", "lang": "fa", "interests": "product"},
+            {"chat_id": "3", "lang": "en", "interests": "automotive,product"},
+        ]
+
+    def test_instant_send_filtered_by_interests(self):
+        import sheets
+        users = self._users()
+        with mock.patch.object(sheets.SheetsDB, "get_all_users",
+                               lambda _self: users):
+            got = broadcast.recipients("all", "all", "", interests=["automotive"])
+        self.assertEqual(sorted(c for c, _ in got), ["1", "3"])
+
+    def test_instant_send_all_when_no_targeting(self):
+        import sheets
+        users = self._users()
+        with mock.patch.object(sheets.SheetsDB, "get_all_users",
+                               lambda _self: users):
+            got = broadcast.recipients("all", "all", "", interests=None)
+        self.assertEqual(sorted(c for c, _ in got), ["1", "2", "3"])
+
+
+class TestGeneralNews(unittest.TestCase):
+    def _item(self, url, category, hours_ago=1):
+        return {"title": "T " + url, "url": url, "source": "Dezeen",
+                "published": (datetime.now(timezone.utc) - timedelta(hours=hours_ago)).isoformat(),
+                "summary": "s", "category": category, "importance": "متوسط"}
+
+    def test_derived_general_categories(self):
+        # 12 per language, competition cats excluded, «سایر» included.
+        self.assertEqual(len(general.GENERAL_CATEGORIES_FA), 12)
+        self.assertEqual(len(general.GENERAL_CATEGORIES_EN), 12)
+        self.assertIn("سایر", general.GENERAL_CATEGORIES_FA)
+        self.assertIn("Other", general.GENERAL_CATEGORIES_EN)
+        self.assertIn("تکنولوژی", general.GENERAL_CATEGORIES_FA)
+        self.assertIn("هوش مصنوعی در طراحی", general.GENERAL_CATEGORIES_FA)
+        for c in ("مسابقات طراحی", "جوایز طراحی", "طراحی محصول", "خودرو"):
+            self.assertNotIn(c, general.GENERAL_CATEGORIES)
+
+    def test_accumulation_keeps_only_general_categories(self):
+        now = datetime.now(timezone.utc)
+        new = {"fa": [
+            self._item("https://example.com/g1", "تکنولوژی"),
+            self._item("https://example.com/g2", "هوش مصنوعی در طراحی"),
+            self._item("https://example.com/p1", "طراحی محصول"),
+            self._item("https://example.com/c1", "مسابقات طراحی"),
+        ], "en": []}
+        out = general.merge_general({}, new, now=now)
+        self.assertEqual([i["url"] for i in out["fa"]],
+                         ["https://example.com/g1", "https://example.com/g2"])
+
+    def test_dedup_by_url_and_expiry_and_cap(self):
+        now = datetime.now(timezone.utc)
+        dup = self._item("https://example.com/dup", "تکنولوژی")
+        new = {"fa": [dup, dict(dup, title="T again")], "en": []}
+        out = general.merge_general({}, new, now=now)
+        self.assertEqual(len(out["fa"]), 1)
+        old = {"fa": [dict(self._item("https://example.com/old", "تکنولوژی"),
+                           first_seen=(now - timedelta(days=8)).isoformat(),
+                           last_seen=(now - timedelta(days=8)).isoformat())],
+               "en": [], "updated_at": now.isoformat()}
+        out = general.merge_general(old, {"fa": [], "en": []}, now=now)
+        self.assertEqual(out["fa"], [])
+        many = {"fa": [self._item(f"https://example.com/n{i}", "تکنولوژی")
+                       for i in range(45)], "en": []}
+        out = general.merge_general({}, many, now=now)
+        self.assertEqual(len(out["fa"]), 40)
 
 
 if __name__ == "__main__":

@@ -2,8 +2,12 @@
 manual.py — admin-curated news (data/manual_news.json) merged into digests.
 
 Item: {id, title_fa, summary_fa, title_en?, summary_en?, category (fa name), importance
-       ("high"|"medium"|"low"), url, source, created_at, expires_at?, mode ("digest"|"instant")}
-Only mode == "digest" items that have not expired are merged. They bypass interest filtering.
+       ("high"|"medium"|"low"), url, source, created_at, expires_at?, mode (digest|instant),
+       audiences ("all" | [interest keys])}
+Only mode == "digest" items that have not expired are merged. Targeting
+(Tara, 2026-12-29): an item with audiences ["automotive", ...] reaches
+only users whose interests intersect it; "all" (or a missing field, for
+old items) reaches everyone. The digest filter in sender.py enforces it.
 """
 import os, json, logging
 from datetime import datetime, timezone, timedelta
@@ -48,7 +52,16 @@ def item_to_article(it: dict, lang: str) -> Article:
     a = Article(title=title.strip(), url=it.get("url", "").strip(), source=(it.get("source") or "WIDD Iran"),
                 published=created, summary=summary.strip(),
                 category=cat_fa if fa else FA_TO_EN.get(cat_fa, "Other"), importance=imp)
-    a.force_all = True
+    # Targeting (Tara, 2026-12-29): "all" or a missing/empty field keeps
+    # the old behaviour (everyone); a list of interest keys restricts
+    # the item to users whose interests intersect it (sender.py).
+    aud = it.get("audiences")
+    if isinstance(aud, list) and aud:
+        a.audiences = list(aud)
+        a.force_all = False
+    else:
+        a.audiences = "all"
+        a.force_all = True
     return a
 
 

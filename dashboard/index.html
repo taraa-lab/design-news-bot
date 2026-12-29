@@ -41,6 +41,7 @@ td.url{direction:ltr;text-align:left;word-break:break-all;color:var(--mut);font-
 .item-head{display:flex;justify-content:space-between;gap:8px}.item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .item-actions button{padding:4px 10px;font-size:12px}
 .warnbox{background:rgba(154,103,0,.12);border:1px solid var(--warn);border-radius:10px;padding:10px 12px;font-size:13px;margin:10px 0}
+.aud{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:2px}.aud label{display:inline-flex;align-items:center;gap:5px;margin:2px 0;color:var(--ink);font-size:14px}.aud input{width:auto}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;max-width:90vw}
 #toast.show{opacity:.95}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:30}
@@ -102,12 +103,25 @@ td.url{direction:ltr;text-align:left;word-break:break-all;color:var(--mut);font-
         <div><label for="mn-source">منبع</label><input id="mn-source" value="WIDD Iran"></div>
         <div><label for="mn-ttl">ماندن در دایجست (ساعت)</label><input id="mn-ttl" type="number" min="1" max="168" value="30"></div>
       </div>
+      <div>
+        <label>مخاطب خبر (حوزه‌های علاقه‌مندی)</label>
+        <div class="aud">
+          <label><input type="checkbox" id="mn-aud-all" checked> همهٔ کاربران</label>
+          <label><input type="checkbox" class="mn-aud" value="automotive" disabled> طراحی خودرو</label>
+          <label><input type="checkbox" class="mn-aud" value="product" disabled> طراحی محصول</label>
+          <label><input type="checkbox" class="mn-aud" value="furniture" disabled> طراحی مبلمان</label>
+          <label><input type="checkbox" class="mn-aud" value="jewelry" disabled> طراحی جواهرات</label>
+          <label><input type="checkbox" class="mn-aud" value="accessory" disabled> طراحی اکسسوری</label>
+          <label><input type="checkbox" class="mn-aud" value="service" disabled> طراحی خدمات</label>
+        </div>
+        <div class="mut">اگر «همهٔ کاربران» را برداری، خبر فقط به کاربرانی می‌رسد که حداقل یکی از حوزه‌های انتخاب‌شده را داشته باشند — هم در دایجست، هم در ارسال فوری.</div>
+      </div>
       <details style="margin-top:10px"><summary class="mut">نسخهٔ انگلیسی (اختیاری)</summary>
         <label for="mn-title-en">Title</label><input id="mn-title-en" dir="ltr"><label for="mn-summary-en">Summary</label><textarea id="mn-summary-en" dir="ltr" style="min-height:70px"></textarea></details>
       <div class="row"><button class="btn" id="mn-save">ذخیره به‌عنوان پیش‌نویس</button></div>
     </div>
     <div><label>پیش‌نمایش (تقریبی)</label><div id="mn-preview" class="bubble"></div>
-      <div class="warnbox">خبر ابتدا پیش‌نویس ذخیره می‌شود. از لیست پایین می‌توانی آن را <b>آزمایشی</b> برای خودت بفرستی، به <b>دایجست بعدی</b> اضافه کنی، یا <b>فوری</b> برای همه بفرستی.</div></div>
+      <div class="warnbox">خبر ابتدا پیش‌نویس ذخیره می‌شود. از لیست پایین می‌توانی آن را <b>آزمایشی</b> برای خودت بفرستی، به <b>دایجست بعدی</b> اضافه کنی، یا <b>فوری</b> برای مخاطب انتخاب‌شده بفرستی.</div></div>
   </div>
   <div id="mn-status" class="mut"></div>
   <h2 style="margin-top:22px">خبرهای ذخیره‌شده</h2><div id="mn-list" class="mut">—</div>
@@ -299,8 +313,26 @@ async function loadBroadcastLog() {
 /* ───────── manual news ───────── */
 const IMP_LABEL = { high: "بالا", medium: "متوسط", low: "پایین" };
 const MODE_LABEL = { draft: ["پیش‌نویس", ""], digest: ["در دایجست بعدی", "ok"], instant: ["ارسال فوری شد", "warn"] };
+// Interest areas, same keys/labels as the bot's onboarding (fa).
+const INTERESTS = [["automotive", "طراحی خودرو"], ["product", "طراحی محصول"], ["furniture", "طراحی مبلمان"], ["jewelry", "طراحی جواهرات"], ["accessory", "طراحی اکسسوری"], ["service", "طراحی خدمات"]];
+const INTEREST_LABEL = Object.fromEntries(INTERESTS);
+function formAudiences() {
+  if ($("#mn-aud-all").checked) return "all";
+  const sel = [...document.querySelectorAll(".mn-aud:checked")].map((c) => c.value);
+  return sel.length ? sel : null;   // null => nothing chosen (caller validates)
+}
+function audiencesLabel(aud) {
+  if (!aud || aud === "all" || (Array.isArray(aud) && aud.length === 0)) return "همه";
+  const list = Array.isArray(aud) ? aud : [aud];
+  return list.map((k) => INTEREST_LABEL[k] || k).join("، ");
+}
+function audiencesOptions(aud) {
+  const cur = (!aud || aud === "all") ? ["all"] : (Array.isArray(aud) ? aud : [aud]);
+  const opt = (v, l) => `<option value="${v}"${cur.includes(v) ? " selected" : ""}>${esc(l)}</option>`;
+  return opt("all", "همهٔ کاربران") + INTERESTS.map(([k, l]) => opt(k, l)).join("");
+}
 function formItem() { return { title_fa: $("#mn-title").value.trim(), summary_fa: $("#mn-summary").value.trim(), url: $("#mn-url").value.trim(), category: $("#mn-cat").value,
-  importance: $("#mn-imp").value, source: $("#mn-source").value.trim() || "WIDD Iran", title_en: $("#mn-title-en").value.trim(), summary_en: $("#mn-summary-en").value.trim(), ttl_hours: Math.max(1, +$("#mn-ttl").value || 30) }; }
+  importance: $("#mn-imp").value, source: $("#mn-source").value.trim() || "WIDD Iran", title_en: $("#mn-title-en").value.trim(), summary_en: $("#mn-summary-en").value.trim(), ttl_hours: Math.max(1, +$("#mn-ttl").value || 30), audiences: formAudiences() }; }
 function renderNewsPreview() { $("#mn-preview").innerHTML = itemPreviewHtml(formItem()); }
 function newId() { const d = new Date(); const p = (n) => String(n).padStart(2, "0"); return `m-${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}-${p(d.getUTCHours())}${p(d.getUTCMinutes())}${p(d.getUTCSeconds())}-${Math.random().toString(36).slice(2, 5)}`; }
 async function saveDraft() {
@@ -308,6 +340,7 @@ async function saveDraft() {
   const f = formItem();
   if (!f.title_fa || !f.summary_fa) { toast("عنوان و خلاصه الزامی است."); return; }
   if (!/^https?:\/\/\S+$/.test(f.url)) { toast("لینک خبر باید با http(s):// شروع شود."); return; }
+  if (f.audiences === null) { toast("حداقل یک حوزه انتخاب کن، یا «همهٔ کاربران» را بزن."); return; }
   const now = new Date(); const item = { id: newId(), ...f, created_at: now.toISOString(), expires_at: new Date(+now + f.ttl_hours * 3600e3).toISOString(), mode: "draft" };
   try { await updateJson("data/manual_news.json", { items: [] }, (d) => { d.items = [item, ...(d.items || [])]; return d; }, "dashboard: add manual news draft"); toast("پیش‌نویس ذخیره شد."); $("#mn-title").value = $("#mn-summary").value = $("#mn-url").value = ""; renderNewsPreview(); loadNews(); }
   catch (e) { showError("ذخیره نشد: " + explain(e)); }
@@ -317,8 +350,9 @@ async function loadNews() {
   try { const { data } = await readJson("data/manual_news.json", { items: [] }); App.state.items = data.items || [];
     $("#mn-list").innerHTML = App.state.items.length ? App.state.items.map((it) => { const [ml, mc] = MODE_LABEL[it.mode] || MODE_LABEL.draft;
       return `<div class="item" data-id="${esc(it.id)}"><div class="item-head"><b>${esc(it.title_fa || it.title_en)}</b><span class="chip ${mc}">${ml}</span></div>
-      <div class="mut">${esc(it.category)} · اهمیت ${IMP_LABEL[it.importance] || ""} · ${esc(it.source)}</div>
-      <div class="item-actions"><button class="btn sec" data-act="test">ارسال آزمایشی</button><button class="btn sec" data-act="digest">در دایجست بعدی</button><button class="btn danger" data-act="instant">ارسال فوری به همه</button><button class="btn sec" data-act="del">حذف</button></div></div>`; }).join("") : "هنوز خبری ثبت نشده.";
+      <div class="mut">${esc(it.category)} · اهمیت ${IMP_LABEL[it.importance] || ""} · ${esc(it.source)} · مخاطب: ${esc(audiencesLabel(it.audiences))}</div>
+      <div class="mut" style="margin-top:6px">تغییر حوزه‌ها: <select multiple data-aud="${esc(it.id)}" size="3" style="width:auto;min-width:180px;vertical-align:middle">${audiencesOptions(it.audiences)}</select> <span class="mut">(با چند انتخاب: Ctrl/⌘ + کلیک)</span></div>
+      <div class="item-actions"><button class="btn sec" data-act="test">ارسال آزمایشی</button><button class="btn sec" data-act="digest">در دایجست بعدی</button><button class="btn danger" data-act="instant">ارسال فوری</button><button class="btn sec" data-act="del">حذف</button></div></div>`; }).join("") : "هنوز خبری ثبت نشده.";
   } catch (e) { $("#mn-list").textContent = "خطا: " + explain(e); }
 }
 async function itemAction(act, id) {
@@ -329,12 +363,28 @@ async function itemAction(act, id) {
     if (act === "test") { if (!chat) { toast("شناسهٔ تلگرام خودت را در تب «اتصال» وارد کن."); return; } const since = Date.now(); await dispatch("broadcast.yml", { kind: "manual_item", text: "", item_id: id, audience: "test", lang: "all", test_chat_id: chat }); return void (await trackRun("broadcast.yml", since, el)); }
     if (act === "digest") { await updateJson("data/manual_news.json", { items: [] }, (d) => { const it = (d.items || []).find((i) => i.id === id); if (it) { const now = new Date(); it.mode = "digest"; it.created_at = now.toISOString(); it.expires_at = new Date(+now + (it.ttl_hours || 30) * 3600e3).toISOString(); } return d; }, "dashboard: queue manual news for next digest"); toast("به دایجست بعدی اضافه شد."); return loadNews(); }
     if (act === "instant") {
-      if (!(await ask("این خبر همین الان برای همهٔ کاربران ارسال می‌شود. ادامه می‌دهی؟"))) return;
+      const it = (App.state.items || []).find((i) => i.id === id);
+      const who = audiencesLabel(it ? it.audiences : "all");
+      const msg = who === "همه"
+        ? "این خبر همین الان برای همهٔ کاربران ارسال می‌شود. ادامه می‌دهی؟"
+        : `این خبر همین الان فقط برای کاربران علاقه‌مند به «${who}» ارسال می‌شود. ادامه می‌دهی؟`;
+      if (!(await ask(msg))) return;
       await updateJson("data/manual_news.json", { items: [] }, (d) => { const it = (d.items || []).find((i) => i.id === id); if (it) { it.mode = "instant"; it.sent_at = new Date().toISOString(); } return d; }, "dashboard: mark manual news as sent instantly");
       const since = Date.now(); await dispatch("broadcast.yml", { kind: "manual_item", text: "", item_id: id, audience: "all", lang: "all", test_chat_id: "" });
       loadNews(); await trackRun("broadcast.yml", since, el); loadBroadcastLog();
     }
   } catch (e) { showError("خطا: " + explain(e)); }
+}
+
+async function changeAudiences(sel) {
+  if (needConnection()) return;
+  const id = sel.dataset.aud;
+  const vals = [...sel.selectedOptions].map((o) => o.value);
+  const aud = vals.includes("all") || !vals.length ? "all" : vals;
+  try {
+    await updateJson("data/manual_news.json", { items: [] }, (d) => { const it = (d.items || []).find((i) => i.id === id); if (it) it.audiences = aud; return d; }, "dashboard: update manual news audiences");
+    toast("حوزه‌های خبر به‌روز شد."); loadNews();
+  } catch (e) { showError("ذخیره نشد: " + explain(e)); loadNews(); }
 }
 
 /* ───────── sources ───────── */
@@ -390,8 +440,10 @@ function init() {
   document.querySelectorAll(".tools button").forEach((b) => (b.onclick = () => wrapSelection(b.dataset.wrap)));
   $("#bc-test").onclick = () => sendBroadcast("test"); $("#bc-all").onclick = () => sendBroadcast("all");
   ["mn-title", "mn-summary", "mn-url", "mn-cat", "mn-source"].forEach((id) => $("#" + id).addEventListener("input", renderNewsPreview));
+  $("#mn-aud-all").addEventListener("change", () => { const all = $("#mn-aud-all").checked; document.querySelectorAll(".mn-aud").forEach((c) => { c.disabled = all; if (all) c.checked = false; }); });
   $("#mn-save").onclick = saveDraft;
   $("#mn-list").addEventListener("click", (e) => { const b = e.target.closest("button[data-act]"); if (b) itemAction(b.dataset.act, b.closest(".item").dataset.id); });
+  $("#mn-list").addEventListener("change", (e) => { const sel = e.target.closest("select[data-aud]"); if (sel) changeAudiences(sel); });
   $("#src-load").onclick = loadSources; $("#src-save").onclick = saveSources; $("#src-add").onclick = addRss; $("#src-check").onclick = runHealthCheck;
   $("#src-gnadd").onclick = () => { const q = $("#src-gnq").value.trim(); if (!q || !App.state.sources) return; App.state.sources.google_news.push(q); $("#src-gnq").value = ""; markDirty(); renderSources(); };
   document.querySelector("#tab-sources").addEventListener("click", (e) => {
@@ -403,7 +455,7 @@ function init() {
   try { const cfg = JSON.parse(localStorage.getItem("dash_cfg") || "null"); if (cfg) { $("#in-token").value = cfg.token || ""; $("#in-repo").value = cfg.repo || $("#in-repo").value; $("#in-testchat").value = cfg.testChat || ""; if (cfg.token) connect(); } } catch {}
   renderBroadcastPreview(); renderNewsPreview();
 }
-Object.assign(App, { mdToTelegramHtml, isBalanced, itemPreviewHtml, hashtag, connect, sendBroadcast, saveDraft, itemAction, loadSources, saveSources, runHealthCheck, loadNews, init });
+Object.assign(App, { mdToTelegramHtml, isBalanced, itemPreviewHtml, hashtag, connect, sendBroadcast, saveDraft, itemAction, changeAudiences, loadSources, saveSources, runHealthCheck, loadNews, init });
 window.App = App;
 document.addEventListener("DOMContentLoaded", init);
 </script>

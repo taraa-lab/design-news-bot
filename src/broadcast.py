@@ -23,15 +23,28 @@ LOG_PATH = os.path.join(BASE_DIR, "data", "broadcast_log.json")
 MAX_LEN = 4000
 
 
-def recipients(audience, lang_filter, test_chat):
+def recipients(audience, lang_filter, test_chat, interests=None):
+    """(chat_id, lang) pairs to send to.
+
+    interests: None/"all" => everyone (subject to lang_filter); a list
+    of interest keys => only users whose interests intersect it
+    (targeted manual items, Tara 2026-12-29). Test audience is
+    unchanged (admin only).
+    """
     if audience == "test":
         return [(str(test_chat), "fa")] if test_chat else []
     from sheets import SheetsDB
     out = []
+    want = set(interests or [])
     for u in SheetsDB().get_all_users():
         cid, lang = u.get("chat_id", ""), u.get("lang", "fa") or "fa"
-        if cid and (lang_filter == "all" or lang == lang_filter):
-            out.append((cid, lang))
+        if not cid or (lang_filter != "all" and lang != lang_filter):
+            continue
+        if want:
+            have = {i for i in (u.get("interests", "") or "").split(",") if i}
+            if not (want & have):
+                continue
+        out.append((cid, lang))
     return out
 
 
@@ -54,7 +67,16 @@ def main():
     kind = os.environ.get("BROADCAST_KIND", "message")
     audience = os.environ.get("AUDIENCE", "test")
     lang_filter = os.environ.get("LANG_FILTER", "all")
-    to = recipients(audience, lang_filter, os.environ.get("TEST_CHAT_ID", "").strip())
+    # A targeted manual item goes only to users interested in its
+    # areas, not to everyone (Tara, 2026-12-29). Plain messages and
+    # "all" items are unaffected.
+    item_audiences = None
+    if kind == "manual_item" and audience == "all":
+        item = next((i for i in load_items() if i.get("id") == os.environ.get("ITEM_ID")), None)
+        aud = item.get("audiences") if item else None
+        item_audiences = aud if isinstance(aud, list) and aud else None
+    to = recipients(audience, lang_filter, os.environ.get("TEST_CHAT_ID", "").strip(),
+                    interests=item_audiences)
     if not to:
         log.error("No recipients (audience=%s)", audience)
         sys.exit(1)
@@ -82,7 +104,8 @@ def main():
         else:
             failed += 1
         time.sleep(0.1)
-    log.info("kind=%s audience=%s lang=%s -> sent=%d failed=%d", kind, audience, lang_filter, sent, failed)
+    log.info("kind=%s audience=%s lang=%s interests=%s -> sent=%d failed=%d", kind, audience, lang_filter,
+             ",".join(item_audiences) if item_audiences else "all", sent, failed)
     write_log({"at": datetime.now(timezone.utc).isoformat(), "kind": kind, "audience": audience,
                "lang": lang_filter, "sent": sent, "failed": failed,
                "preview": (os.environ.get("BROADCAST_TEXT", "") or os.environ.get("ITEM_ID", ""))[:80]})
