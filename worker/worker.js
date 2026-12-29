@@ -48,6 +48,7 @@ const TEXTS = {
     choose_int: "حوزه‌های علاقه‌مندیت را انتخاب کن (چند تا هم می‌شه):",
     done_btn: "✅ تأیید و دریافت اخبار",
     no_interest: "⚠️ حداقل یک حوزه انتخاب کن!",
+    error_retry: "⚠️ یه مشکلی پیش اومد؛ لطفاً دوباره بزن.",
     saved: "✅ تنظیمات ذخیره شد!\n⏳ در حال آماده‌سازی اخبار امروز برات... (حدود ۱ دقیقه)",
     saved2: "از فردا هر روز ساعت ۸ صبح اخبار مرتبط با علاقه‌مندی‌هات می‌رسه.\n\n/news — اخبار همین الان\n/start — تغییر تنظیمات\n/help — راهنما",
     news_wait: "⏳ در حال آماده‌سازی اخبار... حدود ۱ دقیقه صبر کن.",
@@ -59,6 +60,7 @@ const TEXTS = {
     choose_int: "Select your areas of interest (multiple allowed):",
     done_btn: "✅ Confirm & Get News",
     no_interest: "⚠️ Select at least one area!",
+    error_retry: "⚠️ Something went wrong; please tap again.",
     saved: "✅ Settings saved!\n⏳ Preparing today's news for you... (about 1 min)",
     saved2: "From tomorrow you'll get relevant news every morning at 8AM Tehran time.\n\n/news — Get news now\n/start — Change settings\n/help — Help",
     news_wait: "⏳ Preparing news... about 1 minute.",
@@ -1255,13 +1257,22 @@ async function getGoogleAccessToken(env) {
   );
   const jwt = `${signInput}.${base64url(signature)}`;
 
-  const resp = await fetch("https://oauth2.googleapis.com/token", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=${jwt}`,
-  });
-  const data = await resp.json();
-  return data.access_token;
+  // The token endpoint is retried once: a transient Google hiccup
+  // must not strand onboarding. If the response still has no
+  // access_token, throw a clear error so the caller can show the
+  // user feedback instead of silently degrading to "not found".
+  let data = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const resp = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=${jwt}`,
+    });
+    data = await resp.json();
+    if (data.access_token) return data.access_token;
+    console.error(`Google token attempt ${attempt + 1} failed:`, data.error || data);
+  }
+  throw new Error("Google token endpoint returned no access_token");
 }
 
 async function sheetsGetRows(env, token) {
@@ -1586,48 +1597,90 @@ async function handleCallback(env, cq) {
   // lang_/int_/int_done below are mid-onboarding steps and are NOT
   // re-gated: the user passed the membership check at /start moments
   // earlier, and re-checking could strand them halfway through.
+  //
+  // The whole onboarding block is wrapped so a Google/Sheets failure
+  // shows the user a visible "tap again" hint instead of dying
+  // silently: handleCallback already answered this callback query
+  // once above, so no alert can be shown here — the feedback edits
+  // the tapped message in place, like the rest of menu navigation.
+  // editHtml never throws, so a failed edit just means no spam.
+  let onboardLang = "fa";
+  let onboardKeyboard = null;
+  try {
+    const token = await getGoogleAccessToken(env);
 
-  const token = await getGoogleAccessToken(env);
+    if (data.startsWith("lang_")) {
+      const lang = data.split("_")[1];
+      onboardLang = lang;
+      onboardKeyboard = langKeyboard();
+      const existing = await getUser(env, token, chatId);
+      const interests = existing?.interests || "";
+      await saveUser(env, token, chatId, name, lang, interests);
 
-  if (data.startsWith("lang_")) {
-    const lang = data.split("_")[1];
-    const existing = await getUser(env, token, chatId);
-    const interests = existing?.interests || "";
-    await saveUser(env, token, chatId, name, lang, interests);
-
-    const selected = interests ? interests.split(",") : [];
-    await editMessageText(env, chatId, messageId, TEXTS[lang].choose_int, interestsKeyboard(lang, selected));
-    return;
-  }
-
-  if (data.startsWith("int_") && data !== "int_done") {
-    const key = data.replace("int_", "");
-    const existing = await getUser(env, token, chatId);
-    const lang = existing?.lang || "fa";
-    let current = existing?.interests ? existing.interests.split(",").filter(Boolean) : [];
-
-    if (current.includes(key)) current = current.filter((k) => k !== key);
-    else current.push(key);
-
-    await saveUser(env, token, chatId, name, lang, current.join(","));
-    await editMessageReplyMarkup(env, chatId, messageId, interestsKeyboard(lang, current));
-    return;
-  }
-
-  if (data === "int_done") {
-    const existing = await getUser(env, token, chatId);
-    const lang = existing?.lang || "fa";
-    const interests = existing?.interests ? existing.interests.split(",").filter(Boolean) : [];
-
-    if (!interests.length) {
-      await answerCallback(env, cq.id, TEXTS[lang].no_interest, true);
+      const selected = interests ? interests.split(",") : [];
+      await editMessageText(env, chatId, messageId, TEXTS[lang].choose_int, interestsKeyboard(lang, selected));
       return;
     }
 
-    await editMessageText(env, chatId, messageId, TEXTS[lang].saved);
-    await triggerPersonalNews(env, chatId, lang, interests);
-    await sendMessage(env, chatId, TEXTS[lang].saved2, competitionsKeyboard(lang));
-    return;
+    if (data.startsWith("int_") && data !== "int_done") {
+      const key = data.replace("int_", "");
+      const existing = await getUser(env, token, chatId);
+      const lang = existing?.lang || "fa";
+      onboardLang = lang;
+      onboardKeyboard = interestsKeyboard(lang, existing?.interests ? existing.interests.split(",").filter(Boolean) : []);
+      let current = existing?.interests ? existing.interests.split(",").filter(Boolean) : [];
+
+      if (current.includes(key)) current = current.filter((k) => k !== key);
+      else current.push(key);
+
+      await saveUser(env, token, chatId, name, lang, current.join(","));
+      await editMessageReplyMarkup(env, chatId, messageId, interestsKeyboard(lang, current));
+      return;
+    }
+
+    if (data === "int_done") {
+      let existing = await getUser(env, token, chatId);
+      let lang = existing?.lang || "fa";
+      onboardLang = lang;
+      onboardKeyboard = interestsKeyboard(lang, []);
+      let interests = existing?.interests ? existing.interests.split(",").filter(Boolean) : [];
+
+      // Race guard: the int_ toggle handler writes the choice to
+      // Sheets and then updates the markup. If the user taps confirm
+      // immediately after a toggle, this read can land BEFORE that
+      // write — interests look empty even though a category was
+      // tapped. Wait briefly and re-read once before concluding
+      // that nothing was selected.
+      if (!interests.length) {
+        await new Promise((r) => setTimeout(r, 900));
+        existing = await getUser(env, token, chatId);
+        lang = existing?.lang || lang;
+        onboardLang = lang;
+        interests = existing?.interests ? existing.interests.split(",").filter(Boolean) : [];
+      }
+
+      if (!interests.length) {
+        // NEVER a second answerCallback here: this callback query
+        // was already answered at the top of handleCallback, and
+        // Telegram rejects a second answer — the old alert could
+        // never display, so the user saw literally nothing. Edit
+        // the tapped message in place instead, keeping the
+        // interests keyboard attached so the user can pick a
+        // category and confirm again.
+        await editHtml(env, chatId, messageId,
+          `${TEXTS[lang].no_interest}\n${TEXTS[lang].choose_int}`,
+          interestsKeyboard(lang, []));
+        return;
+      }
+
+      await editMessageText(env, chatId, messageId, TEXTS[lang].saved);
+      await triggerPersonalNews(env, chatId, lang, interests);
+      await sendMessage(env, chatId, TEXTS[lang].saved2, competitionsKeyboard(lang));
+      return;
+    }
+  } catch (e) {
+    console.error("onboarding error:", e);
+    await editHtml(env, chatId, messageId, TEXTS[onboardLang].error_retry, onboardKeyboard);
   }
 }
 
