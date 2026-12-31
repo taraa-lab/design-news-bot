@@ -27,8 +27,40 @@ MAX_WORKERS_CLAUDE = 5
 DELAY_OPENROUTER = 3
 DELAY_GEMINI = 5
 MAX_TOKENS = 5000
-BUDGET_SECONDS = 1500                          # per enrich_articles() call
+# Enrichment deadlines (2026-12-31 incident: Gemini read-timeouts kept the
+# fa pass busy 23 min, the collect job hit its 25-min workflow timeout
+# mid-English, and send/finalize were skipped -- 119 users got nothing).
+# One TOTAL budget is shared by the fa and en passes of a run, and each
+# language pass is capped on its own so fa can never starve en. The
+# deadline is enforced inside the model loop (no new attempt starts, and
+# per-call timeouts shrink to the time left), so a hanging provider can
+# only degrade enrichment to original titles, never cancel the digest.
+# Worst case: collect = setup/RSS ~0.5m + 19m enrichment + cache/commit
+# ~0.5m ~= 20m, inside the 25-min job timeout with ~5m to spare. Normal
+# mornings (collect 13-16m total) never reach these caps.
+TOTAL_BUDGET_SECONDS = int(os.environ.get("ENRICH_TOTAL_BUDGET_SECONDS", "1140"))  # 19m, fa+en
+LANG_BUDGET_SECONDS = int(os.environ.get("ENRICH_LANG_BUDGET_SECONDS", "780"))     # 13m per language
+BUDGET_SECONDS = TOTAL_BUDGET_SECONDS          # kept for debug scripts
+MIN_ATTEMPT_SECONDS = 20                       # don't start a model call with less left
+RETRY_MIN_REMAINING = 120                      # quality retry / fallback need this much left
 MAX_MODEL_CANDIDATES = 5
+
+# Absolute time.time() deadlines for the current run / language pass.
+# _RUN_DEADLINE is set by the first sequential pass and shared by the
+# second language; _CALL_DEADLINE is the current pass's cap and is what
+# the model loop and per-call timeouts obey. None = no deadline (Claude
+# path and debug scripts keep their old behaviour).
+_RUN_DEADLINE = None
+_CALL_DEADLINE = None
+
+
+def _remaining():
+    return (_CALL_DEADLINE - time.time()) if _CALL_DEADLINE else float("inf")
+
+
+def _call_timeout(default):
+    """Per-call HTTP timeout, shrunk so one call cannot cross the deadline."""
+    return max(0.1, min(default, _remaining()))
 
 # v2: last call's enrichment outcome, for the run summary in main.py.
 # {"matched": int, "failed": int, "total": int}
@@ -256,6 +288,9 @@ def _try_models(models, call, dead, user_msg, lang, rate_wait):
         if model in dead:
             continue
         for attempt in range(2):
+            if _remaining() < MIN_ATTEMPT_SECONDS:
+                logger.warning("Enrichment deadline reached; not starting another model call")
+                return None, []
             try:
                 return model, call(model, user_msg, lang)
             except _ModelGone as e:
@@ -265,7 +300,7 @@ def _try_models(models, call, dead, user_msg, lang, rate_wait):
             except _RateLimited:
                 wait = rate_wait * (attempt + 1)
                 logger.warning("Model %s rate-limited, waiting %ds", model, wait)
-                time.sleep(wait)
+                time.sleep(max(0, min(wait, _remaining() - MIN_ATTEMPT_SECONDS)))
             except Exception as e:
                 logger.warning("Model %s failed: %s", model, e)
                 break
@@ -331,7 +366,7 @@ def _discover_gemini_models():
     names = []
     try:
         r = requests.get("https://generativelanguage.googleapis.com/v1beta/models", params={"pageSize": 200},
-                         headers={"x-goog-api-key": os.environ.get("GEMINI_API_KEY", "")}, timeout=20)
+                         headers={"x-goog-api-key": os.environ.get("GEMINI_API_KEY", "")}, timeout=_call_timeout(20))
         r.raise_for_status()
         for m in r.json().get("models", []):
             n = str(m.get("name", "")).replace("models/", "")
@@ -363,7 +398,7 @@ def _call_gemini_model(model, user_msg, lang):
               "contents": [{"role": "user", "parts": [{"text": user_msg}]}],
               "generationConfig": {"temperature": 0.2, "maxOutputTokens": 8192,
                                    "responseMimeType": "application/json"}},
-        timeout=60)
+        timeout=_call_timeout(60))
     if resp.status_code in (429, 500, 502, 503, 504):       # rate limit or temporary overload -> wait, retry
         raise _RateLimited()
     if resp.status_code in (400, 401, 403, 404):
@@ -406,7 +441,7 @@ _or = {"models": None, "dead": set(), "last_good": None}
 def _discover_free_models():
     ids = []
     try:
-        r = requests.get("https://openrouter.ai/api/v1/models", timeout=20)
+        r = requests.get("https://openrouter.ai/api/v1/models", timeout=_call_timeout(20))
         r.raise_for_status()
         for m in r.json().get("data", []):
             mid, pr = m.get("id", ""), (m.get("pricing") or {})
@@ -433,7 +468,7 @@ def _call_openrouter_model(model, user_msg, lang):
         json={"model": model, "max_tokens": MAX_TOKENS, "temperature": 0.2,
               "messages": [{"role": "system", "content": SYSTEM_PROMPT_FA if lang == "fa" else SYSTEM_PROMPT_EN},
                            {"role": "user", "content": user_msg}]},
-        timeout=60)
+        timeout=_call_timeout(60))
     if resp.status_code == 429:
         raise _RateLimited()
     if resp.status_code in (400, 401, 402, 403, 404):
@@ -481,15 +516,21 @@ def _call_api(user_msg, lang):
 
 
 # ───────────── sequential driver with quality retry ─────────────
-def _enrich_sequential(articles, lang, batch_fn, size, delay, last_good_fn):
+def _enrich_sequential(articles, lang, batch_fn, size, delay, last_good_fn, deadline=None):
     batches = [articles[i:i + size] for i in range(0, len(articles), size)]
-    started, out = time.time(), []
+    out = []
     matched_total, failed_total = 0, 0
     for i, batch in enumerate(batches):
-        within = time.time() - started < BUDGET_SECONDS
+        # Past the deadline the batch ships unenriched (original title /
+        # summary + keyword category, the existing failure behaviour)
+        # instead of holding the whole digest hostage.
+        within = deadline is None or time.time() < deadline
+        if not within:
+            logger.warning("Enrichment deadline reached; batch %d/%d ships unenriched",
+                           i + 1, len(batches))
         results = batch_fn(_build_user_message(batch), lang, None) if within else []
         enriched, matched, failed = _apply_results(batch, results, lang)
-        if failed and within and time.time() - started < BUDGET_SECONDS:
+        if failed and within and (deadline is None or deadline - time.time() > RETRY_MIN_REMAINING):
             retry = [batch[j] for j in failed]
             time.sleep(delay)
             res2 = batch_fn(_build_user_message(retry), lang, last_good_fn())
@@ -499,7 +540,7 @@ def _enrich_sequential(articles, lang, batch_fn, size, delay, last_good_fn):
         failed_total += len(batch) - matched
         logger.info("Batch %d/%d: %d/%d enriched with valid output", i + 1, len(batches), matched, len(batch))
         out.extend(enriched)
-        if i < len(batches) - 1:
+        if i < len(batches) - 1 and (deadline is None or time.time() + delay < deadline):
             time.sleep(delay)
     LAST_ENRICH_STATS.update({"matched": matched_total, "failed": failed_total,
                               "total": len(articles)})
@@ -516,14 +557,52 @@ def enrich_articles(articles, lang="fa"):
     originals = {id(a): (a.title, a.summary) for a in articles}
     if os.environ.get("ANTHROPIC_API_KEY"):
         provider, enriched = "Claude", _enrich_claude(articles, lang)
-    elif os.environ.get("GEMINI_API_KEY"):
-        provider = "Gemini"
-        enriched = _enrich_sequential(articles, lang, _gemini_batch, BATCH_SIZE_GEMINI, DELAY_GEMINI,
-                                      lambda: _gem["last_good"])
     else:
-        provider = "OpenRouter"
-        enriched = _enrich_sequential(articles, lang, _openrouter_batch, BATCH_SIZE_OPENROUTER, DELAY_OPENROUTER,
-                                      lambda: _or["last_good"])
+        # Sequential providers run under a deadline: one TOTAL budget
+        # shared across the fa/en passes of this run, each pass capped
+        # at LANG_BUDGET_SECONDS so the first language cannot starve
+        # the second. See the constants at the top of this file.
+        global _RUN_DEADLINE, _CALL_DEADLINE
+        now = time.time()
+        if _RUN_DEADLINE is None or _RUN_DEADLINE < now:
+            _RUN_DEADLINE = now + TOTAL_BUDGET_SECONDS
+        lang_deadline = min(_RUN_DEADLINE, now + LANG_BUDGET_SECONDS)
+        _CALL_DEADLINE = lang_deadline
+        try:
+            if os.environ.get("GEMINI_API_KEY"):
+                provider = "Gemini"
+                enriched = _enrich_sequential(articles, lang, _gemini_batch, BATCH_SIZE_GEMINI,
+                                              DELAY_GEMINI, lambda: _gem["last_good"],
+                                              deadline=lang_deadline)
+                # Cross-provider fallback, inside the same language
+                # budget: items Gemini left unenriched (fast failures,
+                # e.g. quick 429s) get one OpenRouter pass while time
+                # remains. On hang days Gemini uses the whole cap and
+                # this is skipped -- the deadline, not the fallback, is
+                # what saves those mornings.
+                if (os.environ.get("OPENROUTER_API_KEY")
+                        and lang_deadline - time.time() > RETRY_MIN_REMAINING):
+                    failed = [a for a in enriched
+                              if (a.title, a.summary) == originals[id(a)] and not a.keywords]
+                    if failed:
+                        stats = get_last_enrich_stats()
+                        logger.info("Gemini left %d article(s) unenriched; OpenRouter fallback",
+                                    len(failed))
+                        _enrich_sequential(failed, lang, _openrouter_batch, BATCH_SIZE_OPENROUTER,
+                                           DELAY_OPENROUTER, lambda: _or["last_good"],
+                                           deadline=lang_deadline)
+                        recovered = get_last_enrich_stats()["matched"]
+                        LAST_ENRICH_STATS.update({"matched": stats["matched"] + recovered,
+                                                  "failed": stats["failed"] - recovered,
+                                                  "total": stats["total"]})
+                        provider = "Gemini+OpenRouter"
+            else:
+                provider = "OpenRouter"
+                enriched = _enrich_sequential(articles, lang, _openrouter_batch,
+                                              BATCH_SIZE_OPENROUTER, DELAY_OPENROUTER,
+                                              lambda: _or["last_good"], deadline=lang_deadline)
+        finally:
+            _CALL_DEADLINE = None
     imp = {}
     for a in enriched:
         imp[a.importance] = imp.get(a.importance, 0) + 1

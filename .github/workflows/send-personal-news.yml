@@ -36,4 +36,5 @@ jobs:
           CHAT_ID:            ${{ inputs.chat_id }}
           LANG_CODE:          ${{ inputs.lang }}
           INTERESTS:          ${{ inputs.interests }}
+          ENRICH_LANG_BUDGET_SECONDS: "420"
         run: cd src && python send_one.py
