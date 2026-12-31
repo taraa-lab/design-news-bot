@@ -52,8 +52,10 @@ const TEXTS = {
     saved: "✅ تنظیمات ذخیره شد!\n⏳ در حال آماده‌سازی اخبار امروز برات... (حدود ۱ دقیقه)",
     saved2: "از فردا هر روز ساعت ۸ صبح اخبار مرتبط با علاقه‌مندی‌هات می‌رسه.\n\n/news — اخبار همین الان\n/start — تغییر تنظیمات\n/help — راهنما",
     news_wait: "⏳ در حال آماده‌سازی اخبار... حدود ۱ دقیقه صبر کن.",
+    interests_btn: "🎯 تغییر علاقه‌مندی‌ها",
+    interests_saved: "✅ علاقه‌مندی‌ها ذخیره شد.",
     not_reg: "ابتدا /start بزن تا زبان و علاقه‌مندی‌هات را انتخاب کنی.",
-    help: "📚 راهنما\n/news — اخبار همین الان\n/start — تغییر زبان یا علاقه‌مندی\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.",
+    help: "📚 راهنما\n/news — اخبار همین الان\n/start — تغییر زبان\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.",
   },
   en: {
     welcome: "Hello! 👋 Choose your language:",
@@ -64,8 +66,10 @@ const TEXTS = {
     saved: "✅ Settings saved!\n⏳ Preparing today's news for you... (about 1 min)",
     saved2: "From tomorrow you'll get relevant news every morning at 8AM Tehran time.\n\n/news — Get news now\n/start — Change settings\n/help — Help",
     news_wait: "⏳ Preparing news... about 1 minute.",
+    interests_btn: "🎯 Change interests",
+    interests_saved: "✅ Interests saved.",
     not_reg: "Please /start first to set your language and interests.",
-    help: "📚 Help\n/news — Get news now\n/start — Change language/interests\n/help — This message\n\nNews sent daily at 8AM Tehran time.",
+    help: "📚 Help\n/news — Get news now\n/start — Change language\n/help — This message\n\nNews sent daily at 8AM Tehran time.",
   },
 };
 
@@ -399,10 +403,10 @@ function brandName(lang, brand) {
   return (COMP_BRANDS.find((b) => b.key === brand) || {}).name || brand;
 }
 
-TEXTS.fa.saved2 = "از فردا هر روز ساعت ۸ صبح اخبار مرتبط با علاقه‌مندی‌هات می‌رسه.\n\n🏆 مسابقات طراحی — دکمه‌ی زیر یا /competitions\n📝 فراخوان مقالات — دکمه‌ی زیر یا /papers\n📰 اخبار عمومی — دکمه‌ی زیر یا /general\n/news — اخبار همین الان\n/start — تغییر تنظیمات\n/help — راهنما";
-TEXTS.en.saved2 = "From tomorrow you'll get relevant news every morning at 8AM Tehran time.\n\n🏆 Design Competitions — the button below or /competitions\n📝 Call for Papers — the button below or /papers\n📰 General News — the button below or /general\n/news — Get news now\n/start — Change settings\n/help — Help";
-TEXTS.fa.help = "📚 راهنما\n/competitions — فراخوان‌های فعال مسابقات و جوایز طراحی (ثبت‌نام و مهلت)\n/papers — فراخوان‌های فعال مقالات کنفرانس‌ها و مجلات دیزاین\n/general — اخبار عمومی دیزاین (تکنولوژی، هوش مصنوعی، پایداری و…)\n/news — اخبار همین الان\n/start — تغییر زبان یا علاقه‌مندی\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
-TEXTS.en.help = "📚 Help\n/competitions — Open design competition & award calls (registration & deadlines)\n/papers — Open design calls for papers (conferences & journals)\n/general — General design news (technology, AI, sustainability & more)\n/news — Get news now\n/start — Change language/interests\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
+TEXTS.fa.saved2 = "از فردا هر روز ساعت ۸ صبح اخبار مرتبط با علاقه‌مندی‌هات می‌رسه.\n\n⭐ اخبار اختصاصی — خبرهای حوزه‌های خودت، دکمه‌ی زیر\n🏆 مسابقات طراحی — دکمه‌ی زیر یا /competitions\n📝 فراخوان مقالات — دکمه‌ی زیر یا /papers\n📰 اخبار عمومی — دکمه‌ی زیر یا /general\n🎯 تغییر علاقه‌مندی‌ها — دکمه‌ی زیر\n/news — اخبار همین الان\n/start — تغییر زبان\n/help — راهنما";
+TEXTS.en.saved2 = "From tomorrow you'll get relevant news every morning at 8AM Tehran time.\n\n⭐ My News — news for your areas, button below\n🏆 Design Competitions — the button below or /competitions\n📝 Call for Papers — the button below or /papers\n📰 General News — the button below or /general\n🎯 Change interests — button below\n/news — Get news now\n/start — Change language\n/help — Help";
+TEXTS.fa.help = "📚 راهنما\n/competitions — فراخوان‌های فعال مسابقات و جوایز طراحی (ثبت‌نام و مهلت)\n/papers — فراخوان‌های فعال مقالات کنفرانس‌ها و مجلات دیزاین\n/general — اخبار عمومی دیزاین (تکنولوژی، هوش مصنوعی، پایداری و…)\n/news — اخبار همین الان\n/start — تغییر زبان\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
+TEXTS.en.help = "📚 Help\n/competitions — Open design competition & award calls (registration & deadlines)\n/papers — Open design calls for papers (conferences & journals)\n/general — General design news (technology, AI, sustainability & more)\n/news — Get news now\n/start — Change language\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
 
 // ─────────────────────────────────────────────
 // 📨 Audience submissions → admin review (@widd_iran_admin)
@@ -429,8 +433,8 @@ const SUBMIT_TEXTS = {
   },
 };
 
-TEXTS.fa.help = "📚 راهنما\n/competitions — فراخوان‌های فعال مسابقات و جوایز طراحی (ثبت‌نام و مهلت)\n/papers — فراخوان‌های فعال مقالات کنفرانس‌ها و مجلات دیزاین\n/general — اخبار عمومی دیزاین (تکنولوژی، هوش مصنوعی، پایداری و…)\n/submit — ارسال خبر به تیم WIDD\n/news — اخبار همین الان\n/start — تغییر زبان یا علاقه‌مندی\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
-TEXTS.en.help = "📚 Help\n/competitions — Open design competition & award calls (registration & deadlines)\n/papers — Open design calls for papers (conferences & journals)\n/general — General design news (technology, AI, sustainability & more)\n/submit — Send news to the WIDD team\n/news — Get news now\n/start — Change language/interests\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
+TEXTS.fa.help = "📚 راهنما\n/competitions — فراخوان‌های فعال مسابقات و جوایز طراحی (ثبت‌نام و مهلت)\n/papers — فراخوان‌های فعال مقالات کنفرانس‌ها و مجلات دیزاین\n/general — اخبار عمومی دیزاین (تکنولوژی، هوش مصنوعی، پایداری و…)\n/submit — ارسال خبر به تیم WIDD\n/news — اخبار همین الان\n/start — تغییر زبان\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
+TEXTS.en.help = "📚 Help\n/competitions — Open design competition & award calls (registration & deadlines)\n/papers — Open design calls for papers (conferences & journals)\n/general — General design news (technology, AI, sustainability & more)\n/submit — Send news to the WIDD team\n/news — Get news now\n/start — Change language\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
 
 function isAdminUser(env, from) {
   const admin = String(env.ADMIN_USERNAME || "widd_iran_admin").toLowerCase();
@@ -604,12 +608,22 @@ const MENU_TEXTS = {
   },
 };
 
+// Submit and donate share one row, half width each (Tara, 2027-01-01).
+function submitDonateRow(lang) {
+  return [
+    { text: SUBMIT_TEXTS[lang].btn, callback_data: `submit_${lang}` },
+    { text: DONATE_TEXTS[lang].btn, callback_data: `donate_${lang}` },
+  ];
+}
+
 function competitionsKeyboard(lang) {
   return { inline_keyboard: [
+    [{ text: PERSONAL_TEXTS[lang].btn, callback_data: `personal_${lang}` }],
     [{ text: COMP_TEXTS[lang].btn, callback_data: `comp_${lang}` }],
     [{ text: PAPERS_TEXTS[lang].btn, callback_data: `papers_${lang}` }],
     [{ text: GENERAL_TEXTS[lang].btn, callback_data: `general_${lang}` }],
-    [{ text: SUBMIT_TEXTS[lang].btn, callback_data: `submit_${lang}` }],
+    [{ text: TEXTS[lang].interests_btn, callback_data: `interests_${lang}` }],
+    submitDonateRow(lang),
   ] };
 }
 
@@ -716,6 +730,206 @@ const GENERAL_TEXTS = {
     unavailable: "The news is not ready yet. Please try again in a few minutes.",
   },
 };
+
+// ─────────────────────────────────────────────
+// ⭐ Personal news tab (Tara, 2027-01-01): after the digest arrives
+// and the user taps into another section, the interest-matched news
+// was unreachable. Like 📰 اخبار عمومی, this re-shows today's cached
+// news filtered to the user's own interests, in place. Rendered from
+// the daily cache in the Worker (no pipeline dispatch), so it is
+// instant and cannot strand the user waiting on a job. Manual admin
+// items are merged at send time in Python and are not in the cache,
+// so they do not appear here; the daily digest still carries them.
+// INTEREST_CATEGORIES mirrors src/sender.py — KEEP IN SYNC.
+// ─────────────────────────────────────────────
+const INTEREST_CATEGORIES = {
+  automotive: ["خودرو", "Automotive"],
+  product:    ["طراحی محصول", "Product Design", "طراحی صنعتی", "Industrial Design"],
+  furniture:  ["مبلمان", "Furniture"],
+  jewelry:    ["جواهرات", "Jewelry", "Jewelry Design", "طراحی جواهرات"],
+  accessory:  ["اکسسوری", "Accessory", "Accessory Design", "طراحی اکسسوری"],
+  service:    ["UX و طراحی خدمات", "UX / Service Design", "طراحی خدمات"],
+};
+const PERSONAL_MAX_SHOWN = 25;
+
+const PERSONAL_TEXTS = {
+  fa: {
+    btn: "⭐ اخبار اختصاصی",
+    head: "⭐ <b>اخبار اختصاصی تو</b>",
+    items: "خبر",
+    updated: "آخرین به‌روزرسانی",
+    date: "📅 تاریخ",
+    cat: "🏷 دسته‌بندی",
+    link: "لینک خبر",
+    none: "امروز خبری در حوزه‌های انتخابی تو پیدا نشد. از «🎯 تغییر علاقه‌مندی‌ها» می‌تونی حوزه‌ها رو عوض کنی.",
+    noInterests: "هنوز حوزه‌ای انتخاب نکردی. از «🎯 تغییر علاقه‌مندی‌ها» حوزه‌های مورد علاقه‌ت رو انتخاب کن تا خبرهاش اینجا بیاد.",
+    unavailable: "اخبار هنوز آماده نیست. چند دقیقه‌ی دیگر دوباره امتحان کن.",
+  },
+  en: {
+    btn: "⭐ My News",
+    head: "⭐ <b>Your news</b>",
+    items: "stories",
+    updated: "Last updated",
+    date: "📅 Date",
+    cat: "🏷 Category",
+    link: "Read more",
+    none: "No news for your selected areas today. You can change them from \u201c🎯 Change interests\u201d.",
+    noInterests: "You have not picked any areas yet. Choose them from \u201c🎯 Change interests\u201d and their news will show up here.",
+    unavailable: "The news is not ready yet. Please try again in a few minutes.",
+  },
+};
+
+function personalKeyboard(lang) {
+  return { inline_keyboard: [
+    [{ text: TEXTS[lang].interests_btn, callback_data: `interests_${lang}` }],
+    [{ text: MENU_TEXTS[lang].btn, callback_data: `menu_${lang}` }],
+  ] };
+}
+
+async function sendPersonal(env, chatId, lang, messageId, interests) {
+  if (lang !== "en") lang = "fa";
+  const T = PERSONAL_TEXTS[lang];
+  if (!interests || !interests.length) {
+    await showSingle(env, chatId, messageId, T.noInterests, personalKeyboard(lang));
+    return;
+  }
+  const cache = await loadCache(lang);
+  const cacheItems = cache && Array.isArray(cache.articles) ? cache.articles : null;
+  if (!cacheItems) {
+    await showSingle(env, chatId, messageId, T.unavailable, personalKeyboard(lang));
+    return;
+  }
+  const allowed = new Set();
+  for (const i of interests)
+    for (const c of INTEREST_CATEGORIES[i] || []) allowed.add(normalizeFa(c));
+  const seen = new Set();
+  const items = [];
+  for (const a of cacheItems) {
+    if (!a.url || seen.has(a.url)) continue;
+    if (!allowed.has(normalizeFa(a.category || ""))) continue;
+    seen.add(a.url);
+    items.push(a);
+  }
+  if (!items.length) {
+    await showSingle(env, chatId, messageId, T.none, personalKeyboard(lang));
+    return;
+  }
+  const ts = (a) => Date.parse(a.published || a.last_seen || "") || 0;
+  items.sort((x, y) =>
+    ((IMP_ORDER[x.importance] ?? 2) - (IMP_ORDER[y.importance] ?? 2)) || (ts(y) - ts(x)));
+  const shown = items.slice(0, PERSONAL_MAX_SHOWN);
+  const date = formatUpdated(String(cache.generated_at || "").slice(0, 10), lang);
+  const header = `${T.head}\n<i>${shown.length} ${T.items}${date ? ` · ${T.updated}: ${date}` : ""}</i>`;
+  const blocks = [header, ...shown.map((a) => generalItemBlock(a, T, lang))];
+  const footer = `\n${CHANNEL_URL}`;
+  let chunks = packBlocks(blocks);
+  if (chunks.length && chunks[chunks.length - 1].length + footer.length > 3800)
+    chunks = packBlocks(blocks, 3800 - footer.length);
+  if (chunks.length) chunks[chunks.length - 1] += footer;
+  await deliverChunks(env, chatId, messageId, chunks, personalKeyboard(lang));
+}
+
+// ─────────────────────────────────────────────
+// 🩷 Donate (Tara, 2027-01-01): amount picker only — there is NO
+// payment gateway yet, so the flow ends at a confirmation naming
+// the amount. No payment link is invented and no payment is
+// recorded. Telegram inline buttons cannot be colored, so the pink
+// is the 🩷 in the label. Custom amounts use the same force-reply
+// pattern as submit-news, with a different mark (🩷 vs 📨) so the
+// two pending states can never swallow each other's replies.
+// ─────────────────────────────────────────────
+const DONATE_MARK = "🩷";
+const DONATE_AMOUNTS = [10000, 20000, 50000];
+const DONATE_MIN = 1000;
+const DONATE_MAX = 100000000;
+const DONATE_TEXTS = {
+  fa: {
+    btn: "🩷 دونیت",
+    head: "🩷 <b>حمایت از ربات اخبار دیزاین</b>\nمبلغ مورد نظرت رو انتخاب کن:",
+    otherBtn: "مبالغ دیگر",
+    prompt: "لطفا مبلغ مورد نظر خود را به تومان وارد کنید",
+    placeholder: "مبلغ به تومان…",
+    invalid: "مبلغ رو متوجه نشدم. لطفا مبلغ مورد نظر خود را به تومان وارد کنید (فقط عدد، مثلاً ۳۰۰۰۰):",
+    chosen: "🩷 مبلغ {amount} تومان انتخاب شد.\nدرگاه پرداخت به‌زودی فعال می‌شود. ممنون از حمایتت!",
+  },
+  en: {
+    btn: "🩷 Donate",
+    head: "🩷 <b>Support the Design News bot</b>\nChoose an amount:",
+    otherBtn: "Other amount",
+    prompt: "Please enter the amount in Toman.",
+    placeholder: "Amount in Toman…",
+    invalid: "I could not read that amount. Please enter the amount in Toman (numbers only, e.g. 30000):",
+    chosen: "🩷 {amount} Toman selected.\nThe payment gateway will be available soon. Thank you for your support!",
+  },
+};
+
+function formatAmount(amount, lang) {
+  const grouped = String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "fa" ? "٬" : ",");
+  return lang === "fa" ? faDigits(grouped) : grouped;
+}
+
+function donateKeyboard(lang) {
+  const T = DONATE_TEXTS[lang];
+  const unit = lang === "fa" ? " تومان" : " Toman";
+  return { inline_keyboard: [
+    DONATE_AMOUNTS.map((a) => ({
+      text: formatAmount(a, lang) + unit,
+      callback_data: `donate_amt_${lang}_${a}`,
+    })),
+    [{ text: T.otherBtn, callback_data: `donate_other_${lang}` }],
+    [{ text: MENU_TEXTS[lang].btn, callback_data: `menu_${lang}` }],
+  ] };
+}
+
+async function sendDonateMenu(env, chatId, lang, messageId) {
+  if (lang !== "en") lang = "fa";
+  await showSingle(env, chatId, messageId, DONATE_TEXTS[lang].head, donateKeyboard(lang));
+}
+
+async function sendDonatePrompt(env, chatId, lang, text) {
+  const T = DONATE_TEXTS[lang];
+  await tg(env, "sendMessage", {
+    chat_id: chatId,
+    text: `${DONATE_MARK} ${text || T.prompt}`,
+    reply_markup: { force_reply: true, input_field_placeholder: T.placeholder },
+  });
+}
+
+function isDonateReply(msg) {
+  const r = msg.reply_to_message;
+  return !!(r && r.from && r.from.is_bot && typeof r.text === "string" && r.text.startsWith(DONATE_MARK));
+}
+
+// Parse a typed amount: fa/en/ar digits, thousand separators optional.
+// Returns a positive integer within bounds, or null.
+function parseAmount(text) {
+  const digits = String(text || "")
+    .replace(/[۰-۹]/g, (c) => "۰۱۲۳۴۵۶۷۸۹".indexOf(c))
+    .replace(/[٠-٩]/g, (c) => "٠١٢٣٤٥٦٧٨٩".indexOf(c))
+    .replace(/[٬,\s_]/g, "");
+  if (!/^\d+$/.test(digits)) return null;
+  const n = parseInt(digits, 10);
+  return n >= DONATE_MIN && n <= DONATE_MAX ? n : null;
+}
+
+async function handleDonateAmountReply(env, msg) {
+  const lang = userLang(msg);
+  const T = DONATE_TEXTS[lang];
+  const chatId = msg.chat.id;
+  const amount = parseAmount(msg.text || "");
+  if (amount === null) {
+    // Keep waiting: a fresh force-reply prompt with the correction.
+    await sendDonatePrompt(env, chatId, lang, T.invalid);
+    return;
+  }
+  // Confirm by editing the prompt message in place (it is the bot's
+  // own message), with the main menu attached. No gateway yet: the
+  // confirmation names the amount and says payment is coming soon.
+  const text = T.chosen.replace("{amount}", formatAmount(amount, lang));
+  const promptId = msg.reply_to_message?.message_id;
+  if (!(promptId && await editHtml(env, chatId, promptId, text, competitionsKeyboard(lang))))
+    await sendHtml(env, chatId, text, competitionsKeyboard(lang));
+}
 
 const CFP_POSITIVE = [
   [/فراخوان مقاله/, 3],
@@ -831,7 +1045,7 @@ function papersMenuKeyboard(lang) {
     [{ text: PAPERS_TEXTS[lang].confBtn, callback_data: `papercat_${lang}_conf` },
      { text: PAPERS_TEXTS[lang].journalBtn, callback_data: `papercat_${lang}_journal` }],
     [{ text: PAPERS_TEXTS[lang].allBtn, callback_data: `papercat_${lang}_all` }],
-    [{ text: SUBMIT_TEXTS[lang].btn, callback_data: `submit_${lang}` }],
+    submitDonateRow(lang),
     [{ text: MENU_TEXTS[lang].btn, callback_data: `menu_${lang}` }],
   ] };
 }
@@ -935,7 +1149,7 @@ function generalExpired(a, nowMs) {
 
 function generalKeyboard(lang) {
   return { inline_keyboard: [
-    [{ text: SUBMIT_TEXTS[lang].btn, callback_data: `submit_${lang}` }],
+    submitDonateRow(lang),
     [{ text: MENU_TEXTS[lang].btn, callback_data: `menu_${lang}` }],
   ] };
 }
@@ -1020,7 +1234,7 @@ function competitionsMenuKeyboard(lang) {
     [btn(COMP_BRANDS[0]), btn(COMP_BRANDS[1])],          // IDA | A' Award
     [btn(COMP_BRANDS[2]), btn(COMP_BRANDS[3])],          // iF | Red Dot
     [{ text: COMP_TEXTS[lang].otherBtn, callback_data: `compcat_${lang}_other` }],
-    [{ text: SUBMIT_TEXTS[lang].btn, callback_data: `submit_${lang}` }],
+    submitDonateRow(lang),
     [{ text: MENU_TEXTS[lang].btn, callback_data: `menu_${lang}` }],
   ] };
 }
@@ -1357,13 +1571,23 @@ function langKeyboard() {
   ]] };
 }
 
-function interestsKeyboard(lang, selected) {
+// mode "onboard" (default): int_ toggles + int_done confirm, which
+// triggers the first personal-news send. mode "menu" (🎯 تغییر
+// علاقه‌مندی‌ها, Tara 2027-01-01): intm_ toggles + int_done_menu
+// confirm, which saves and returns to the main menu in place, plus
+// a 🏠 row so the screen is never a dead end. The two modes share
+// the toggle/save logic in handleCallback.
+function interestsKeyboard(lang, selected, mode) {
   const items = lang === "fa" ? INTERESTS_FA : INTERESTS_EN;
+  const prefix = mode === "menu" ? "intm_" : "int_";
   const kb = Object.entries(items).map(([key, label]) => {
     const tick = selected.includes(key) ? "✓ " : "";
-    return [{ text: tick + label, callback_data: `int_${key}` }];
+    return [{ text: tick + label, callback_data: `${prefix}${key}` }];
   });
-  kb.push([{ text: TEXTS[lang].done_btn, callback_data: "int_done" }]);
+  kb.push([{ text: TEXTS[lang].done_btn,
+             callback_data: mode === "menu" ? "int_done_menu" : "int_done" }]);
+  if (mode === "menu")
+    kb.push([{ text: MENU_TEXTS[lang].btn, callback_data: `menu_${lang}` }]);
   return { inline_keyboard: kb };
 }
 
@@ -1600,6 +1824,10 @@ async function handleMessage(env, msg) {
   // issued through a gated entry point, and gating here could lose a
   // submission mid-flow if the user left the channel in between.
   if (isSubmitReply(msg)) { await handleSubmission(env, msg, null); return; }
+  // Donate custom amount: a Reply to the 🩷 prompt. The mark differs
+  // from the 📨 submit prompt, so a typed amount is never treated as
+  // a news submission and a submission is never parsed as an amount.
+  if (isDonateReply(msg)) { await handleDonateAmountReply(env, msg); return; }
   if (cmd === "/submit") {
     if (!isAdminUser(env, msg.from) &&
         !(await ensureChannelMember(env, chatId, msg.from?.id, userLang(msg)))) return;
@@ -1761,6 +1989,79 @@ async function handleCallback(env, cq) {
     return;
   }
 
+  // ⭐ اخبار اختصاصی: today's interest-matched news from the cache,
+  // edited in place like 📰 اخبار عمومی. Needs the user's interests,
+  // so it reads Sheets; a failure there edits in a retry prompt
+  // instead of silence (the callback was already answered above).
+  if (data.startsWith("personal_")) {
+    const lang = data.split("_")[1] === "en" ? "en" : "fa";
+    if (!isAdminUser(env, cq.from) &&
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+    try {
+      const token = await getGoogleAccessToken(env);
+      const user = await getUser(env, token, chatId);
+      const interests = user?.interests ? user.interests.split(",").filter(Boolean) : [];
+      await sendPersonal(env, chatId, lang, messageId, interests);
+    } catch (e) {
+      console.error("personal news error:", e);
+      await editHtml(env, chatId, messageId, TEXTS[lang].error_retry, competitionsKeyboard(lang));
+    }
+    return;
+  }
+
+  // 🎯 تغییر علاقه‌مندی‌ها (Tara, 2027-01-01): interests get their
+  // own menu entry, separate from /start (which is for language
+  // now). Opens the interests keyboard with current selections
+  // ticked; intm_ toggles and int_done_menu below save and return
+  // to the main menu in place. Gated like the other sections; the
+  // toggles themselves are mid-flow and not re-gated, like int_.
+  if (data.startsWith("interests_")) {
+    const lang = data.split("_")[1] === "en" ? "en" : "fa";
+    if (!isAdminUser(env, cq.from) &&
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+    try {
+      const token = await getGoogleAccessToken(env);
+      const user = await getUser(env, token, chatId);
+      const selected = user?.interests ? user.interests.split(",").filter(Boolean) : [];
+      await editHtml(env, chatId, messageId, TEXTS[lang].choose_int,
+        interestsKeyboard(lang, selected, "menu"));
+    } catch (e) {
+      console.error("change interests error:", e);
+      await editHtml(env, chatId, messageId, TEXTS[lang].error_retry, competitionsKeyboard(lang));
+    }
+    return;
+  }
+
+  // 🩷 دونیت: amount picker, edited in place. Fixed amounts confirm
+  // in place; «مبالغ دیگر» sends the force-reply prompt (her exact
+  // text) whose Reply is parsed in handleMessage. No payment
+  // gateway exists yet, so confirmation only names the amount.
+  if (data.startsWith("donate_amt_")) {
+    const [, , langPart, amtPart] = data.split("_");
+    const lang = langPart === "en" ? "en" : "fa";
+    if (!isAdminUser(env, cq.from) &&
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+    const amount = parseAmount(amtPart);
+    if (amount === null) { await sendDonateMenu(env, chatId, lang, messageId); return; }
+    const text = DONATE_TEXTS[lang].chosen.replace("{amount}", formatAmount(amount, lang));
+    await showSingle(env, chatId, messageId, text, competitionsKeyboard(lang));
+    return;
+  }
+  if (data.startsWith("donate_other_")) {
+    const lang = data.split("_")[2] === "en" ? "en" : "fa";
+    if (!isAdminUser(env, cq.from) &&
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+    await sendDonatePrompt(env, chatId, lang);
+    return;
+  }
+  if (data.startsWith("donate_")) {
+    const lang = data.split("_")[1] === "en" ? "en" : "fa";
+    if (!isAdminUser(env, cq.from) &&
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+    await sendDonateMenu(env, chatId, lang, messageId);
+    return;
+  }
+
   if (data.startsWith("submit_")) {
     const lang = data.split("_")[1] === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&
@@ -1797,19 +2098,50 @@ async function handleCallback(env, cq) {
       return;
     }
 
-    if (data.startsWith("int_") && data !== "int_done") {
-      const key = data.replace("int_", "");
+    if ((data.startsWith("int_") && data !== "int_done" && data !== "int_done_menu") ||
+        data.startsWith("intm_")) {
+      const mode = data.startsWith("intm_") ? "menu" : "onboard";
+      const key = data.replace(mode === "menu" ? "intm_" : "int_", "");
       const existing = await getUser(env, token, chatId);
       const lang = existing?.lang || "fa";
       onboardLang = lang;
-      onboardKeyboard = interestsKeyboard(lang, existing?.interests ? existing.interests.split(",").filter(Boolean) : []);
+      onboardKeyboard = interestsKeyboard(lang, existing?.interests ? existing.interests.split(",").filter(Boolean) : [], mode);
       let current = existing?.interests ? existing.interests.split(",").filter(Boolean) : [];
 
       if (current.includes(key)) current = current.filter((k) => k !== key);
       else current.push(key);
 
       await saveUser(env, token, chatId, name, lang, current.join(","));
-      await editMessageReplyMarkup(env, chatId, messageId, interestsKeyboard(lang, current));
+      await editMessageReplyMarkup(env, chatId, messageId, interestsKeyboard(lang, current, mode));
+      return;
+    }
+
+    if (data === "int_done_menu") {
+      // 🎯 menu confirm: same race guard and in-place warning as
+      // int_done, but success returns to the main menu in place
+      // instead of triggering a personal-news send (⭐ اخبار
+      // اختصاصی is one tap away when the user wants the news).
+      let existing = await getUser(env, token, chatId);
+      let lang = existing?.lang || "fa";
+      onboardLang = lang;
+      onboardKeyboard = interestsKeyboard(lang, [], "menu");
+      let interests = existing?.interests ? existing.interests.split(",").filter(Boolean) : [];
+      if (!interests.length) {
+        await new Promise((r) => setTimeout(r, 900));
+        existing = await getUser(env, token, chatId);
+        lang = existing?.lang || lang;
+        onboardLang = lang;
+        interests = existing?.interests ? existing.interests.split(",").filter(Boolean) : [];
+      }
+      if (!interests.length) {
+        await editHtml(env, chatId, messageId,
+          `${TEXTS[lang].no_interest}\n${TEXTS[lang].choose_int}`,
+          interestsKeyboard(lang, [], "menu"));
+        return;
+      }
+      await editHtml(env, chatId, messageId,
+        `${TEXTS[lang].interests_saved}\n${MENU_TEXTS[lang].msg}`,
+        competitionsKeyboard(lang));
       return;
     }
 
