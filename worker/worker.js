@@ -752,13 +752,14 @@ const GENERAL_TEXTS = {
 // ─────────────────────────────────────────────
 // ⭐ Personal news tab (Tara, 2027-01-01): after the digest arrives
 // and the user taps into another section, the interest-matched news
-// was unreachable. Like 📰 اخبار عمومی, this re-shows today's cached
-// news filtered to the user's own interests, in place. Rendered from
-// the daily cache in the Worker (no pipeline dispatch), so it is
-// instant and cannot strand the user waiting on a job. Manual admin
-// items are merged at send time in Python and are not in the cache,
-// so they do not appear here; the daily digest still carries them.
-// INTEREST_CATEGORIES mirrors src/sender.py — KEEP IN SYNC.
+// was unreachable. This re-shows it in place, rendered from the
+// daily cache in the Worker (no pipeline dispatch), so it is
+// instant. CONTENT RULE (Tara, 2027-01-01): the morning digest,
+// /news and ⭐ اخبار اختصاصی must carry identical content — same
+// items (cache + manual admin items, audiences targeting included),
+// same filter, same order, same header/groups/item layout. This
+// section is therefore a faithful mirror of src/sender.py
+// build_personal_digest_chunks + src/manual.py — KEEP IN SYNC.
 // ─────────────────────────────────────────────
 const INTEREST_CATEGORIES = {
   automotive: ["خودرو", "Automotive"],
@@ -768,7 +769,6 @@ const INTEREST_CATEGORIES = {
   accessory:  ["اکسسوری", "Accessory", "Accessory Design", "طراحی اکسسوری"],
   service:    ["UX و طراحی خدمات", "UX / Service Design", "طراحی خدمات"],
 };
-const PERSONAL_MAX_SHOWN = 25;
 
 const PERSONAL_TEXTS = {
   fa: {
@@ -803,6 +803,152 @@ function personalKeyboard(lang) {
   ] };
 }
 
+// Mirror of src/manual.py load_manual_articles: only mode=="digest"
+// items that have not expired; audiences list = targeted, otherwise
+// force_all. Category names are stored in fa; en maps via FA_TO_EN
+// (mirror of src/categories.py — KEEP IN SYNC).
+const FA_TO_EN = {
+  "طراحی محصول": "Product Design", "طراحی صنعتی": "Industrial Design",
+  "جوایز طراحی": "Design Awards", "مسابقات طراحی": "Design Competitions",
+  "همایش‌ها و رویدادها": "Conferences & Events", "آموزش طراحی": "Design Education",
+  "پایداری و محیط زیست": "Sustainability", "تکنولوژی": "Technology",
+  "مواد و متریال": "Materials", "هوش مصنوعی در طراحی": "AI in Design",
+  "کسب‌وکار": "Business", "استارتاپ": "Startups", "خودرو": "Automotive",
+  "مبلمان": "Furniture", "لوازم الکترونیکی": "Consumer Electronics",
+  "طراحی پزشکی": "Medical Design", "بسته‌بندی": "Packaging",
+  "UX و طراحی خدمات": "UX / Service Design", "طراحی جواهرات": "Jewelry Design",
+  "طراحی اکسسوری": "Accessory Design", "سایر": "Other",
+};
+const MANUAL_IMP = { high: ["بالا", "High"], medium: ["متوسط", "Medium"], low: ["پایین", "Low"] };
+
+async function loadManualArticles(lang) {
+  try {
+    const r = await fetch(`https://raw.githubusercontent.com/${GITHUB_REPO}/main/data/manual_news.json`,
+      { headers: { "User-Agent": "design-news-bot-worker" } });
+    if (!r.ok) return [];
+    const data = await r.json();
+    const now = Date.now();
+    const out = [];
+    for (const it of (Array.isArray(data?.items) ? data.items : [])) {
+      if ((it.mode || "digest") !== "digest" || !it.url || !(it.title_fa || it.title_en)) continue;
+      const created = Date.parse(it.created_at || "") || now;
+      const expires = Date.parse(it.expires_at || "") || (created + 30 * 3600e3);
+      if (expires < now) continue;
+      const fa = lang === "fa";
+      const aud = Array.isArray(it.audiences) && it.audiences.length ? it.audiences : null;
+      out.push({
+        title: ((fa ? it.title_fa : (it.title_en || it.title_fa)) || "").trim(),
+        summary: ((fa ? it.summary_fa : (it.summary_en || it.summary_fa)) || "").trim(),
+        url: String(it.url).trim(),
+        source: it.source || "WIDD Iran",
+        published: new Date(created).toISOString(),
+        category: fa ? (it.category || "سایر") : (FA_TO_EN[it.category] || "Other"),
+        importance: (MANUAL_IMP[String(it.importance || "medium").toLowerCase()] || MANUAL_IMP.medium)[fa ? 0 : 1],
+        audiences: aud, force_all: !aud,
+      });
+    }
+    return out;
+  } catch (e) {
+    console.error("manual load error:", e);
+    return [];
+  }
+}
+
+// Mirror of src/sender.py _filter_for_user.
+function filterForUser(articles, interests) {
+  const allowed = new Set();
+  for (const i of interests) for (const c of INTEREST_CATEGORIES[i] || []) allowed.add(c);
+  const interestSet = new Set(interests);
+  const out = [], seen = new Set();
+  for (const a of articles) {
+    if (!a.url || seen.has(a.url)) continue;
+    if (Array.isArray(a.audiences) && a.audiences.length) {
+      if (a.audiences.some((x) => interestSet.has(x))) { out.push(a); seen.add(a.url); }
+      continue;
+    }
+    if (a.force_all || allowed.has(a.category)) { out.push(a); seen.add(a.url); }
+  }
+  return out;
+}
+
+// Mirror of src/sender.py item_block.
+function digestItemBlock(a, lang) {
+  const linkWord = lang === "fa" ? "لینک خبر" : "Read more";
+  const title = (a.title || "").trim();
+  let summary = (a.summary || "").trim();
+  if (summary === title) summary = "";
+  const lines = [];
+  if (title) lines.push(`<b>${escHtml(title)}</b>`);
+  if (summary) lines.push(`<blockquote>${escHtml(shorten(summary, 380))}</blockquote>`);
+  if (a.is_open_call && a.deadline)
+    lines.push(`⏰ ${lang === "fa" ? "مهلت" : "Deadline"}: ${escHtml(formatDeadline(a.deadline, lang))}`);
+  const meta = [];
+  const tag = String(a.category || "").replace(/[^\p{L}\p{N}_\u0600-\u06FF]+/gu, "_").replace(/^_+|_+$/g, "");
+  if (tag) meta.push(`🏷 #${tag}`);
+  if (a.source) meta.push(`📰 ${escHtml(a.source)}`);
+  if (meta.length) lines.push(meta.join("   "));
+  lines.push(`<a href="${escHtml(a.url).replace(/"/g, "&quot;")}">🔗 ${linkWord}</a>`);
+  return lines.join("\n");
+}
+
+// Mirror of src/jalali.py format_date (Tehran today).
+function digestHeaderDate(lang) {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran",
+    year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+  const p = {};
+  for (const x of parts) p[x.type] = x.value;
+  const y = +p.year, m = +p.month, d = +p.day;
+  const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  if (lang === "fa") {
+    const weekdays = ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"];
+    const [jy, jm, jd] = gregorianToJalali(y, m, d);
+    return `${weekdays[dow]} ${faDigits(jd)} ${FA_MONTHS[jm - 1]} ${faDigits(jy)}`;
+  }
+  const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][dow];
+  const mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1];
+  return `${wd}, ${String(d).padStart(2, "0")} ${mon} ${y}`;
+}
+
+// Mirror of src/sender.py build_personal_digest_chunks: identical
+// content to the morning digest and /news (Tara, 2027-01-01).
+function buildPersonalDigestChunks(articles, interests, lang) {
+  const filtered = filterForUser(articles, interests);
+  if (!filtered.length) return [];
+  const ts = (a) => Date.parse(a.published || "") || 0;
+  const ordered = [...filtered].sort((x, y) =>
+    ((IMP_ORDER[x.importance] ?? 2) - (IMP_ORDER[y.importance] ?? 2)) || (ts(y) - ts(x)));
+  const date = digestHeaderDate(lang);
+  const HEAD_SEP = "━━━━━━━━━━━━━━";
+  const ITEM_SEP = "┈┈┈┈┈┈┈┈┈┈┈┈┈┈";
+  let header, labels;
+  if (lang === "fa") {
+    header = `🎨 <b>اخبار روز دیزاین و طراحی صنعتی</b>\n📆 ${date}  ·  ${faDigits(filtered.length)} خبر برای شما\n${HEAD_SEP}`;
+    labels = { "بالا": "🔴 مهم‌ترین اخبار", "متوسط": "🟡 اخبار مهم", "پایین": "🟢 سایر اخبار",
+               "High": "🔴 مهم‌ترین اخبار", "Medium": "🟡 اخبار مهم", "Low": "🟢 سایر اخبار" };
+  } else {
+    header = `🎨 <b>Design &amp; Industrial Design News</b>\n📆 ${date}  ·  ${filtered.length} stories for you\n${HEAD_SEP}`;
+    labels = { "High": "🔴 Top stories", "Medium": "🟡 Important", "Low": "🟢 More news",
+               "بالا": "🔴 Top stories", "متوسط": "🟡 Important", "پایین": "🟢 More news" };
+  }
+  const blocks = [header];
+  let current = null;
+  for (const a of ordered) {
+    const imp = a.importance || "متوسط";
+    if (imp !== current) {
+      current = imp;
+      blocks.push(`<b>${labels[imp] || escHtml(imp)}</b>\n\n${digestItemBlock(a, lang)}`);
+    } else {
+      blocks.push(`${ITEM_SEP}\n${digestItemBlock(a, lang)}`);
+    }
+  }
+  const footer = `\n${CHANNEL_URL}`;
+  let chunks = packBlocks(blocks);
+  if (chunks.length && chunks[chunks.length - 1].length + footer.length > 3800)
+    chunks = packBlocks(blocks, 3800 - footer.length);
+  if (chunks.length) chunks[chunks.length - 1] += footer;
+  return chunks;
+}
+
 async function sendPersonal(env, chatId, lang, messageId, interests) {
   if (lang !== "en") lang = "fa";
   const T = PERSONAL_TEXTS[lang];
@@ -810,39 +956,17 @@ async function sendPersonal(env, chatId, lang, messageId, interests) {
     await showSingle(env, chatId, messageId, T.noInterests, personalKeyboard(lang));
     return;
   }
-  const cache = await loadCache(lang);
+  const [cache, manual] = await Promise.all([loadCache(lang), loadManualArticles(lang)]);
   const cacheItems = cache && Array.isArray(cache.articles) ? cache.articles : null;
-  if (!cacheItems) {
+  if (!cacheItems && !manual.length) {
     await showSingle(env, chatId, messageId, T.unavailable, personalKeyboard(lang));
     return;
   }
-  const allowed = new Set();
-  for (const i of interests)
-    for (const c of INTEREST_CATEGORIES[i] || []) allowed.add(normalizeFa(c));
-  const seen = new Set();
-  const items = [];
-  for (const a of cacheItems) {
-    if (!a.url || seen.has(a.url)) continue;
-    if (!allowed.has(normalizeFa(a.category || ""))) continue;
-    seen.add(a.url);
-    items.push(a);
-  }
-  if (!items.length) {
+  const chunks = buildPersonalDigestChunks([...(cacheItems || []), ...manual], interests, lang);
+  if (!chunks.length) {
     await showSingle(env, chatId, messageId, T.none, personalKeyboard(lang));
     return;
   }
-  const ts = (a) => Date.parse(a.published || a.last_seen || "") || 0;
-  items.sort((x, y) =>
-    ((IMP_ORDER[x.importance] ?? 2) - (IMP_ORDER[y.importance] ?? 2)) || (ts(y) - ts(x)));
-  const shown = items.slice(0, PERSONAL_MAX_SHOWN);
-  const date = formatUpdated(String(cache.generated_at || "").slice(0, 10), lang);
-  const header = `${T.head}\n<i>${shown.length} ${T.items}${date ? ` · ${T.updated}: ${date}` : ""}</i>`;
-  const blocks = [header, ...shown.map((a) => generalItemBlock(a, T, lang))];
-  const footer = `\n${CHANNEL_URL}`;
-  let chunks = packBlocks(blocks);
-  if (chunks.length && chunks[chunks.length - 1].length + footer.length > 3800)
-    chunks = packBlocks(blocks, 3800 - footer.length);
-  if (chunks.length) chunks[chunks.length - 1] += footer;
   await deliverChunks(env, chatId, messageId, chunks, personalKeyboard(lang));
 }
 

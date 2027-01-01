@@ -201,13 +201,20 @@ def build_personal_digest(articles: list, interests: list, lang: str) -> str:
 
 # ───────────── keyboard + sending ─────────────
 def main_keyboard(lang: str) -> dict:
-    """Inline ('glass') buttons under digests; callbacks are handled by the Cloudflare Worker."""
-    comp = "🏆 مسابقات طراحی" if lang == "fa" else "🏆 Design Competitions"
-    papers = "📝 فراخوان مقالات" if lang == "fa" else "📝 Call for Papers"
-    sub = "📨 ارسال خبر" if lang == "fa" else "📨 Submit news"
-    return {"inline_keyboard": [[{"text": comp, "callback_data": f"comp_{lang}"}],
-                                [{"text": papers, "callback_data": f"papers_{lang}"}],
-                                [{"text": sub, "callback_data": f"submit_{lang}"}]]}
+    """Inline ('glass') buttons under digests; callbacks are handled by
+    the Cloudflare Worker. Mirrors the Worker's main menu
+    (competitionsKeyboard) exactly — keep in sync."""
+    fa = lang == "fa"
+    btn = lambda text_fa, text_en, data: {"text": text_fa if fa else text_en,
+                                          "callback_data": f"{data}_{lang}"}
+    return {"inline_keyboard": [
+        [btn("⭐ اخبار اختصاصی", "⭐ My News", "personal")],
+        [btn("🏆 مسابقات طراحی", "🏆 Design Competitions", "comp")],
+        [btn("📝 فراخوان مقالات", "📝 Call for Papers", "papers")],
+        [btn("📰 اخبار عمومی", "📰 General News", "general")],
+        [btn("📨 ارسال خبر", "📨 Submit news", "submit"),
+         btn("🩷 دونیت", "🩷 Donate", "donate")],
+    ]}
 
 
 competitions_keyboard = main_keyboard   # backward-compatible name
