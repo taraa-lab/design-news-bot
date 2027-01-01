@@ -50,12 +50,11 @@ const TEXTS = {
     no_interest: "⚠️ حداقل یک حوزه انتخاب کن!",
     error_retry: "⚠️ یه مشکلی پیش اومد؛ لطفاً دوباره بزن.",
     saved: "✅ تنظیمات ذخیره شد!\n⏳ در حال آماده‌سازی اخبار امروز برات... (حدود ۱ دقیقه)",
-    saved2: "از فردا هر روز ساعت ۸ صبح اخبار مرتبط با علاقه‌مندی‌هات می‌رسه.\n\n/news — اخبار همین الان\n/start — تغییر تنظیمات\n/help — راهنما",
+    saved2: "از فردا هر روز ساعت ۸ صبح اخبار مرتبط با علاقه‌مندی‌هات می‌رسه.\n\n⭐ اخبار اختصاصی — خبرهای حوزه‌های خودت، دکمه‌ی زیر\n🏆 مسابقات طراحی — دکمه‌ی زیر یا /competitions\n📝 فراخوان مقالات — دکمه‌ی زیر یا /papers\n📰 اخبار عمومی — دکمه‌ی زیر یا /general\n📨 ارسال خبر | 🩷 دونیت — دکمه‌های زیر\n/news — اخبار همین الان\n/start — تغییر زبان و علاقه‌مندی‌ها\n/help — راهنما",
     news_wait: "⏳ در حال آماده‌سازی اخبار... حدود ۱ دقیقه صبر کن.",
-    interests_btn: "🎯 تغییر علاقه‌مندی‌ها",
-    interests_saved: "✅ علاقه‌مندی‌ها ذخیره شد.",
+    confirm_btn: "✅ تأیید",
     not_reg: "ابتدا /start بزن تا زبان و علاقه‌مندی‌هات را انتخاب کنی.",
-    help: "📚 راهنما\n/news — اخبار همین الان\n/start — تغییر زبان\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.",
+    help: "📚 راهنما\n/competitions — فراخوان‌های فعال مسابقات و جوایز طراحی (ثبت‌نام و مهلت)\n/papers — فراخوان‌های فعال مقالات کنفرانس‌ها و مجلات دیزاین\n/general — اخبار عمومی دیزاین (تکنولوژی، هوش مصنوعی، پایداری و…)\n/submit — ارسال خبر به تیم WIDD\n/news — اخبار همین الان\n/start — تغییر زبان و علاقه‌مندی‌ها\n/help — این پیام\n\nدکمه‌های زیر همین پیام: ⭐ اخبار اختصاصی، 🏆 مسابقات، 📝 فراخوان مقالات، 📰 اخبار عمومی، 📨 ارسال خبر و 🩷 دونیت.\nهر روز ۸ صبح تهران اخبار می‌رسد.",
   },
   en: {
     welcome: "Hello! 👋 Choose your language:",
@@ -64,12 +63,11 @@ const TEXTS = {
     no_interest: "⚠️ Select at least one area!",
     error_retry: "⚠️ Something went wrong; please tap again.",
     saved: "✅ Settings saved!\n⏳ Preparing today's news for you... (about 1 min)",
-    saved2: "From tomorrow you'll get relevant news every morning at 8AM Tehran time.\n\n/news — Get news now\n/start — Change settings\n/help — Help",
+    saved2: "From tomorrow you'll get relevant news every morning at 8AM Tehran time.\n\n⭐ My News — news for your areas, button below\n🏆 Design Competitions — the button below or /competitions\n📝 Call for Papers — the button below or /papers\n📰 General News — the button below or /general\n📨 Submit news | 🩷 Donate — buttons below\n/news — Get news now\n/start — Change language & interests\n/help — Help",
     news_wait: "⏳ Preparing news... about 1 minute.",
-    interests_btn: "🎯 Change interests",
-    interests_saved: "✅ Interests saved.",
+    confirm_btn: "✅ Confirm",
     not_reg: "Please /start first to set your language and interests.",
-    help: "📚 Help\n/news — Get news now\n/start — Change language\n/help — This message\n\nNews sent daily at 8AM Tehran time.",
+    help: "📚 Help\n/competitions — Open design competition & award calls (registration & deadlines)\n/papers — Open design calls for papers (conferences & journals)\n/general — General design news (technology, AI, sustainability & more)\n/submit — Send news to the WIDD team\n/news — Get news now\n/start — Change language & interests\n/help — This message\n\nButtons below this message: ⭐ My News, 🏆 Competitions, 📝 Call for Papers, 📰 General News, 📨 Submit news and 🩷 Donate.\nNews sent daily at 8AM Tehran time.",
   },
 };
 
@@ -142,7 +140,8 @@ function answerCallback(env, callback_id, text, alert) {
 // To start/use the bot, the user must be a member of the channel.
 // Gated entry points: /start, /lang, /news, /competitions,
 // comp_/compcat_ callbacks, /papers, papers_/papercat_ callbacks,
-// /general, general_ callback, submit_ callback and /submit, menu_
+// /general, general_ callback, personal_ callback, submit_ callback
+// and /submit, donate_/donate_amt_/donate_other_ callbacks, menu_
 // callback (back to main menu).
 // NOT gated: admin approve/reject (sub_ok/sub_no), mid-onboarding
 // steps (lang_/int_/int_done — the user just passed the gate at
@@ -208,19 +207,29 @@ async function isChannelMember(env, userId) {
   }
 }
 
-async function sendJoinPrompt(env, chatId, lang) {
-  if (lang !== "en") lang = "fa";
+function joinKeyboard(env, lang) {
   const T = JOIN_TEXTS[lang];
-  await sendHtml(env, chatId, T.prompt, { inline_keyboard: [
+  return { inline_keyboard: [
     [{ text: T.joinBtn, url: requiredChannelUrl(env) }],
     [{ text: T.checkBtn, callback_data: `check_join_${lang}` }],
-  ] });
+  ] };
 }
 
-// Returns true if the user may proceed; otherwise sends the join
-// prompt (instead of the requested action) and returns false.
-async function ensureChannelMember(env, chatId, userId, lang) {
+async function sendJoinPrompt(env, chatId, lang) {
+  if (lang !== "en") lang = "fa";
+  await sendHtml(env, chatId, JOIN_TEXTS[lang].prompt, joinKeyboard(env, lang));
+}
+
+// Returns true if the user may proceed; otherwise shows the join
+// prompt (instead of the requested action) and returns false. When
+// the tap came from a button (messageId given), the tapped message
+// is edited into the join prompt in place — a non-member tapping
+// gated buttons must not pile up a new prompt message per tap.
+async function ensureChannelMember(env, chatId, userId, lang, messageId) {
   if (await isChannelMember(env, userId)) return true;
+  if (lang !== "en") lang = "fa";
+  if (messageId && await editHtml(env, chatId, messageId, JOIN_TEXTS[lang].prompt, joinKeyboard(env, lang)))
+    return false;
   await sendJoinPrompt(env, chatId, lang);
   return false;
 }
@@ -403,11 +412,6 @@ function brandName(lang, brand) {
   return (COMP_BRANDS.find((b) => b.key === brand) || {}).name || brand;
 }
 
-TEXTS.fa.saved2 = "از فردا هر روز ساعت ۸ صبح اخبار مرتبط با علاقه‌مندی‌هات می‌رسه.\n\n⭐ اخبار اختصاصی — خبرهای حوزه‌های خودت، دکمه‌ی زیر\n🏆 مسابقات طراحی — دکمه‌ی زیر یا /competitions\n📝 فراخوان مقالات — دکمه‌ی زیر یا /papers\n📰 اخبار عمومی — دکمه‌ی زیر یا /general\n🎯 تغییر علاقه‌مندی‌ها — دکمه‌ی زیر\n/news — اخبار همین الان\n/start — تغییر زبان\n/help — راهنما";
-TEXTS.en.saved2 = "From tomorrow you'll get relevant news every morning at 8AM Tehran time.\n\n⭐ My News — news for your areas, button below\n🏆 Design Competitions — the button below or /competitions\n📝 Call for Papers — the button below or /papers\n📰 General News — the button below or /general\n🎯 Change interests — button below\n/news — Get news now\n/start — Change language\n/help — Help";
-TEXTS.fa.help = "📚 راهنما\n/competitions — فراخوان‌های فعال مسابقات و جوایز طراحی (ثبت‌نام و مهلت)\n/papers — فراخوان‌های فعال مقالات کنفرانس‌ها و مجلات دیزاین\n/general — اخبار عمومی دیزاین (تکنولوژی، هوش مصنوعی، پایداری و…)\n/news — اخبار همین الان\n/start — تغییر زبان\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
-TEXTS.en.help = "📚 Help\n/competitions — Open design competition & award calls (registration & deadlines)\n/papers — Open design calls for papers (conferences & journals)\n/general — General design news (technology, AI, sustainability & more)\n/news — Get news now\n/start — Change language\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
-
 // ─────────────────────────────────────────────
 // 📨 Audience submissions → admin review (@widd_iran_admin)
 // ─────────────────────────────────────────────
@@ -433,9 +437,6 @@ const SUBMIT_TEXTS = {
   },
 };
 
-TEXTS.fa.help = "📚 راهنما\n/competitions — فراخوان‌های فعال مسابقات و جوایز طراحی (ثبت‌نام و مهلت)\n/papers — فراخوان‌های فعال مقالات کنفرانس‌ها و مجلات دیزاین\n/general — اخبار عمومی دیزاین (تکنولوژی، هوش مصنوعی، پایداری و…)\n/submit — ارسال خبر به تیم WIDD\n/news — اخبار همین الان\n/start — تغییر زبان\n/help — این پیام\n\nهر روز ۸ صبح تهران اخبار می‌رسد.";
-TEXTS.en.help = "📚 Help\n/competitions — Open design competition & award calls (registration & deadlines)\n/papers — Open design calls for papers (conferences & journals)\n/general — General design news (technology, AI, sustainability & more)\n/submit — Send news to the WIDD team\n/news — Get news now\n/start — Change language\n/help — This message\n\nNews sent daily at 8AM Tehran time.";
-
 function isAdminUser(env, from) {
   const admin = String(env.ADMIN_USERNAME || "widd_iran_admin").toLowerCase();
   return !!(from && from.username && from.username.toLowerCase() === admin);
@@ -448,6 +449,20 @@ function isSubmitReply(msg) {
 
 function userLang(msg) {
   return String(msg.from?.language_code || "").toLowerCase().startsWith("en") ? "en" : "fa";
+}
+
+// The bot's own language setting (Sheets) wins over the Telegram
+// app language. userLang() alone flipped replies to English for a
+// fa bot user whose Telegram UI is en (Tara, 2027-01-01, donate
+// amount reply). Falls back to the app language only when the user
+// has no stored row or Sheets is unreachable.
+async function storedLang(env, msg, token) {
+  try {
+    const t = token || await getGoogleAccessToken(env);
+    const user = await getUser(env, t, msg.chat.id);
+    if (user?.lang === "en" || user?.lang === "fa") return user.lang;
+  } catch (e) { console.error("storedLang error:", e); }
+  return userLang(msg);
 }
 
 async function sendSubmitPrompt(env, chatId, lang) {
@@ -561,13 +576,13 @@ async function handleSubmissionDecision(env, cq, approve) {
 }
 
 async function handleSubmission(env, msg, inlineText) {
-  const lang = userLang(msg);
-  const T = SUBMIT_TEXTS[lang];
   const chatId = msg.chat.id;
+  const token = await getGoogleAccessToken(env);
+  const lang = await storedLang(env, msg, token);
+  const T = SUBMIT_TEXTS[lang];
   const hasMedia = !!(msg.photo || msg.document || msg.video || msg.animation);
   if (!inlineText && !(msg.text || msg.caption) && !hasMedia) { await sendHtml(env, chatId, T.empty); return; }
 
-  const token = await getGoogleAccessToken(env);
   const admins = await getAdminIds(env, token);
   if (!admins.length) {
     console.error("submission received but no admin is registered");
@@ -591,11 +606,11 @@ async function handleSubmission(env, msg, inlineText) {
 }
 
 // 🏠 Back to main menu (Tara, 2026-12-27): after checking any section
-// (competitions / papers / general) the user should be able to return
+// the user should be able to return
 // to the main menu and pick another section, instead of waiting for a
 // new digest. The button is the last row of both submenu keyboards,
 // and menu_{lang} transforms the SAME message's buttons back into the
-// four main buttons (editMessageText in place — no new message).
+// main menu buttons (editMessageText in place — no new message).
 // Gated like comp_/papers_/general_.
 const MENU_TEXTS = {
   fa: {
@@ -616,21 +631,23 @@ function submitDonateRow(lang) {
   ];
 }
 
+// The main menu keyboard (historical name: it started as the
+// competitions keyboard). No 🎯 interests button anywhere (Tara,
+// 2027-01-01): language + interests change only via /start.
 function competitionsKeyboard(lang) {
   return { inline_keyboard: [
     [{ text: PERSONAL_TEXTS[lang].btn, callback_data: `personal_${lang}` }],
     [{ text: COMP_TEXTS[lang].btn, callback_data: `comp_${lang}` }],
     [{ text: PAPERS_TEXTS[lang].btn, callback_data: `papers_${lang}` }],
     [{ text: GENERAL_TEXTS[lang].btn, callback_data: `general_${lang}` }],
-    [{ text: TEXTS[lang].interests_btn, callback_data: `interests_${lang}` }],
     submitDonateRow(lang),
   ] };
 }
 
 async function editMainMenu(env, chatId, messageId, lang) {
   if (lang !== "en") lang = "fa";
-  // Edit the tapped message in place: its buttons become the four
-  // main buttons. No new message is sent. The loading spinner was
+  // Edit the tapped message in place: its buttons become the main
+  // menu buttons. No new message is sent. The loading spinner was
   // already dismissed by the answerCallback() call in handleCallback.
   await editMessageText(env, chatId, messageId, MENU_TEXTS[lang].msg, competitionsKeyboard(lang));
 }
@@ -761,8 +778,8 @@ const PERSONAL_TEXTS = {
     date: "📅 تاریخ",
     cat: "🏷 دسته‌بندی",
     link: "لینک خبر",
-    none: "امروز خبری در حوزه‌های انتخابی تو پیدا نشد. از «🎯 تغییر علاقه‌مندی‌ها» می‌تونی حوزه‌ها رو عوض کنی.",
-    noInterests: "هنوز حوزه‌ای انتخاب نکردی. از «🎯 تغییر علاقه‌مندی‌ها» حوزه‌های مورد علاقه‌ت رو انتخاب کن تا خبرهاش اینجا بیاد.",
+    none: "امروز خبری در حوزه‌های انتخابی تو پیدا نشد. با /start می‌تونی حوزه‌ها رو عوض کنی.",
+    noInterests: "هنوز حوزه‌ای انتخاب نکردی. با /start حوزه‌های مورد علاقه‌ت رو انتخاب کن تا خبرهاش اینجا بیاد.",
     unavailable: "اخبار هنوز آماده نیست. چند دقیقه‌ی دیگر دوباره امتحان کن.",
   },
   en: {
@@ -773,15 +790,14 @@ const PERSONAL_TEXTS = {
     date: "📅 Date",
     cat: "🏷 Category",
     link: "Read more",
-    none: "No news for your selected areas today. You can change them from \u201c🎯 Change interests\u201d.",
-    noInterests: "You have not picked any areas yet. Choose them from \u201c🎯 Change interests\u201d and their news will show up here.",
+    none: "No news for your selected areas today. Send /start to change your areas.",
+    noInterests: "You have not picked any areas yet. Send /start to pick your areas and their news will show up here.",
     unavailable: "The news is not ready yet. Please try again in a few minutes.",
   },
 };
 
 function personalKeyboard(lang) {
   return { inline_keyboard: [
-    [{ text: TEXTS[lang].interests_btn, callback_data: `interests_${lang}` }],
     [{ text: MENU_TEXTS[lang].btn, callback_data: `menu_${lang}` }],
   ] };
 }
@@ -897,7 +913,13 @@ async function sendDonatePrompt(env, chatId, lang, text) {
 
 function isDonateReply(msg) {
   const r = msg.reply_to_message;
-  return !!(r && r.from && r.from.is_bot && typeof r.text === "string" && r.text.startsWith(DONATE_MARK));
+  if (!(r && r.from && r.from.is_bot && typeof r.text === "string")) return false;
+  // Only the amount prompt / invalid-amount correction count. The
+  // confirmation also starts with 🩷, and replying to it must not
+  // re-enter amount parsing.
+  const prefixes = [DONATE_TEXTS.fa.prompt, DONATE_TEXTS.en.prompt,
+                    "مبلغ رو متوجه نشدم", "I could not read that amount"];
+  return prefixes.some((p) => r.text.startsWith(`${DONATE_MARK} ${p}`));
 }
 
 // Parse a typed amount: fa/en/ar digits, thousand separators optional.
@@ -913,7 +935,7 @@ function parseAmount(text) {
 }
 
 async function handleDonateAmountReply(env, msg) {
-  const lang = userLang(msg);
+  const lang = await storedLang(env, msg);
   const T = DONATE_TEXTS[lang];
   const chatId = msg.chat.id;
   const amount = parseAmount(msg.text || "");
@@ -1571,22 +1593,25 @@ function langKeyboard() {
   ]] };
 }
 
-// mode "onboard" (default): int_ toggles + int_done confirm, which
-// triggers the first personal-news send. mode "menu" (🎯 تغییر
-// علاقه‌مندی‌ها, Tara 2027-01-01): intm_ toggles + int_done_menu
-// confirm, which saves and returns to the main menu in place, plus
-// a 🏠 row so the screen is never a dead end. The two modes share
-// the toggle/save logic in handleCallback.
+// mode "onboard" (default, new user): int_ toggles + int_done
+// confirm («✅ تأیید و دریافت اخبار»), which triggers the first
+// personal-news send. mode "settings" (registered user re-running
+// /start to change language/interests — the only path, Tara
+// 2027-01-01): intset_ toggles + int_done_settings confirm
+// («✅ تأیید»), which saves and returns to the main menu in place
+// with NO news send, plus a 🏠 row so changing only the language
+// never forces the interests step. The two modes share the
+// toggle/save logic in handleCallback.
 function interestsKeyboard(lang, selected, mode) {
   const items = lang === "fa" ? INTERESTS_FA : INTERESTS_EN;
-  const prefix = mode === "menu" ? "intm_" : "int_";
+  const prefix = mode === "settings" ? "intset_" : "int_";
   const kb = Object.entries(items).map(([key, label]) => {
     const tick = selected.includes(key) ? "✓ " : "";
     return [{ text: tick + label, callback_data: `${prefix}${key}` }];
   });
-  kb.push([{ text: TEXTS[lang].done_btn,
-             callback_data: mode === "menu" ? "int_done_menu" : "int_done" }]);
-  if (mode === "menu")
+  kb.push([{ text: mode === "settings" ? TEXTS[lang].confirm_btn : TEXTS[lang].done_btn,
+             callback_data: mode === "settings" ? "int_done_settings" : "int_done" }]);
+  if (mode === "settings")
     kb.push([{ text: MENU_TEXTS[lang].btn, callback_data: `menu_${lang}` }]);
   return { inline_keyboard: kb };
 }
@@ -1809,7 +1834,7 @@ async function maybeRegisterAdmin(env, chatId, from) {
   try {
     const token = await getGoogleAccessToken(env);
     if (await registerAdmin(env, token, { chat: { id: chatId }, from }))
-      await sendHtml(env, chatId, SUBMIT_TEXTS[userLang({ from })].adminOk);
+      await sendHtml(env, chatId, SUBMIT_TEXTS[await storedLang(env, { chat: { id: chatId }, from }, token)].adminOk);
   } catch (e) { console.error("admin registration error:", e); }
 }
 
@@ -1817,7 +1842,7 @@ async function handleMessage(env, msg) {
   if (msg.chat.type && msg.chat.type !== "private") return;
   const chatId = msg.chat.id;
   const text = (msg.text || msg.caption || "").trim();
-  const cmd = text.startsWith("/") ? text.split(/\s/)[0].toLowerCase() : "";
+  const cmd = text.startsWith("/") ? text.split(/\s/)[0].toLowerCase().split("@")[0] : "";
 
   // Audience submissions: a Reply to the "📨" prompt (text/photo/…), or "/submit <text>".
   // The Reply itself is NOT membership-gated: the prompt was already
@@ -1829,11 +1854,12 @@ async function handleMessage(env, msg) {
   // a news submission and a submission is never parsed as an amount.
   if (isDonateReply(msg)) { await handleDonateAmountReply(env, msg); return; }
   if (cmd === "/submit") {
+    const lang = await storedLang(env, msg);
     if (!isAdminUser(env, msg.from) &&
-        !(await ensureChannelMember(env, chatId, msg.from?.id, userLang(msg)))) return;
-    const inline = text.slice(cmd.length).trim();
+        !(await ensureChannelMember(env, chatId, msg.from?.id, lang))) return;
+    const inline = text.slice(text.split(/\s/)[0].length).trim();
     if (inline) await handleSubmission(env, msg, inline);
-    else await sendSubmitPrompt(env, chatId, userLang(msg));
+    else await sendSubmitPrompt(env, chatId, lang);
     return;
   }
 
@@ -1846,19 +1872,29 @@ async function handleMessage(env, msg) {
 
   if (cmd === "/start" || cmd === "/lang") {
     if (!isAdminUser(env, msg.from) &&
-        !(await ensureChannelMember(env, chatId, msg.from?.id, userLang(msg)))) return;
+        !(await ensureChannelMember(env, chatId, msg.from?.id, await storedLang(env, msg)))) return;
     await startOnboarding(env, chatId);
     return;
   }
 
-  const token = await getGoogleAccessToken(env);
-  const user = await getUser(env, token, chatId);
-  const lang = user?.lang || "fa";
+  // A Sheets failure must not kill /help and the section commands:
+  // fall back to the app language and keep going. Only /news truly
+  // needs the stored row, and it says so instead of staying silent.
+  let user = null, sheetsOk = true;
+  try {
+    const token = await getGoogleAccessToken(env);
+    user = await getUser(env, token, chatId);
+  } catch (e) { console.error("user lookup error:", e); sheetsOk = false; }
+  const lang = (user?.lang === "en" || user?.lang === "fa") ? user.lang : userLang(msg);
 
   if (cmd === "/news") {
     // Existing users are gated too: leaving the channel ends access.
     if (!isAdminUser(env, msg.from) &&
         !(await ensureChannelMember(env, chatId, msg.from?.id, lang))) return;
+    if (!sheetsOk) {
+      await sendMessage(env, chatId, TEXTS[lang].error_retry);
+      return;
+    }
     if (!user || !user.interests) {
       await sendMessage(env, chatId, TEXTS[lang].not_reg);
       return;
@@ -1893,6 +1929,9 @@ async function handleMessage(env, msg) {
     await sendMessage(env, chatId, TEXTS[lang].help, competitionsKeyboard(lang));
     return;
   }
+
+  // Unknown command: answer with help instead of silence.
+  await sendMessage(env, chatId, TEXTS[lang].help, competitionsKeyboard(lang));
 }
 
 async function handleCallback(env, cq) {
@@ -1913,7 +1952,11 @@ async function handleCallback(env, cq) {
     if (isAdminUser(env, cq.from) || await isChannelMember(env, cq.from.id)) {
       await answerCallback(env, cq.id, JOIN_TEXTS[lang].joined);
       await maybeRegisterAdmin(env, chatId, cq.from);
-      await startOnboarding(env, chatId);
+      // Edit the join prompt itself into onboarding; no stale prompt
+      // with live buttons stays above. New message only if the edit
+      // fails outright (message too old).
+      if (!(await editHtml(env, chatId, messageId, TEXTS.fa.welcome, langKeyboard())))
+        await startOnboarding(env, chatId);
     } else {
       await answerCallback(env, cq.id, JOIN_TEXTS[lang].stillNot, true);
     }
@@ -1932,14 +1975,14 @@ async function handleCallback(env, cq) {
     const [, langPart, kind] = data.split("_");
     const lang = langPart === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&
-        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang, messageId))) return;
     await sendPapers(env, chatId, lang, kind, messageId);
     return;
   }
   if (data.startsWith("papers_")) {
     const lang = data.split("_")[1] === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&
-        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang, messageId))) return;
     await sendPapersMenu(env, chatId, lang, messageId);
     return;
   }
@@ -1950,7 +1993,7 @@ async function handleCallback(env, cq) {
   if (data.startsWith("general_")) {
     const lang = data.split("_")[1] === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&
-        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang, messageId))) return;
     await sendGeneral(env, chatId, lang, messageId);
     return;
   }
@@ -1964,27 +2007,27 @@ async function handleCallback(env, cq) {
     const [, langPart, brand] = data.split("_");
     const lang = langPart === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&
-        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang, messageId))) return;
     await sendCompetitions(env, chatId, lang, brand, messageId);
     return;
   }
   if (data.startsWith("comp_")) {
     const lang = data.split("_")[1] === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&
-        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang, messageId))) return;
     await sendCompetitionsMenu(env, chatId, lang, messageId);
     return;
   }
 
   // 🏠 منوی اصلی: one tap back to the main menu from any submenu or
   // list. The SAME message is edited in place (its buttons become
-  // the four main buttons) — no new message. Membership-gated
+  // the main menu buttons) — no new message. Membership-gated
   // exactly like comp_/papers_/general_ (admin exempt, fail-open on
   // API error via ensureChannelMember).
   if (data.startsWith("menu_")) {
     const lang = data.split("_")[1] === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&
-        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang, messageId))) return;
     await editMainMenu(env, chatId, messageId, lang);
     return;
   }
@@ -1996,7 +2039,7 @@ async function handleCallback(env, cq) {
   if (data.startsWith("personal_")) {
     const lang = data.split("_")[1] === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&
-        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang, messageId))) return;
     try {
       const token = await getGoogleAccessToken(env);
       const user = await getUser(env, token, chatId);
@@ -2004,29 +2047,6 @@ async function handleCallback(env, cq) {
       await sendPersonal(env, chatId, lang, messageId, interests);
     } catch (e) {
       console.error("personal news error:", e);
-      await editHtml(env, chatId, messageId, TEXTS[lang].error_retry, competitionsKeyboard(lang));
-    }
-    return;
-  }
-
-  // 🎯 تغییر علاقه‌مندی‌ها (Tara, 2027-01-01): interests get their
-  // own menu entry, separate from /start (which is for language
-  // now). Opens the interests keyboard with current selections
-  // ticked; intm_ toggles and int_done_menu below save and return
-  // to the main menu in place. Gated like the other sections; the
-  // toggles themselves are mid-flow and not re-gated, like int_.
-  if (data.startsWith("interests_")) {
-    const lang = data.split("_")[1] === "en" ? "en" : "fa";
-    if (!isAdminUser(env, cq.from) &&
-        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
-    try {
-      const token = await getGoogleAccessToken(env);
-      const user = await getUser(env, token, chatId);
-      const selected = user?.interests ? user.interests.split(",").filter(Boolean) : [];
-      await editHtml(env, chatId, messageId, TEXTS[lang].choose_int,
-        interestsKeyboard(lang, selected, "menu"));
-    } catch (e) {
-      console.error("change interests error:", e);
       await editHtml(env, chatId, messageId, TEXTS[lang].error_retry, competitionsKeyboard(lang));
     }
     return;
@@ -2040,7 +2060,7 @@ async function handleCallback(env, cq) {
     const [, , langPart, amtPart] = data.split("_");
     const lang = langPart === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&
-        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang, messageId))) return;
     const amount = parseAmount(amtPart);
     if (amount === null) { await sendDonateMenu(env, chatId, lang, messageId); return; }
     const text = DONATE_TEXTS[lang].chosen.replace("{amount}", formatAmount(amount, lang));
@@ -2050,14 +2070,14 @@ async function handleCallback(env, cq) {
   if (data.startsWith("donate_other_")) {
     const lang = data.split("_")[2] === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&
-        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang, messageId))) return;
     await sendDonatePrompt(env, chatId, lang);
     return;
   }
   if (data.startsWith("donate_")) {
     const lang = data.split("_")[1] === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&
-        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang, messageId))) return;
     await sendDonateMenu(env, chatId, lang, messageId);
     return;
   }
@@ -2065,7 +2085,7 @@ async function handleCallback(env, cq) {
   if (data.startsWith("submit_")) {
     const lang = data.split("_")[1] === "en" ? "en" : "fa";
     if (!isAdminUser(env, cq.from) &&
-        !(await ensureChannelMember(env, chatId, cq.from.id, lang))) return;
+        !(await ensureChannelMember(env, chatId, cq.from.id, lang, messageId))) return;
     await sendSubmitPrompt(env, chatId, lang);
     return;
   }
@@ -2080,6 +2100,9 @@ async function handleCallback(env, cq) {
   // once above, so no alert can be shown here — the feedback edits
   // the tapped message in place, like the rest of menu navigation.
   // editHtml never throws, so a failed edit just means no spam.
+  // Unknown callback data: nothing to do, and no Sheets round-trip.
+  if (!data.startsWith("lang_") && !data.startsWith("int_") && !data.startsWith("intset_"))
+    return;
   let onboardLang = "fa";
   let onboardKeyboard = null;
   try {
@@ -2093,54 +2116,61 @@ async function handleCallback(env, cq) {
       const interests = existing?.interests || "";
       await saveUser(env, token, chatId, name, lang, interests);
 
-      const selected = interests ? interests.split(",") : [];
-      await editMessageText(env, chatId, messageId, TEXTS[lang].choose_int, interestsKeyboard(lang, selected));
+      const selected = interests ? interests.split(",").filter(Boolean) : [];
+      // Registered user (already has interests): settings mode —
+      // confirm saves and returns to the main menu with no news
+      // send, and 🏠 exits straight away, so changing only the
+      // language is one tap. New user: onboarding, confirm sends
+      // the first personal news.
+      const mode = selected.length ? "settings" : "onboard";
+      onboardKeyboard = interestsKeyboard(lang, selected, mode);
+      await editMessageText(env, chatId, messageId, TEXTS[lang].choose_int, onboardKeyboard);
       return;
     }
 
-    if ((data.startsWith("int_") && data !== "int_done" && data !== "int_done_menu") ||
-        data.startsWith("intm_")) {
-      const mode = data.startsWith("intm_") ? "menu" : "onboard";
-      const key = data.replace(mode === "menu" ? "intm_" : "int_", "");
+    if ((data.startsWith("int_") && data !== "int_done" && data !== "int_done_settings") || data.startsWith("intset_")) {
+      const mode = data.startsWith("intset_") ? "settings" : "onboard";
+      const key = data.replace(mode === "settings" ? "intset_" : "int_", "");
       const existing = await getUser(env, token, chatId);
       const lang = existing?.lang || "fa";
       onboardLang = lang;
-      onboardKeyboard = interestsKeyboard(lang, existing?.interests ? existing.interests.split(",").filter(Boolean) : [], mode);
       let current = existing?.interests ? existing.interests.split(",").filter(Boolean) : [];
 
       if (current.includes(key)) current = current.filter((k) => k !== key);
       else current.push(key);
+      // Error-retry keyboard carries the post-toggle ticks.
+      onboardKeyboard = interestsKeyboard(lang, current, mode);
 
       await saveUser(env, token, chatId, name, lang, current.join(","));
-      await editMessageReplyMarkup(env, chatId, messageId, interestsKeyboard(lang, current, mode));
+      await editMessageReplyMarkup(env, chatId, messageId, onboardKeyboard);
       return;
     }
 
-    if (data === "int_done_menu") {
-      // 🎯 menu confirm: same race guard and in-place warning as
-      // int_done, but success returns to the main menu in place
-      // instead of triggering a personal-news send (⭐ اخبار
-      // اختصاصی is one tap away when the user wants the news).
+    if (data === "int_done_settings") {
+      // Settings confirm (registered user via /start): same race
+      // guard and in-place warning as int_done, but success returns
+      // to the main menu in place instead of triggering a
+      // personal-news send (⭐ اخبار اختصاصی is one tap away).
       let existing = await getUser(env, token, chatId);
       let lang = existing?.lang || "fa";
       onboardLang = lang;
-      onboardKeyboard = interestsKeyboard(lang, [], "menu");
       let interests = existing?.interests ? existing.interests.split(",").filter(Boolean) : [];
+      onboardKeyboard = interestsKeyboard(lang, interests, "settings");
       if (!interests.length) {
         await new Promise((r) => setTimeout(r, 900));
         existing = await getUser(env, token, chatId);
         lang = existing?.lang || lang;
         onboardLang = lang;
         interests = existing?.interests ? existing.interests.split(",").filter(Boolean) : [];
+        onboardKeyboard = interestsKeyboard(lang, interests, "settings");
       }
       if (!interests.length) {
         await editHtml(env, chatId, messageId,
           `${TEXTS[lang].no_interest}\n${TEXTS[lang].choose_int}`,
-          interestsKeyboard(lang, [], "menu"));
+          interestsKeyboard(lang, [], "settings"));
         return;
       }
-      await editHtml(env, chatId, messageId,
-        `${TEXTS[lang].interests_saved}\n${MENU_TEXTS[lang].msg}`,
+      await editHtml(env, chatId, messageId, MENU_TEXTS[lang].msg,
         competitionsKeyboard(lang));
       return;
     }
@@ -2149,8 +2179,8 @@ async function handleCallback(env, cq) {
       let existing = await getUser(env, token, chatId);
       let lang = existing?.lang || "fa";
       onboardLang = lang;
-      onboardKeyboard = interestsKeyboard(lang, []);
       let interests = existing?.interests ? existing.interests.split(",").filter(Boolean) : [];
+      onboardKeyboard = interestsKeyboard(lang, interests);
 
       // Race guard: the int_ toggle handler writes the choice to
       // Sheets and then updates the markup. If the user taps confirm
@@ -2164,6 +2194,7 @@ async function handleCallback(env, cq) {
         lang = existing?.lang || lang;
         onboardLang = lang;
         interests = existing?.interests ? existing.interests.split(",").filter(Boolean) : [];
+        onboardKeyboard = interestsKeyboard(lang, interests);
       }
 
       if (!interests.length) {
