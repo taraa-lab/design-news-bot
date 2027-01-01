@@ -140,7 +140,8 @@ function answerCallback(env, callback_id, text, alert) {
 // To start/use the bot, the user must be a member of the channel.
 // Gated entry points: /start, /lang, /news, /competitions,
 // comp_/compcat_ callbacks, /papers, papers_/papercat_ callbacks,
-// /general, general_ callback, personal_ callback, submit_ callback
+// /general, general_ callback, personal_ callback, /interests,
+// /donate, submit_ callback
 // and /submit, donate_/donate_amt_/donate_other_ callbacks, menu_
 // callback (back to main menu).
 // NOT gated: admin approve/reject (sub_ok/sub_no), mid-onboarding
@@ -1922,6 +1923,30 @@ async function handleMessage(env, msg) {
     if (!isAdminUser(env, msg.from) &&
         !(await ensureChannelMember(env, chatId, msg.from?.id, lang))) return;
     await sendGeneral(env, chatId, lang);
+    return;
+  }
+
+  // /interests (Tara, 2027-01-01): the command-menu entry for
+  // interests. Opens the settings-mode keyboard directly (ticked,
+  // ✅ تأیید returns to the main menu, 🏠 exits) — same screen as
+  // /start after language selection, without the language step.
+  if (cmd === "/interests") {
+    if (!isAdminUser(env, msg.from) &&
+        !(await ensureChannelMember(env, chatId, msg.from?.id, lang))) return;
+    if (!sheetsOk) { await sendMessage(env, chatId, TEXTS[lang].error_retry); return; }
+    if (!user) { await sendMessage(env, chatId, TEXTS[lang].not_reg); return; }
+    const selected = user.interests ? user.interests.split(",").filter(Boolean) : [];
+    await sendMessage(env, chatId, TEXTS[lang].choose_int,
+      interestsKeyboard(lang, selected, "settings"));
+    return;
+  }
+
+  // /donate (Tara, 2027-01-01): command-menu entry for the 🩷
+  // amount picker, same screen as the donate button.
+  if (cmd === "/donate") {
+    if (!isAdminUser(env, msg.from) &&
+        !(await ensureChannelMember(env, chatId, msg.from?.id, lang))) return;
+    await sendDonateMenu(env, chatId, lang);
     return;
   }
 

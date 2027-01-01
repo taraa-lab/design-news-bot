@@ -64,8 +64,15 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
+          # Default (English) command menu
           RESP=$(curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/setMyCommands" \
             -H "Content-Type: application/json" \
-            -d '{"commands":[{"command":"start","description":"شروع / تغییر زبان و علاقه‌مندی‌ها"},{"command":"competitions","description":"🏆 مسابقات و جوایز طراحی"},{"command":"submit","description":"📨 ارسال خبر به تیم WIDD"},{"command":"help","description":"راهنما"}]}')
+            -d '{"commands": [{"command": "start", "description": "Start"}, {"command": "interests", "description": "🎯 Interests"}, {"command": "news", "description": "⭐ News now"}, {"command": "competitions", "description": "🏆 Design Competitions"}, {"command": "papers", "description": "📝 Call for Papers"}, {"command": "general", "description": "📰 General News"}, {"command": "submit", "description": "📨 Submit news to WIDD"}, {"command": "donate", "description": "🩷 Donate"}, {"command": "help", "description": "Help"}]}')
+          echo "$RESP"
+          echo "$RESP" | grep -q '"ok":true'
+          # Persian command menu (Telegram UI language fa)
+          RESP=$(curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/setMyCommands" \
+            -H "Content-Type: application/json" \
+            -d '{"commands": [{"command": "start", "description": "شروع"}, {"command": "interests", "description": "🎯 علاقه‌مندی‌ها"}, {"command": "news", "description": "⭐ باز ارسال فوری"}, {"command": "competitions", "description": "🏆 مسابقات طراحی"}, {"command": "papers", "description": "📝 فراخوان مقالات"}, {"command": "general", "description": "📰 اخبار عمومی"}, {"command": "submit", "description": "📨 پیشنهاد خبر به تیم WIDD"}, {"command": "donate", "description": "حمایت"}, {"command": "help", "description": "راهنما"}], "language_code": "fa"}')
           echo "$RESP"
           echo "$RESP" | grep -q '"ok":true'
