@@ -867,7 +867,7 @@ const DONATE_TEXTS = {
     prompt: "لطفا مبلغ مورد نظر خود را به تومان وارد کنید",
     placeholder: "مبلغ به تومان…",
     invalid: "مبلغ رو متوجه نشدم. لطفا مبلغ مورد نظر خود را به تومان وارد کنید (فقط عدد، مثلاً ۳۰۰۰۰):",
-    chosen: "🩷 مبلغ {amount} تومان انتخاب شد.\nدرگاه پرداخت به‌زودی فعال می‌شود. ممنون از حمایتت!",
+    chosen: "🩷 مبلغ {amount} تومان انتخاب شد.\nدرگاه پرداخت به‌زودی فعال می‌شود اما ممنون از نیت و انرژی خوبت😘🥰!",
   },
   en: {
     btn: "🩷 Donate",
@@ -876,7 +876,7 @@ const DONATE_TEXTS = {
     prompt: "Please enter the amount in Toman.",
     placeholder: "Amount in Toman…",
     invalid: "I could not read that amount. Please enter the amount in Toman (numbers only, e.g. 30000):",
-    chosen: "🩷 {amount} Toman selected.\nThe payment gateway will be available soon. Thank you for your support!",
+    chosen: "🩷 {amount} Toman selected.\nThe payment gateway will be available soon, but thank you for your kind intention and good energy 😘🥰!",
   },
 };
 
